@@ -1,0 +1,7 @@
+# Keep byte-verified sources identical across checkouts.
+/referencia/Quisqueya_Dugout_3_3_original.html -text
+/data/catalogo_v6_base.json -text
+/data/legacy/rosters_iniciales_3_3.json -text
+/data/references/*.json -text
+/data/simulation/posiciones_secundarias_b257.json -text
+/tests/fixtures/*.gz binary

@@ -334,7 +334,7 @@ export function renderCareerLive({fixture,session,teamUid,choices,saving,result,
   const frame=result?'Final':match.half==='TOP'?`Alta de la ${match.inning}.ª`:`Baja de la ${match.inning}.ª`;
   const disabled=saving?'disabled':'';
   const advance=(scope,label,primary=false)=>`<button type="button" class="button ${primary?'primary':''}"
-    data-act="live-advance" data-id="${scope}">${label}</button>`;
+    data-act="live-advance" data-id="${scope}" ${disabled}>${label}</button>`;
   const batHand=playerHandedness(atBat);
   const pitHand=playerHandedness(pitch);
   const platoon=platoonAdjustment(atBat,pitch);
@@ -356,7 +356,22 @@ export function renderCareerLive({fixture,session,teamUid,choices,saving,result,
   const rawAbsAnimation=session.lastAbsAnimation??null;
   const absAnimation=rawAbsAnimation&&rawAbsAnimation.sequence!==absDismissedSeq?rawAbsAnimation:null;
 
-  return `<div class="button-row"><button type="button" class="button" id="live-box-toggle" data-act="live-box"
+  return `<div class="live-game-layout" data-box-open="${boxOpen}">
+    <div class="live-landscape-hud" id="live-landscape-hud" tabindex="-1" aria-label="Marcador y situación del partido">
+      <div class="live-landscape-score">
+        <span class="sr-only">${escape(match.teams.away.name)}</span>${teamLogo(teamLogos,match.teams.away.teamUid)}
+        <b>${match.score.away}–${match.score.home}</b>
+        ${teamLogo(teamLogos,match.teams.home.teamUid)}<span class="sr-only">${escape(match.teams.home.name)}</span>
+      </div>
+      <span class="live-landscape-inning">${frame}</span>
+      <span class="live-landscape-count" aria-label="${match.count.balls} bolas, ${match.count.strikes} strikes, ${match.outs} outs">
+        ${match.count.balls} B · ${match.count.strikes} S · ${match.outs} out${match.outs===1?'':'s'}
+      </span>
+      <span class="live-landscape-stamina" title="Resistencia de ${escape(name(pitch))}">Res. <b>${condition.remainingPercent}%</b></span>
+      <button type="button" class="button" id="live-landscape-box-toggle" data-act="live-box"
+        aria-expanded="${boxOpen}" aria-controls="live-box-panel" ${disabled}>Box Score</button>
+    </div>
+    <div class="button-row live-game-navigation"><button type="button" class="button" id="live-box-toggle" data-act="live-box"
       aria-expanded="${boxOpen}" aria-controls="live-box-panel" ${disabled}>Box Score en vivo</button>
     <button type="button" class="button ghost" data-act="live-calendar" ${disabled}>Volver al calendario</button>
     <button type="button" class="button ghost" data-act="live-abandon" ${disabled}>Abandonar partido</button></div>
@@ -409,7 +424,7 @@ export function renderCareerLive({fixture,session,teamUid,choices,saving,result,
         <div class="button-row">
           ${saving?'':'<button type="button" class="button primary" data-act="live-save">Guardar resultado y ver Box Score</button>'}
         </div>
-      </section>`:`<section class="card" aria-labelledby="live-controls-title">
+      </section>`:`<section class="card live-mobile-tactics" id="live-tactical-controls" aria-labelledby="live-controls-title">
         <h2 class="section-title" id="live-controls-title">${ownAtBat?'Tu equipo al bate':'Tu equipo a la defensa'}</h2>
         ${situation?`<aside class="live-situation ${situation.urgent?'urgent':''}" aria-label="Situación del partido">
           <strong>${escape(situation.title)}</strong><p>${escape(situation.detail)}</p>
@@ -475,15 +490,15 @@ export function renderCareerLive({fixture,session,teamUid,choices,saving,result,
 
           ${intentionalWalk?renderLiveIntentionalWalk(match,batting,escape):''}
         </div>
-        <details class="live-fast"><summary>Avanzar más rápido</summary><div class="button-row">
+        <details class="live-fast live-fast-advance"><summary>Avanzar más rápido</summary><div class="button-row">
           ${advance('turn','Completar turno')}${advance('half','Completar media entrada')}
           ${advance('inning','Completar entrada')}${advance('finish','Simular hasta el final')}</div></details>
       </section>`}
     </div>
     <div id="live-box-panel"${boxOpen?'':' hidden'}>${boxOpen?renderLiveBoxScore(match,escape):''}</div>
-    <section class="card" aria-labelledby="live-plays-title">
+    <section class="card live-narration" aria-labelledby="live-plays-title">
       <h2 class="section-title" id="live-plays-title">Narración del partido</h2>
       ${result?`<p role="status" class="live-latest">${escape(latest)}</p>`:''}
       ${plays.length?`<ol class="live-log">${plays.map(play=>`<li>${escape(play)}</li>`).join('')}</ol>`:''}
-    </section>`;
+    </section></div>`;
 }

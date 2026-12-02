@@ -2,9 +2,11 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#0b1628">
   <title>Quisqueya Dugout V6 — Bloque 17.4</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./assets/movil-192.png">
   <link rel="stylesheet" href="./css/variables.css?bloque=17.4">
   <link rel="stylesheet" href="./css/layout.css?bloque=17.4">
   <link rel="stylesheet" href="./css/components.css?bloque=17.4">
@@ -18,8 +20,14 @@
   <link rel="stylesheet" href="./css/club-ui.css?bloque=17.4">
   <link rel="stylesheet" href="./css/press.css?bloque=17.4">
   <link rel="stylesheet" href="./css/estadio-noche.css?bloque=17.4">
+  <link rel="stylesheet" href="./css/movil-horizontal.css">
 </head>
 <body>
+  <section class="mobile-orientation" aria-labelledby="mobile-orientation-title">
+    <div class="mobile-orientation-device" aria-hidden="true"></div>
+    <h1 id="mobile-orientation-title">Gira tu teléfono</h1>
+    <p>Quisqueya Dugout se juega en horizontal.</p>
+  </section>
   <div id="app"><div class="loading">Cargando la base de Quisqueya Dugout V6…</div></div>
   <script type="module" src="./js/ui/app.js?bloque=17.4"></script>
 </body>

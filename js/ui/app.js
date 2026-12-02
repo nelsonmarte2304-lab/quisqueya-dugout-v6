@@ -115,6 +115,8 @@ import {loadPlayerPhoto,readPlayerPhotos,renderPlayerAvatar,setPlayerPhoto} from
 import {playerHandedness,playerSecondaryPositions} from '../league/player-bt-positions.js';
 import {checkMondayRosterGateForPlay,confirmWeeklyRosterDelivery,mondayWeeklyRosterRequirement} from '../league/weekly-roster-gate.js';
 import {clearActiveCareerUid,clearLiveGameCheckpoint,loadLiveGameCheckpoint,readActiveCareerUid,rememberActiveCareerUid,restoreLiveGameFromCheckpoint,saveLiveGameCheckpoint} from '../storage/live-checkpoint.js';
+import {clearLiveCareer,lastLiveCareer,recoverLiveCheckpoint,startLiveCheckpoint} from '../storage/mobile-live-checkpoint.js';
+import {mobileDevice,renderMobileInstall,setupMobileInstall} from './mobile-install.js';
 import {
   addCalendarDays,
   advanceFmDay,
@@ -170,6 +172,12 @@ const model={catalog:null,decisions:null,store:null,career:null,rosterDirty:fals
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const label=x=>x===null||x===undefined?'No disponible':String(x);
 let liveGame=null;
+let liveCheckpointWarning=false;
+const warnCheckpoint=()=>{liveCheckpointWarning=true;};
+function focusLiveTitle(){
+  const hud=document.getElementById('live-landscape-hud');
+  (hud?.getClientRects().length?hud:document.getElementById('live-title'))?.focus({preventScroll:true});
+}
 let clubhouseMeetingOpen=false,lastTeamMeetingResult=null,individualTalkOpen=false,lastIndividualTalkResult=null,postGamePressModalOpen=false,lastPostGamePressResult=null;
 let matchdayPreview=null,matchdaySelectedPos='',matchdayReturnScreen='dugout',matchdayDailyEditorOpen=false,matchdayDailyEditorFilter='all';
 let selectedDailyPreset='vs_rhp';
@@ -210,6 +218,7 @@ function livePlayerNameResolver(match){
 }
 function layout(body){
   cancelLiveFieldRadar();
+  const tacticalScroll=app.querySelector?.('#live-tactical-controls')?.scrollTop??0;
   const career=model.career;
   const team=career&&model.catalog.teams.find(t=>t.teamUid===career.manager.currentTeamUid);
   const groups=navGroups.map(([label,links])=>`<div class="app-nav-group"><div class="nav-heading">${label}</div>
@@ -225,13 +234,14 @@ function layout(body){
     <aside class="sidebar">
       <div class="sidebar-header">
         <div class="brand"><div class="brand-mark" aria-hidden="true">QD</div><div class="brand-name">QUISQUEYA<span>DUGOUT</span></div></div>
+        ${mobileDevice()?'<span class="mobile-version">Bloque 17.4.4</span>':''}
         <button type="button" class="button ghost mobile-nav-toggle" id="mobile-nav-toggle" data-act="mobile-navigation"
           aria-expanded="${mobileNavigationOpen}" aria-controls="navigation">${mobileNavigationOpen?'Cerrar menú':'Menú'}</button>
       </div>
       <nav id="navigation" class="${mobileNavigationOpen?'menu-open':''}" aria-label="Navegación principal">${groups}${devNav}</nav>
       <div class="sidebar-footer">${developmentMode?'V6 · Bloque 17.4':'LIDOM'}</div>
     </aside>
-    <main id="contenido" tabindex="-1" class="content">
+    <main id="contenido" tabindex="-1" class="content" data-screen="${esc(model.screen)}">
       <header class="topline"><div><h1 class="page-title">${screenTitles[model.screen]}</h1>
         ${career?`<p class="subtext team-identity">${teamLogo(teamLogos,team?.teamUid)} ${esc(team?.name)} <span aria-hidden="true">·</span> ${esc(career.manager.name)} ${mgrProfile?`<span class="manager-bg-pill">${mgrProfile.icon} ${esc(mgrProfile.backgroundTitle)}</span>`:''}</p>`:''}</div>
         <div class="topline-meta">
@@ -248,6 +258,8 @@ function layout(body){
     <button type="button" class="button" data-act="export-draft">Exportar cambios de esta pestaña</button>
   </div>`:''}
   ${model.storageError?`<div class="alert error">Almacenamiento: ${esc(model.storageError)}. Puedes explorar el catálogo, pero no se pueden guardar carreras hasta resolverlo.</div>`:''}
+  ${liveGame&&liveCheckpointWarning?'<div class="alert warn" role="status">El navegador no pudo guardar el partido en curso. Completa el juego antes de cerrar la app.</div>':''}
+  ${model.screen==='dugout'?renderMobileInstall():''}
   ${body}${!liveGame&&career?(()=>{
     if(postGamePressModalOpen){
       const pendingEvent=readPostGamePressState(career).pending;
@@ -268,6 +280,8 @@ function layout(body){
     return '';
   })():''}${developmentMode?'<p class="footer-note">Quisqueya Dugout V6 · Bloque 17.4</p>':''}</main></div>`;
   if(model.screen==='career-live'&&liveGame)mountLiveFieldRadar(app,liveGame);
+  const tactics=app.querySelector?.('#live-tactical-controls');
+  if(tactics) tactics.scrollTop=tacticalScroll;
 }
 function createForm(){return `<form id="new-career-form" class="new-career-form">
   <div class="form-line">
@@ -519,10 +533,13 @@ function openCareer(career,screen){
   if(career?.careerUid){
     rememberActiveCareerUid(career.careerUid);
     if(!liveGame){
-      const cp=loadLiveGameCheckpoint(career.careerUid);
-      if(cp){
-        const restored=restoreLiveGameFromCheckpoint(career,cp,model.rosterReviewByUid);
-        if(restored)liveGame=restored;
+      liveCheckpointWarning=false;
+      if(mobileDevice()){
+        try{liveGame=recoverLiveCheckpoint(career,model.rosterReviewByUid,readLiveRadarSpeed(),warnCheckpoint);}
+        catch(error){model.message={message:error.message,type:'warn'};}
+      }else{
+        const cp=loadLiveGameCheckpoint(career.careerUid);
+        if(cp)liveGame=restoreLiveGameFromCheckpoint(career,cp,model.rosterReviewByUid);
       }
     }
   }
@@ -674,7 +691,8 @@ async function persistCompletedMatch({career,fixture,review,result,stage}){
     fmSelectedMonth=resolveCurrentCareerDate(model.career).slice(0,7);
     gameFixture=fixture;gamePreview=null;gameFromRound=true;
     gamePostRegular=stage==='calendar-round'?null:result;
-    clearLiveGameCheckpoint(career.careerUid);
+    if(liveGame?.clearCheckpoint)liveGame.clearCheckpoint();
+    else clearLiveGameCheckpoint(career.careerUid);
     liveGame=null;matchdayPreview=null;matchdaySelectedPos='';model.screen='career-game';
   }finally{model.careerSaving=false;}
   model.message={message:`Jornada del día completada y guardada. Ya puedes consultar el Box Score.${aiTradeNotice}`,type:'good'};
@@ -969,7 +987,7 @@ async function doAction(action,id,trigger){try{
     }
     model.screen='career-live';model.message=null;mobileNavigationOpen=false;
     await render();
-    document.getElementById('live-title')?.focus();
+    focusLiveTitle();
     return;
   }
   if(action==='matchday-move-up'||action==='matchday-move-down'){
@@ -1063,18 +1081,23 @@ async function doAction(action,id,trigger){try{
     const applied=applyMatchdayPreviewToPrepared(career,matchdayPreview);
     const {fixture,stage}=matchdayPreview;
     if(action==='matchday-confirm-live'){
-      const session=createCareerGameSession(career,applied);
-      liveGame={fixture,stage,clubs:applied.clubs,session,career,review,choices:{
-        approach:'NORMAL',target:'EDGE',pitchType:'AUTO',manageOwnBullpen:false,manageOwnSteals:false
-      },speed:readLiveRadarSpeed(),tacticalTab:'bullpen',selectedDefRole:'',pendingAnimation:null,result:null};
-      saveLiveGameCheckpoint(liveGame);
+      liveCheckpointWarning=false;
+      if(mobileDevice()){
+        liveGame=startLiveCheckpoint(career,stage,applied,review,readLiveRadarSpeed(),warnCheckpoint);
+      }else{
+        const session=createCareerGameSession(career,applied);
+        liveGame={fixture,stage,clubs:applied.clubs,session,career,review,choices:{
+          approach:'NORMAL',target:'EDGE',pitchType:'AUTO',manageOwnBullpen:false,manageOwnSteals:false
+        },speed:readLiveRadarSpeed(),tacticalTab:'bullpen',selectedDefRole:'',pendingAnimation:null,result:null};
+        saveLiveGameCheckpoint(liveGame);
+      }
       matchdayPreview=null;
       matchdaySelectedPos='';
       model.screen='career-live';
       model.message=null;
       mobileNavigationOpen=false;
       await render();
-      document.getElementById('live-title')?.focus();
+      focusLiveTitle();
       return;
     }
     const session=createCareerGameSession(career,applied);
@@ -1095,9 +1118,19 @@ async function doAction(action,id,trigger){try{
     return;
   }
   if(action==='live-box'&&liveGame&&model.screen==='career-live'){
+    const mobileToggle=document.getElementById('live-landscape-box-toggle');
+    if(!liveGame.boxOpen&&mobileToggle?.getClientRects().length) liveGame.boxReturnScroll=window.scrollY;
     liveGame.boxOpen=!liveGame.boxOpen;
     await render();
-    document.getElementById(liveGame.boxOpen?'live-box-title':'live-box-toggle')?.focus();
+    if(liveGame.boxOpen) document.getElementById('live-box-title')?.focus();
+    else {
+      const toggle=document.getElementById('live-landscape-box-toggle');
+      if(toggle?.getClientRects().length) {
+        toggle.focus({preventScroll:true});
+        if(liveGame.boxReturnScroll!=null) window.scrollTo(0,liveGame.boxReturnScroll);
+        delete liveGame.boxReturnScroll;
+      } else document.getElementById('live-box-toggle')?.focus();
+    }
     return;
   }
   if(action==='live-calendar'||action==='live-abandon'){
@@ -1106,7 +1139,8 @@ async function doAction(action,id,trigger){try{
     liveGame.pendingAnimation=null;
     if(action==='live-abandon'){
       if(!confirm('¿Abandonar el partido? Se perderán las jugadas de esta sesión.'))return;
-      clearLiveGameCheckpoint(model.career?.careerUid);
+      if(liveGame.clearCheckpoint)liveGame.clearCheckpoint();
+      else clearLiveGameCheckpoint(model.career?.careerUid);
       liveGame=null;
     }
     model.screen='calendar';model.message=null;mobileNavigationOpen=false;
@@ -1236,7 +1270,10 @@ async function doAction(action,id,trigger){try{
     if(action==='live-call')game.result=game.session.decide('call',id);
     if(action==='live-relief')game.result=game.session.decide('relief',document.getElementById('live-relief-choice').value);
     if(action==='live-bench')game.result=game.session.decide('substitution',JSON.parse(document.getElementById('live-bench-choice').value));
-    game.choices.pitchType='AUTO';
+    if(game.choices.pitchType!=='AUTO'){
+      game.choices.pitchType='AUTO';
+      game.saveChoices?.();
+    }
     game.pendingAnimation=shouldAnimate&&beforeSnap
       ?buildRadarAnimationScript(beforeSnap,game.session.state,livePlayerNameResolver(game.session.state),{
         bullpenWarmup:game.session.bullpenWarmup,
@@ -1247,7 +1284,7 @@ async function doAction(action,id,trigger){try{
       :null;
     const immediateFinish=action==='live-save'||(action==='live-advance'&&id==='finish');
     if(!game.result||!immediateFinish){
-      saveLiveGameCheckpoint(game);
+      if(!game.saveChoices)saveLiveGameCheckpoint(game);
       await render();
       (app.querySelector('[data-act="live-save"]')
         ??app.querySelector(`[data-act="${action}"][data-id="${id}"]`)
@@ -1347,7 +1384,7 @@ async function doAction(action,id,trigger){try{
       const dirty=active&&model.rosterDirty?' También se perderán los cambios sin guardar.':'';
       if(!confirm(`¿Borrar la carrera de ${saved.managerName} · ${team} · ${saved.season} · revisión ${saved.revision}? Se eliminarán también sus respaldos del navegador.${dirty}`))return;
       await model.store.delete(id,{expectedRevision});
-      clearLiveGameCheckpoint(id);
+      clearLiveCareer(id);
       clearActiveCareerUid(id);
       if(active)openCareer(null,'saves');
     }finally{model.careerSaving=false;}
@@ -2763,7 +2800,23 @@ async function doAction(action,id,trigger){try{
     }
     return;
   }
-  if(action==='load'){const loaded=await model.store.load(id);if(!loaded)throw Error('Carrera inexistente');const state=ensureManagerProfile(applyGlobalSimSettings(syncCatalogImportStatus(loaded,model.catalog)));const v=validateState(state,{catalog:model.catalog,decisions:model.decisions});if(!v.ok)throw Error('La partida no pasó validación: '+v.errors[0].message);openCareer(withSeasonCalendar(state,model.catalog.teams),'dugout');setNotice('Carrera recuperada y validada.');return;}
+  if(action==='load'){
+    const loaded=await model.store.load(id);
+    if(!loaded)throw Error('Carrera inexistente');
+    const state=ensureManagerProfile(applyGlobalSimSettings(syncCatalogImportStatus(loaded,model.catalog)));
+    const v=validateState(state,{catalog:model.catalog,decisions:model.decisions});
+    if(!v.ok)throw Error('La partida no pasó validación: '+v.errors[0].message);
+    model.message=null;
+    openCareer(withSeasonCalendar(state,model.catalog.teams),'dugout');
+    if(mobileDevice()&&liveGame){
+      model.screen='career-live';
+      mobileNavigationOpen=false;
+      await setNotice('Partido reanudado.');
+      focusLiveTitle();
+    }else if(model.message)await render();
+    else await setNotice('Carrera recuperada y validada.');
+    return;
+  }
   if(action==='export'){
     const state=await model.store.load(id);if(!state)throw Error('Carrera no encontrada');
     downloadCareer(state,'Quisqueya_V6_Carrera_'+id.slice(0,14)+'.json');
@@ -3347,6 +3400,8 @@ app.addEventListener('change',async e=>{
   }
   if(['live-strategy','live-pitch-type'].includes(e.target.id)&&liveGame&&model.screen==='career-live'){
     liveGame.choices[e.target.dataset.strategy]=e.target.value;
+    try{liveGame.saveChoices?.();}
+    catch(error){await setNotice(error.message,'warn');}
     return;
   }
   if(model.screen==='players'&&comparingPlayers&&e.target.id.startsWith('compare-')){
@@ -3803,7 +3858,7 @@ async function start(){try{
   }
   try{model.store=await openStorage();}catch(e){model.storageError=e.message;}
   if(model.store&&!model.career){
-    const lastUid=readActiveCareerUid();
+    const lastUid=readActiveCareerUid()||(mobileDevice()?lastLiveCareer():null);
     if(lastUid){
       try{
         const loaded=await model.store.load(lastUid);
@@ -3824,3 +3879,4 @@ async function start(){try{
   await render();
 }catch(e){app.innerHTML=`<div class="loading"><h2>No se puede iniciar Quisqueya Dugout</h2><p>${esc(e.message)}</p><p>Abre el proyecto con <code>iniciar_quisqueya.bat</code> (Windows) o ejecuta <code>python servidor_local.py</code> desde esta carpeta.</p></div>`;console.error(e);}}
 void start();
+setupMobileInstall();

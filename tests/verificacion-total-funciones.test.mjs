@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,readdirSync} from 'node:fs';
 import {join} from 'node:path';
+import {fileURLToPath} from 'node:url';
 
 import {createCareer} from '../js/core/game-state.js';
 import {withDefaultLeagueContracts} from '../js/league/default-contracts.js';
@@ -88,7 +89,7 @@ function saveAndLoadRoundtrip(career){
 }
 
 test('E2E 1: Cobertura estática de data-act (0 huérfanos) y limpieza de producto sin opciones de desarrollador',()=>{
-  const uiDir=new URL('../js/ui',import.meta.url).pathname.replace(/^\/([A-Za-z]:)/,'$1');
+  const uiDir=fileURLToPath(new URL('../js/ui',import.meta.url));
   const files=readdirSync(uiDir).filter(f=>f.endsWith('.js'));
   const appSrc=readFileSync(join(uiDir,'app.js'),'utf8');
   const orphaned=[];
