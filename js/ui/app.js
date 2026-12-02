@@ -296,8 +296,9 @@ function dugout(){
   </section>`;
 
   const view=careerDashboard(career,model.rosterReviewByUid);
-  const gateBlocked=checkMondayRosterGateForPlay(career).blocked;
-  return renderCareerDashboard(view,career.teams,esc,!!model.store&&!model.revisionConflict&&!gateBlocked&&!!livePhase(career,view.phase),teamLogos)
+  const nextLive=livePhase(career,view.phase);
+  const gateBlocked=checkMondayRosterGateForPlay(career,nextLive?.fixture?.date).blocked;
+  return renderCareerDashboard(view,career.teams,esc,!!model.store&&!model.revisionConflict&&!gateBlocked&&!!nextLive,teamLogos)
     +`<div class="button-row" aria-label="Opciones de carrera">
     <button type="button" class="button primary" data-act="save">Guardar carrera</button>
     <button type="button" class="button ghost" data-act="nav" data-id="saves">Ver guardados</button>
@@ -939,6 +940,15 @@ async function doAction(action,id,trigger){try{
       }
       if(!selection?.fixture)return setNotice('Tu franquicia no tiene un partido disponible hoy.','error');
       const {fixture,stage}=selection;
+      const fixtureGate=checkMondayRosterGateForPlay(career,fixture.date);
+      if(fixtureGate.blocked){
+        model.rosterDate=fixtureGate.firstRoundDate;
+        clubSections.rosters='plantilla';
+        model.screen='rosters';
+        await setNotice(fixtureGate.message,'warn');
+        document.getElementById('roster-date')?.focus();
+        return;
+      }
       if(stage==='calendar-round'&&fixture.date!==nextPendingRegularRound(career)?.date){
         return setNotice('Avanza en orden cronológico hasta esa jornada antes de jugarla.','warn');
       }
@@ -1041,7 +1051,7 @@ async function doAction(action,id,trigger){try{
   if(action==='matchday-confirm-live'||action==='matchday-confirm-sim'){
     if(!matchdayPreview||model.screen!=='matchday-preview'||!model.career||!model.store||model.revisionConflict||liveGame)return;
     const career=model.career,review=model.rosterReviewByUid;
-    const gate=checkMondayRosterGateForPlay(career);
+    const gate=checkMondayRosterGateForPlay(career,matchdayPreview.fixture?.date);
     if(gate.blocked){
       matchdayPreview=null;
       model.rosterDate=gate.firstRoundDate;
@@ -2529,7 +2539,8 @@ async function doAction(action,id,trigger){try{
     const fullRound=action==='career-round-play';
     if(model.screen!==(fullRound?'calendar':'career-game')||!current||!model.store||model.calendarSeason||model.revisionConflict)return;
     if(!fullRound&&!gamePreview)return;
-    const gate=checkMondayRosterGateForPlay(current);
+    const targetDate=fullRound?id:gameFixture.date;
+    const gate=checkMondayRosterGateForPlay(current,targetDate);
     if(gate.blocked){
       model.rosterDate=gate.firstRoundDate;
       clubSections.rosters='plantilla';
@@ -2537,7 +2548,6 @@ async function doAction(action,id,trigger){try{
       await setNotice(gate.message,'warn');
       return;
     }
-    const targetDate=fullRound?id:gameFixture.date;
     const nextPending=nextPendingRegularRound(current);
     if(!nextPending||targetDate!==nextPending.date){
       setNotice(`El calendario avanza en orden: primero corresponde disputar la Jornada ${nextPending?.round??''}.`,'warn');

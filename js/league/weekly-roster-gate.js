@@ -113,17 +113,32 @@ export function mondayWeeklyRosterRequirement(career, currentDate){
   };
 }
 
-export function checkMondayRosterGateForPlay(career, currentDate = ''){
-  const date = currentDate || career?.universe?.currentDate || career?.universe?.rosterCalendar?.[0]?.date || '';
-  const req = mondayWeeklyRosterRequirement(career, date);
-  if(!req.blocked){
-    return { blocked: false, ...req, message: '' };
+export function checkMondayRosterGateForPlay(career, targetDate = ''){
+  const currentDate = career?.universe?.currentDate || career?.universe?.fmClockDate || career?.universe?.rosterCalendar?.[0]?.date || '';
+  const checkDates = [currentDate];
+  if(targetDate && targetDate !== currentDate){
+    checkDates.push(targetDate);
+    const ownUid = career?.manager?.currentTeamUid;
+    if(career?.universe && ownUid){
+      const rounds = roundsForTeam(rosterPlanningCalendar(career), ownUid);
+      const targetRound = rounds.find(r => r.date === targetDate) ?? roundForWeek(rounds, targetDate);
+      if(targetRound?.week && (!currentDate || (targetRound.week >= currentDate && targetRound.week <= targetDate))){
+        checkDates.push(targetRound.week);
+      }
+    }
   }
-  return {
-    ...req,
-    blocked: true,
-    message: `Debes confirmar y entregar el Roster Semanal de ${req.phaseLabel || 'la semana'} antes de jugar o simular el próximo partido.`
-  };
+  for(const date of new Set(checkDates.filter(Boolean))){
+    const req = mondayWeeklyRosterRequirement(career, date);
+    if(req.blocked){
+      return {
+        ...req,
+        blocked: true,
+        message: `Debes confirmar y entregar el Roster Semanal de ${req.phaseLabel || 'la semana'} antes de jugar o simular el próximo partido.`
+      };
+    }
+  }
+  const req = mondayWeeklyRosterRequirement(career, targetDate || currentDate);
+  return { blocked: false, ...req, message: '' };
 }
 
 export function confirmWeeklyRosterDelivery(career, dateOrWeekKey){
@@ -289,7 +304,9 @@ export function weeklyRosterLockStatus(career, dateOrWeekKey, currentDate = null
   const midweekPassed = Boolean(
     clockDate && clockDate > weekMonday && clockDate <= weekSunday && weeklyUids.length >= 10
   );
-  const locked = submitted || weekStarted || midweekPassed;
+  const clubForWeek = teamForRosterDate(career, team, targetRound);
+  const hasCompositionIssue = rosterIssues({ ...clubForWeek, weeklyRosterUids: weeklyUids, dailyRosterUids: [] }, career.players).length > 0;
+  const locked = !hasCompositionIssue && (submitted || weekStarted || midweekPassed);
 
   const refDate = clockDate || targetRound.date;
   const injuredWeeklyUids = weeklyUids.filter(uid => {

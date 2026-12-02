@@ -131,7 +131,7 @@ export function generatePlayerSvgAvatar(player, teamUid = '', { extraClass = '' 
 export function renderPlayerAvatar({ player, teamUid = '', photos = {}, size = 'md', extraSvgClass = '' } = {}, esc = x => String(x ?? '')){
   const uid = player?.playerUid ?? '';
   const name = player?.name ?? 'Pelotero';
-  const customUrl = photos?.[uid] ?? DEFAULT_PLAYER_PHOTOS[uid] ?? (typeof player?.customPhotoUrl === 'string' ? player.customPhotoUrl : '');
+  const customUrl = photos?.[uid] ?? (typeof player?.customPhotoUrl === 'string' ? player.customPhotoUrl : '');
 
   if(customUrl){
     return `<div class="player-avatar size-${size}" data-avatar-tier="custom">

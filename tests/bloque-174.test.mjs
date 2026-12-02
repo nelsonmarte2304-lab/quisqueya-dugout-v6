@@ -26,6 +26,9 @@ import { positionFamiliarity } from '../js/league/player-bt-positions.js';
 import { readTeamLogos, teamLogo, lidomLogo } from '../js/ui/team-logos.js';
 import { readMediaAvatars, renderMediaAvatar } from '../js/ui/media-avatar.js';
 import { readPlayerPhotos, renderPlayerAvatar } from '../js/ui/player-avatar.js';
+import { editRosterLists } from '../js/league/rosters.js';
+import { checkMondayRosterGateForPlay, weeklyRosterLockStatus } from '../js/league/weekly-roster-gate.js';
+import { withCareerClock } from '../js/league/fm-calendar.js';
 
 const read = p => JSON.parse(readFileSync(new URL('../data/' + p, import.meta.url), 'utf8'));
 const catalog = read('catalogo_v6_base.json');
@@ -175,4 +178,46 @@ test('B17.4 (7): Fotos reales de jugadores precargadas desde ESPN con respaldo S
   assert.ok(readFileSync(new URL('../' + rel, import.meta.url)).length > 3000);
   const html = renderPlayerAvatar({ player: sample, photos });
   assert.match(html, /class="player-avatar-img"/);
+});
+
+test('B17.4 (8): Roster semanal con >10 importados permite quitar excedentes y no queda bloqueado', () => {
+  let career = makeCareer('escogido');
+  const team = career.teams.team_escogido;
+  const players = { ...career.players };
+  const extraImpUids = [];
+  for(let i = 0; i < 12; i++){
+    const uid = `pl_test_imp_${i}`;
+    players[uid] = { playerUid: uid, name: `Import Test ${i}`, listedPosition: 'OF', legacyRatings: { nationality: 'Importado' } };
+    extraImpUids.push(uid);
+  }
+  const natives = team.candidatePlayerUids.filter(u => players[u]?.legacyRatings?.nationality === 'Nativo');
+  const testTeam = { ...team, candidatePlayerUids: [...team.candidatePlayerUids, ...extraImpUids] };
+  const brokenWeekly = [...extraImpUids, ...natives.slice(0, 10)];
+  const brokenTeam = { ...testTeam, weeklyRosterUids: brokenWeekly, dailyRosterUids: [] };
+
+  // Debe permitir quitar importados aunque siga teniendo >10 (12 -> 11 -> 10)
+  const after1 = editRosterLists(brokenTeam, players, { list: 'weekly', playerUid: extraImpUids[0], included: false });
+  assert.equal(after1.weeklyRosterUids.length, brokenWeekly.length - 1);
+  const after2 = editRosterLists(after1, players, { list: 'weekly', playerUid: extraImpUids[1], included: false });
+  assert.equal(after2.weeklyRosterUids.length, brokenWeekly.length - 2);
+
+  // weeklyRosterLockStatus no debe bloquear edición si el roster semanal tiene composición inválida (>10 importados)
+  const d1 = career.universe.rosterCalendar[0].date;
+  const weekKey = career.universe.rosterCalendar[0].week;
+  career = {
+    ...career,
+    players,
+    teams: { ...career.teams, team_escogido: { ...testTeam, rosterPlan: { ...team.rosterPlan, weekly: { [weekKey]: brokenWeekly } } } },
+    universe: { ...career.universe, weeklyRosterSubmissions: { [career.universe.seasonLabel]: { [weekKey]: { deliveredAt: weekKey, count: brokenWeekly.length } } } }
+  };
+  assert.equal(weeklyRosterLockStatus(career, d1).locked, false);
+});
+
+test('B17.4 (9): Play by Play no puede saltarse la entrega del roster semanal al cruzar un lunes', () => {
+  let career = makeCareer('licey');
+  // Domingo 2026-10-18 previo al lunes 2026-10-19
+  career = withCareerClock(career, '2026-10-18');
+  const gate = checkMondayRosterGateForPlay(career, '2026-10-19');
+  assert.equal(gate.blocked, true);
+  assert.match(gate.message, /Roster Semanal/);
 });

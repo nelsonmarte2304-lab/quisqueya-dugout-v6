@@ -90,6 +90,7 @@ export function editRosterLists(team,players,{list,playerUid,included},{extraDai
   const next={...team,[field]:included?[...selected,playerUid]:selected.filter(uid=>uid!==playerUid)};
   if(list==='weekly'&&!included)
     next.dailyRosterUids=team.dailyRosterUids.filter(uid=>uid!==playerUid);
+  if(!included)return next;
   const [issue]=rosterIssues(next,players,{extraDailySlots});
   if(issue)throw Error(issue.message);
   return next;
