@@ -1,0 +1,27 @@
+.profile-heading { margin-block: 12px; }
+.profile-heading h2 { margin-bottom: 14px; }
+.profile-details, .profile-stats {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(min(135px, 100%), 1fr));
+  margin: 0;
+}
+.profile-stats > div {
+  background: var(--surface2);
+  border-radius: 8px;
+  padding: 12px;
+}
+.profile-details dt, .profile-stats dt { color: var(--muted); font-size: .85rem; }
+.profile-details dd, .profile-stats dd {
+  margin: 4px 0 0;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.profile-stats dd { font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+.profile-source { margin-block: 16px; }
+.profile-source > summary { cursor: pointer; width: fit-content; font-weight: 700; }
+.player-profile-link { text-align: left; }
+.career-box-score .player-profile-link:focus {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}

@@ -1,0 +1,7443 @@
+{
+  "alfred morillo": {
+    "name": "Alfred Morillo",
+    "id": 801219,
+    "pitches": [
+      {
+        "code": "FF",
+        "mph": 96.95,
+        "usage": 49.18,
+        "n": 30,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 88.01,
+        "usage": 29.51,
+        "n": 18,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 97.06,
+        "usage": 18.03,
+        "n": 11,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 86.9,
+        "usage": 3.28,
+        "n": 2,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "carl edwards jr": {
+    "name": "Carl Edwards Jr.",
+    "id": 605218,
+    "pitches": [
+      {
+        "code": "FF",
+        "mph": 91.81,
+        "usage": 53.14,
+        "n": 93,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 80.09,
+        "usage": 44.57,
+        "n": 78,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FT",
+        "mph": 90.97,
+        "usage": 2.29,
+        "n": 4,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "carlos pena": {
+    "name": "Carlos Peña",
+    "id": 685329,
+    "pitches": [
+      {
+        "code": "CH",
+        "mph": 85.56,
+        "usage": 35.59,
+        "n": 21,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 78.48,
+        "usage": 32.2,
+        "n": 19,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 91.72,
+        "usage": 28.81,
+        "n": 17,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 76.5,
+        "usage": 1.69,
+        "n": 1,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 90,
+        "usage": 1.69,
+        "n": 1,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "deury carrasco": {
+    "name": "Deury Carrasco",
+    "id": 672767,
+    "pitches": [
+      {
+        "code": "SI",
+        "mph": 94.91,
+        "usage": 39.68,
+        "n": 25,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 83.34,
+        "usage": 31.75,
+        "n": 20,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 95.33,
+        "usage": 14.29,
+        "n": 9,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 82.81,
+        "usage": 12.7,
+        "n": 8,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 88.8,
+        "usage": 1.59,
+        "n": 1,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "dylan file": {
+    "name": "Dylan File",
+    "id": 668766,
+    "pitches": [
+      {
+        "code": "SI",
+        "mph": 91.84,
+        "usage": 37.11,
+        "n": 72,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 83.91,
+        "usage": 18.56,
+        "n": 36,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 87.5,
+        "usage": 16.49,
+        "n": 32,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 92.52,
+        "usage": 14.95,
+        "n": 29,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 79.66,
+        "usage": 8.76,
+        "n": 17,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 84.12,
+        "usage": 4.12,
+        "n": 8,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "erick mejia": {
+    "name": "Erick Mejia",
+    "id": 625510,
+    "pitches": [
+      {
+        "code": "FC",
+        "mph": 89.34,
+        "usage": 41.43,
+        "n": 29,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 97.4,
+        "usage": 32.86,
+        "n": 23,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 94.63,
+        "usage": 25.71,
+        "n": 18,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "gerson garabito": {
+    "name": "Gerson Garabito",
+    "id": 642520,
+    "pitches": [
+      {
+        "code": "FF",
+        "mph": 92.35,
+        "usage": 29.17,
+        "n": 21,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 80.65,
+        "usage": 20.83,
+        "n": 15,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 92.09,
+        "usage": 19.44,
+        "n": 14,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 83.97,
+        "usage": 15.28,
+        "n": 11,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 88.16,
+        "usage": 11.11,
+        "n": 8,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 85.9,
+        "usage": 4.17,
+        "n": 3,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "genesis cabrera": {
+    "name": "Génesis Cabrera",
+    "id": 650893,
+    "pitches": [
+      {
+        "code": "CH",
+        "mph": 88.54,
+        "usage": 38.1,
+        "n": 24,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 84.16,
+        "usage": 33.33,
+        "n": 21,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 94.67,
+        "usage": 19.05,
+        "n": 12,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FT",
+        "mph": 94.65,
+        "usage": 9.52,
+        "n": 6,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "huascar ynoa": {
+    "name": "Huascar Ynoa",
+    "id": 660623,
+    "pitches": [
+      {
+        "code": "FF",
+        "mph": 95.67,
+        "usage": 62.5,
+        "n": 70,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 84.09,
+        "usage": 31.25,
+        "n": 35,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 95.5,
+        "usage": 3.57,
+        "n": 4,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 86.17,
+        "usage": 2.68,
+        "n": 3,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "jeurys familia": {
+    "name": "Jeurys Familia",
+    "id": 544727,
+    "pitches": [
+      {
+        "code": "FS",
+        "mph": 91.94,
+        "usage": 48.65,
+        "n": 18,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 83.38,
+        "usage": 21.62,
+        "n": 8,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 93.87,
+        "usage": 18.92,
+        "n": 7,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 94.12,
+        "usage": 10.81,
+        "n": 4,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "jhordany mezquita": {
+    "name": "Jhordany Mezquita",
+    "id": 674245,
+    "pitches": [
+      {
+        "code": "CH",
+        "mph": 86.27,
+        "usage": 33.75,
+        "n": 81,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 89.9,
+        "usage": 27.5,
+        "n": 66,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 76.88,
+        "usage": 20.42,
+        "n": 49,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 77.99,
+        "usage": 17.92,
+        "n": 43,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 89,
+        "usage": 0.42,
+        "n": 1,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "joan adon": {
+    "name": "Joan Adon",
+    "id": 672851,
+    "pitches": [
+      {
+        "code": "SI",
+        "mph": 93.76,
+        "usage": 33.33,
+        "n": 111,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 94.82,
+        "usage": 31.83,
+        "n": 106,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 80.9,
+        "usage": 23.42,
+        "n": 78,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 87.23,
+        "usage": 9.31,
+        "n": 31,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 82.82,
+        "usage": 1.8,
+        "n": 6,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 96.6,
+        "usage": 0.3,
+        "n": 1,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "jonathan aro": {
+    "name": "Jonathan Aro",
+    "id": 608167,
+    "pitches": [
+      {
+        "code": "FF",
+        "mph": 91.35,
+        "usage": 52.41,
+        "n": 76,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 82.76,
+        "usage": 26.21,
+        "n": 38,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 83.51,
+        "usage": 15.86,
+        "n": 23,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 90.03,
+        "usage": 4.14,
+        "n": 6,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 81.1,
+        "usage": 1.38,
+        "n": 2,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "jonathan hernandez": {
+    "name": "Jonathan Hernández",
+    "id": 642546,
+    "pitches": [
+      {
+        "code": "SL",
+        "mph": 89.58,
+        "usage": 51.46,
+        "n": 53,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 96.34,
+        "usage": 39.81,
+        "n": 41,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 97.09,
+        "usage": 6.8,
+        "n": 7,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 90.6,
+        "usage": 1.94,
+        "n": 2,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "jorge alcala": {
+    "name": "Jorge Alcala",
+    "id": 660896,
+    "pitches": [
+      {
+        "code": "FF",
+        "mph": 94.29,
+        "usage": 35.8,
+        "n": 29,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 93.61,
+        "usage": 25.93,
+        "n": 21,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 88.03,
+        "usage": 23.46,
+        "n": 19,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 82.21,
+        "usage": 9.88,
+        "n": 8,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 83.7,
+        "usage": 4.94,
+        "n": 4,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "jorge tavarez": {
+    "name": "Jorge Tavarez",
+    "id": 664590,
+    "pitches": [
+      {
+        "code": "CU",
+        "mph": 80.87,
+        "usage": 29.14,
+        "n": 51,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 84.19,
+        "usage": 26.86,
+        "n": 47,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 90.21,
+        "usage": 21.14,
+        "n": 37,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 90.53,
+        "usage": 12.57,
+        "n": 22,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 86.35,
+        "usage": 5.71,
+        "n": 10,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 87.5,
+        "usage": 4.57,
+        "n": 8,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "jose leclerc": {
+    "name": "José Leclerc",
+    "id": 600917,
+    "pitches": [
+      {
+        "code": "SL",
+        "mph": 85.12,
+        "usage": 47.89,
+        "n": 34,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 93.3,
+        "usage": 38.03,
+        "n": 27,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 88.61,
+        "usage": 12.68,
+        "n": 9,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FT",
+        "mph": 94.4,
+        "usage": 1.41,
+        "n": 1,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "junior fernandez": {
+    "name": "Junior Fernández",
+    "id": 658551,
+    "pitches": [
+      {
+        "code": "FF",
+        "mph": 95.86,
+        "usage": 40.38,
+        "n": 42,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 95.44,
+        "usage": 39.42,
+        "n": 41,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 86.89,
+        "usage": 15.38,
+        "n": 16,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 86.15,
+        "usage": 3.85,
+        "n": 4,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 88,
+        "usage": 0.96,
+        "n": 1,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "justin martinez": {
+    "name": "Justin Martinez",
+    "id": 679885,
+    "pitches": [
+      {
+        "code": "SI",
+        "mph": 99.21,
+        "usage": 70.87,
+        "n": 73,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 96.23,
+        "usage": 22.33,
+        "n": 23,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 92.28,
+        "usage": 5.83,
+        "n": 6,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 89.2,
+        "usage": 0.97,
+        "n": 1,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "leandro lopez": {
+    "name": "Leandro Lopez",
+    "id": 699214,
+    "pitches": [
+      {
+        "code": "FF",
+        "mph": 95.78,
+        "usage": 56.52,
+        "n": 78,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 85.66,
+        "usage": 25.36,
+        "n": 35,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 88.49,
+        "usage": 7.25,
+        "n": 10,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 94.39,
+        "usage": 5.07,
+        "n": 7,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 83.47,
+        "usage": 4.35,
+        "n": 6,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 88.35,
+        "usage": 1.45,
+        "n": 2,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "luis gonzalez": {
+    "name": "Luis González",
+    "id": 593574,
+    "pitches": [
+      {
+        "code": "SL",
+        "mph": 82.79,
+        "usage": 44.9,
+        "n": 22,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 90.47,
+        "usage": 22.45,
+        "n": 11,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 91.11,
+        "usage": 20.41,
+        "n": 10,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 83.04,
+        "usage": 10.2,
+        "n": 5,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 90,
+        "usage": 2.04,
+        "n": 1,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "luis pena": {
+    "name": "Luis Pena",
+    "id": 677667,
+    "pitches": [
+      {
+        "code": "SL",
+        "mph": 84.35,
+        "usage": 32.2,
+        "n": 19,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 85.63,
+        "usage": 25.42,
+        "n": 15,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 91.19,
+        "usage": 18.64,
+        "n": 11,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 91.25,
+        "usage": 16.95,
+        "n": 10,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 85.3,
+        "usage": 6.78,
+        "n": 4,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "luis reyes": {
+    "name": "Luis Reyes",
+    "id": 642530,
+    "pitches": [
+      {
+        "code": "SI",
+        "mph": 92.37,
+        "usage": 60,
+        "n": 6,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 83.33,
+        "usage": 30,
+        "n": 3,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 87.9,
+        "usage": 10,
+        "n": 1,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "nathanael heredia": {
+    "name": "Nathanael Heredia",
+    "id": 678975,
+    "pitches": [
+      {
+        "code": "SI",
+        "mph": 95.1,
+        "usage": 58.67,
+        "n": 44,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 84.92,
+        "usage": 33.33,
+        "n": 25,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 93.22,
+        "usage": 8,
+        "n": 6,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "rafael montero": {
+    "name": "Rafael Montero",
+    "id": 606160,
+    "pitches": [
+      {
+        "code": "FF",
+        "mph": 93.06,
+        "usage": 50,
+        "n": 40,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 88.68,
+        "usage": 45,
+        "n": 36,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 85.28,
+        "usage": 5,
+        "n": 4,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "randy vasquez": {
+    "name": "Randy Vásquez",
+    "id": 681190,
+    "pitches": [
+      {
+        "code": "SI",
+        "mph": 92.95,
+        "usage": 42.39,
+        "n": 39,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 94.75,
+        "usage": 31.52,
+        "n": 29,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 89.5,
+        "usage": 14.13,
+        "n": 13,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 84.67,
+        "usage": 7.61,
+        "n": 7,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 82.17,
+        "usage": 3.26,
+        "n": 3,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 87.8,
+        "usage": 1.09,
+        "n": 1,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "raul brito": {
+    "name": "Raul Brito",
+    "id": 669993,
+    "pitches": [
+      {
+        "code": "FF",
+        "mph": 94.11,
+        "usage": 43.3,
+        "n": 42,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 77.86,
+        "usage": 39.18,
+        "n": 38,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 93.04,
+        "usage": 11.34,
+        "n": 11,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 83.53,
+        "usage": 6.19,
+        "n": 6,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "roddery munoz": {
+    "name": "Roddery Muñoz",
+    "id": 682610,
+    "pitches": [
+      {
+        "code": "SL",
+        "mph": 84.82,
+        "usage": 38.46,
+        "n": 5,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 90.9,
+        "usage": 23.08,
+        "n": 3,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 91.87,
+        "usage": 23.08,
+        "n": 3,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 93.15,
+        "usage": 15.38,
+        "n": 2,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "ryan hendrix": {
+    "name": "Ryan Hendrix",
+    "id": 641682,
+    "pitches": [
+      {
+        "code": "SI",
+        "mph": 96.83,
+        "usage": 53.21,
+        "n": 58,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 87.58,
+        "usage": 16.51,
+        "n": 18,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 88.3,
+        "usage": 14.68,
+        "n": 16,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 97.27,
+        "usage": 11.93,
+        "n": 13,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 87.95,
+        "usage": 3.67,
+        "n": 4,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "sadrac franco": {
+    "name": "Sadrac Franco",
+    "id": 677614,
+    "pitches": [
+      {
+        "code": "SI",
+        "mph": 95.86,
+        "usage": 67.74,
+        "n": 42,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 83.02,
+        "usage": 20.97,
+        "n": 13,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 97.37,
+        "usage": 9.68,
+        "n": 6,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 86.2,
+        "usage": 1.61,
+        "n": 1,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "wilkin ramos": {
+    "name": "Wilkin Ramos",
+    "id": 678576,
+    "pitches": [
+      {
+        "code": "SI",
+        "mph": 94.96,
+        "usage": 75.76,
+        "n": 50,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 78.12,
+        "usage": 24.24,
+        "n": 16,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "carlos belen": {
+    "name": "Carlos Belen",
+    "id": 627893,
+    "pitches": [
+      {
+        "code": "SI",
+        "mph": 95.05,
+        "usage": 50.57,
+        "n": 44,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 95.53,
+        "usage": 27.59,
+        "n": 24,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 85.19,
+        "usage": 12.64,
+        "n": 11,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 86.12,
+        "usage": 4.6,
+        "n": 4,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 87.2,
+        "usage": 4.6,
+        "n": 4,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "darlin saladin": {
+    "name": "Darlin Saladin",
+    "id": 692404,
+    "pitches": [
+      {
+        "code": "CH",
+        "mph": 87.29,
+        "usage": 38.89,
+        "n": 21,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 95.08,
+        "usage": 31.48,
+        "n": 17,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 92.86,
+        "usage": 16.67,
+        "n": 9,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 82.58,
+        "usage": 7.41,
+        "n": 4,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 84,
+        "usage": 5.56,
+        "n": 3,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "diego castillo": {
+    "name": "Diego Castillo",
+    "id": 650895,
+    "pitches": [
+      {
+        "code": "SI",
+        "mph": 91.29,
+        "usage": 90.91,
+        "n": 10,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 85.8,
+        "usage": 9.09,
+        "n": 1,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "domingo robles": {
+    "name": "Domingo Robles",
+    "id": 660781,
+    "pitches": [
+      {
+        "code": "CH",
+        "mph": 84.26,
+        "usage": 35.9,
+        "n": 14,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 81.16,
+        "usage": 28.21,
+        "n": 11,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 91.06,
+        "usage": 23.08,
+        "n": 9,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 77.86,
+        "usage": 12.82,
+        "n": 5,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "domingo tapia": {
+    "name": "Domingo Tapia",
+    "id": 593619,
+    "pitches": [
+      {
+        "code": "FF",
+        "mph": 92.54,
+        "usage": 57.14,
+        "n": 8,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 92.12,
+        "usage": 28.57,
+        "n": 4,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 82.7,
+        "usage": 14.29,
+        "n": 2,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "eddy yean": {
+    "name": "Eddy Yean",
+    "id": 678868,
+    "pitches": [
+      {
+        "code": "SI",
+        "mph": 95.84,
+        "usage": 66.14,
+        "n": 84,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 86.56,
+        "usage": 18.11,
+        "n": 23,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 88.34,
+        "usage": 11.02,
+        "n": 14,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 96.66,
+        "usage": 3.94,
+        "n": 5,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 85.9,
+        "usage": 0.79,
+        "n": 1,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "enny romero": {
+    "name": "Enny Romero",
+    "id": 544836,
+    "pitches": [
+      {
+        "code": "FF",
+        "mph": 92.05,
+        "usage": 38.08,
+        "n": 107,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 92.31,
+        "usage": 38.08,
+        "n": 107,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 82.77,
+        "usage": 21.35,
+        "n": 60,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 86.86,
+        "usage": 2.49,
+        "n": 7,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "esmil rogers": {
+    "name": "Esmil Rogers",
+    "id": 469134,
+    "pitches": [
+      {
+        "code": "FF",
+        "mph": 89.29,
+        "usage": 27.52,
+        "n": 30,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 75.68,
+        "usage": 23.85,
+        "n": 26,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 88.24,
+        "usage": 19.27,
+        "n": 21,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 86.17,
+        "usage": 14.68,
+        "n": 16,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 81.79,
+        "usage": 14.68,
+        "n": 16,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "felipe de la cruz": {
+    "name": "Felipe De La Cruz",
+    "id": 700370,
+    "pitches": [
+      {
+        "code": "SI",
+        "mph": 96.35,
+        "usage": 68.29,
+        "n": 28,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 84.21,
+        "usage": 31.71,
+        "n": 13,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "geison urbaez": {
+    "name": "Geison Urbaez",
+    "id": 696064,
+    "pitches": [
+      {
+        "code": "SI",
+        "mph": 94.93,
+        "usage": 49.38,
+        "n": 79,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 85.16,
+        "usage": 24.38,
+        "n": 39,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 85.06,
+        "usage": 15,
+        "n": 24,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 88.09,
+        "usage": 10,
+        "n": 16,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 79.5,
+        "usage": 0.62,
+        "n": 1,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 91.7,
+        "usage": 0.62,
+        "n": 1,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "geronimo franzua": {
+    "name": "Geronimo Franzua",
+    "id": 601980,
+    "pitches": [
+      {
+        "code": "FF",
+        "mph": 92.22,
+        "usage": 64.1,
+        "n": 50,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 85.78,
+        "usage": 17.95,
+        "n": 14,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 90.34,
+        "usage": 8.97,
+        "n": 7,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 81.56,
+        "usage": 6.41,
+        "n": 5,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 92.9,
+        "usage": 2.56,
+        "n": 2,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "gregory santos": {
+    "name": "Gregory Santos",
+    "id": 666619,
+    "pitches": [
+      {
+        "code": "SI",
+        "mph": 97.55,
+        "usage": 62.02,
+        "n": 80,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 92.12,
+        "usage": 30.23,
+        "n": 39,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 95.23,
+        "usage": 5.43,
+        "n": 7,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 84.33,
+        "usage": 2.33,
+        "n": 3,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "hancel rincon": {
+    "name": "Hancel Rincon",
+    "id": 684516,
+    "pitches": [
+      {
+        "code": "SI",
+        "mph": 92.46,
+        "usage": 43.89,
+        "n": 97,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 95.52,
+        "usage": 39.82,
+        "n": 88,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 85.79,
+        "usage": 9.5,
+        "n": 21,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 87.69,
+        "usage": 4.98,
+        "n": 11,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 88.25,
+        "usage": 1.81,
+        "n": 4,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "jaime barria": {
+    "name": "Jaime Barria",
+    "id": 642545,
+    "pitches": [
+      {
+        "code": "SI",
+        "mph": 91.72,
+        "usage": 39.13,
+        "n": 72,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 84.24,
+        "usage": 31.52,
+        "n": 58,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 85.53,
+        "usage": 21.74,
+        "n": 40,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 90.34,
+        "usage": 7.61,
+        "n": 14,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "jefry yan": {
+    "name": "Jefry Yan",
+    "id": 642376,
+    "pitches": [
+      {
+        "code": "SI",
+        "mph": 96.29,
+        "usage": 33.33,
+        "n": 30,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 97.56,
+        "usage": 30,
+        "n": 27,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 87.12,
+        "usage": 20,
+        "n": 18,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 96.35,
+        "usage": 12.22,
+        "n": 11,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 88.8,
+        "usage": 4.44,
+        "n": 4,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "jhan marinez": {
+    "name": "Jhan Mariñez",
+    "id": 501697,
+    "pitches": [
+      {
+        "code": "SI",
+        "mph": 93.05,
+        "usage": 53.29,
+        "n": 81,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 84.99,
+        "usage": 32.89,
+        "n": 50,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 87.08,
+        "usage": 6.58,
+        "n": 10,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 86.45,
+        "usage": 5.26,
+        "n": 8,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 95.57,
+        "usage": 1.97,
+        "n": 3,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "junior santos": {
+    "name": "Junior Santos",
+    "id": 681744,
+    "pitches": [
+      {
+        "code": "SI",
+        "mph": 92.85,
+        "usage": 74.14,
+        "n": 43,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 80.92,
+        "usage": 15.52,
+        "n": 9,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 82.32,
+        "usage": 8.62,
+        "n": 5,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 81.6,
+        "usage": 1.72,
+        "n": 1,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "luis garcia": {
+    "name": "Luis García",
+    "id": 472610,
+    "pitches": [
+      {
+        "code": "FF",
+        "mph": 93.52,
+        "usage": 67.21,
+        "n": 123,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 83.67,
+        "usage": 26.23,
+        "n": 48,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 94.53,
+        "usage": 3.83,
+        "n": 7,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 84.4,
+        "usage": 1.64,
+        "n": 3,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FS",
+        "mph": 84.7,
+        "usage": 1.09,
+        "n": 2,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "luis moreno": {
+    "name": "Luis Moreno",
+    "id": 691032,
+    "pitches": [
+      {
+        "code": "SI",
+        "mph": 92.38,
+        "usage": 42.01,
+        "n": 92,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 82.32,
+        "usage": 24.2,
+        "n": 53,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 78.99,
+        "usage": 18.26,
+        "n": 40,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 86.89,
+        "usage": 10.5,
+        "n": 23,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 92.56,
+        "usage": 3.2,
+        "n": 7,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 86.22,
+        "usage": 1.83,
+        "n": 4,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "melkis hernandez": {
+    "name": "Melkis Hernández",
+    "id": 800292,
+    "pitches": [
+      {
+        "code": "SL",
+        "mph": 83.45,
+        "usage": 29.17,
+        "n": 14,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 92.74,
+        "usage": 22.92,
+        "n": 11,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 87.76,
+        "usage": 20.83,
+        "n": 10,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 90.83,
+        "usage": 16.67,
+        "n": 8,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 92.68,
+        "usage": 10.42,
+        "n": 5,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "oddy nunez": {
+    "name": "Oddy Nunez",
+    "id": 664573,
+    "pitches": [
+      {
+        "code": "SI",
+        "mph": 92.23,
+        "usage": 44.44,
+        "n": 36,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 82.23,
+        "usage": 27.16,
+        "n": 22,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 84.66,
+        "usage": 24.69,
+        "n": 20,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 90.17,
+        "usage": 3.7,
+        "n": 3,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "oscar de la cruz": {
+    "name": "Oscar De La Cruz",
+    "id": 642601,
+    "pitches": [
+      {
+        "code": "SI",
+        "mph": 91.51,
+        "usage": 52.69,
+        "n": 137,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 82.9,
+        "usage": 11.54,
+        "n": 30,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 86.15,
+        "usage": 10,
+        "n": 26,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 91.55,
+        "usage": 9.23,
+        "n": 24,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 78.83,
+        "usage": 8.85,
+        "n": 23,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 86.8,
+        "usage": 7.69,
+        "n": 20,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "patrick weigel": {
+    "name": "Patrick Weigel",
+    "id": 622256,
+    "pitches": [
+      {
+        "code": "SL",
+        "mph": 83.36,
+        "usage": 57.04,
+        "n": 81,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 92.6,
+        "usage": 17.61,
+        "n": 25,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 88.79,
+        "usage": 16.2,
+        "n": 23,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 83.98,
+        "usage": 4.23,
+        "n": 6,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "ST",
+        "mph": 82.03,
+        "usage": 2.11,
+        "n": 3,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 80.4,
+        "usage": 1.41,
+        "n": 2,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 93.15,
+        "usage": 1.41,
+        "n": 2,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "pedro strop": {
+    "name": "Pedro Strop",
+    "id": 467008,
+    "pitches": [
+      {
+        "code": "SL",
+        "mph": 82.19,
+        "usage": 45.83,
+        "n": 22,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 90.84,
+        "usage": 27.08,
+        "n": 13,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 91.41,
+        "usage": 14.58,
+        "n": 7,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 79.97,
+        "usage": 8.33,
+        "n": 4,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 87.9,
+        "usage": 4.17,
+        "n": 2,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "raffi vizcaino": {
+    "name": "Raffi Vizcaíno",
+    "id": 642563,
+    "pitches": [
+      {
+        "code": "SI",
+        "mph": 95.15,
+        "usage": 44,
+        "n": 22,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 84.17,
+        "usage": 32,
+        "n": 16,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 95.34,
+        "usage": 10,
+        "n": 5,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 86.17,
+        "usage": 6,
+        "n": 3,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 80.6,
+        "usage": 4,
+        "n": 2,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 86.95,
+        "usage": 4,
+        "n": 2,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "richard guasch": {
+    "name": "Richard Guasch",
+    "id": 683014,
+    "pitches": [
+      {
+        "code": "SL",
+        "mph": 84.75,
+        "usage": 53.4,
+        "n": 55,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 94.04,
+        "usage": 29.13,
+        "n": 30,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 91.12,
+        "usage": 11.65,
+        "n": 12,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 83.95,
+        "usage": 1.94,
+        "n": 2,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 81.75,
+        "usage": 1.94,
+        "n": 2,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 93.85,
+        "usage": 1.94,
+        "n": 2,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "sammy peralta": {
+    "name": "Sammy Peralta",
+    "id": 671111,
+    "pitches": [
+      {
+        "code": "CH",
+        "mph": 86.14,
+        "usage": 58.82,
+        "n": 50,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 79.98,
+        "usage": 36.47,
+        "n": 31,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 88.48,
+        "usage": 4.71,
+        "n": 4,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "spencer bivens": {
+    "name": "Spencer Bivens",
+    "id": 702352,
+    "pitches": [
+      {
+        "code": "SI",
+        "mph": 93.3,
+        "usage": 46.23,
+        "n": 98,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 81.5,
+        "usage": 41.51,
+        "n": 88,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 86.58,
+        "usage": 8.02,
+        "n": 17,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 86.56,
+        "usage": 2.36,
+        "n": 5,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 78.8,
+        "usage": 1.42,
+        "n": 3,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 92.3,
+        "usage": 0.47,
+        "n": 1,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "trevor bauer": {
+    "name": "Trevor Bauer",
+    "id": 545333,
+    "pitches": [
+      {
+        "code": "FF",
+        "mph": 92.47,
+        "usage": 33.48,
+        "n": 74,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 78.89,
+        "usage": 18.1,
+        "n": 40,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 92.64,
+        "usage": 15.38,
+        "n": 34,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 82.54,
+        "usage": 15.38,
+        "n": 34,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 84.55,
+        "usage": 9.05,
+        "n": 20,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 86.24,
+        "usage": 8.6,
+        "n": 19,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "adam seminaris": {
+    "name": "Adam Seminaris",
+    "id": 694372,
+    "pitches": [
+      {
+        "code": "CH",
+        "mph": 85.23,
+        "usage": 51.28,
+        "n": 40,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 81.71,
+        "usage": 33.33,
+        "n": 26,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 75.57,
+        "usage": 15.38,
+        "n": 12,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "alex young": {
+    "name": "Alex Young",
+    "id": 622065,
+    "pitches": [
+      {
+        "code": "CH",
+        "mph": 83.01,
+        "usage": 28.42,
+        "n": 27,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 88.66,
+        "usage": 26.32,
+        "n": 25,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 79.32,
+        "usage": 20,
+        "n": 19,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 81.96,
+        "usage": 17.89,
+        "n": 17,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 88.48,
+        "usage": 5.26,
+        "n": 5,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 81.85,
+        "usage": 2.11,
+        "n": 2,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "alimber santa": {
+    "name": "Alimber Santa",
+    "id": 695001,
+    "pitches": [
+      {
+        "code": "FC",
+        "mph": 87.49,
+        "usage": 50,
+        "n": 23,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 95.29,
+        "usage": 47.83,
+        "n": 22,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 85.5,
+        "usage": 2.17,
+        "n": 1,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "anderson pilar": {
+    "name": "Anderson Pilar",
+    "id": 666768,
+    "pitches": [
+      {
+        "code": "FC",
+        "mph": 88.48,
+        "usage": 37.21,
+        "n": 32,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 93.68,
+        "usage": 34.88,
+        "n": 30,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 84.4,
+        "usage": 19.77,
+        "n": 17,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 93.79,
+        "usage": 8.14,
+        "n": 7,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "antonio santos": {
+    "name": "Antonio Santos",
+    "id": 665733,
+    "pitches": [
+      {
+        "code": "SI",
+        "mph": 92.24,
+        "usage": 42.37,
+        "n": 50,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 82.08,
+        "usage": 22.03,
+        "n": 26,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 92.68,
+        "usage": 11.02,
+        "n": 13,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 84.43,
+        "usage": 10.17,
+        "n": 12,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 86.67,
+        "usage": 9.32,
+        "n": 11,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 78.72,
+        "usage": 5.08,
+        "n": 6,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "brent honeywell": {
+    "name": "Brent Honeywell",
+    "id": 641703,
+    "pitches": [
+      {
+        "code": "FF",
+        "mph": 91.84,
+        "usage": 57.41,
+        "n": 62,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "ST",
+        "mph": 82.71,
+        "usage": 15.74,
+        "n": 17,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 83.85,
+        "usage": 11.11,
+        "n": 12,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 81.16,
+        "usage": 10.19,
+        "n": 11,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SC",
+        "mph": 79.47,
+        "usage": 2.78,
+        "n": 3,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 79.35,
+        "usage": 1.85,
+        "n": 2,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 85.1,
+        "usage": 0.93,
+        "n": 1,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "bryan rodriguez": {
+    "name": "Bryan Rodriguez",
+    "id": 594029,
+    "pitches": [
+      {
+        "code": "SI",
+        "mph": 91.52,
+        "usage": 51.3,
+        "n": 79,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 83.29,
+        "usage": 24.03,
+        "n": 37,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 83.5,
+        "usage": 16.88,
+        "n": 26,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 79.68,
+        "usage": 3.9,
+        "n": 6,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 90.58,
+        "usage": 3.25,
+        "n": 5,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 87.5,
+        "usage": 0.65,
+        "n": 1,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "christian montes de oca": {
+    "name": "Christian Montes De Oca",
+    "id": 801216,
+    "pitches": [
+      {
+        "code": "SI",
+        "mph": 92.81,
+        "usage": 41.67,
+        "n": 10,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 84.79,
+        "usage": 33.33,
+        "n": 8,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 93.28,
+        "usage": 25,
+        "n": 6,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "cristopher molina": {
+    "name": "Cristopher Molina",
+    "id": 650654,
+    "pitches": [
+      {
+        "code": "SL",
+        "mph": 83.32,
+        "usage": 37.71,
+        "n": 89,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 93.61,
+        "usage": 33.47,
+        "n": 79,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 89,
+        "usage": 17.8,
+        "n": 42,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 93.72,
+        "usage": 6.78,
+        "n": 16,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 88.37,
+        "usage": 4.24,
+        "n": 10,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "emiliano teodo": {
+    "name": "Emiliano Teodo",
+    "id": 693713,
+    "pitches": [
+      {
+        "code": "SI",
+        "mph": 96.26,
+        "usage": 58.51,
+        "n": 55,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 88.8,
+        "usage": 34.04,
+        "n": 32,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 89.33,
+        "usage": 6.38,
+        "n": 6,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 95.4,
+        "usage": 1.06,
+        "n": 1,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "emilio vargas": {
+    "name": "Emilio Vargas",
+    "id": 642496,
+    "pitches": [
+      {
+        "code": "FF",
+        "mph": 91.33,
+        "usage": 40,
+        "n": 36,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 80.72,
+        "usage": 33.33,
+        "n": 30,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 84.14,
+        "usage": 13.33,
+        "n": 12,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 90.71,
+        "usage": 11.11,
+        "n": 10,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 79.8,
+        "usage": 2.22,
+        "n": 2,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "enmanuel mejia": {
+    "name": "Enmanuel Mejia",
+    "id": 684871,
+    "pitches": [
+      {
+        "code": "FF",
+        "mph": 95.36,
+        "usage": 51.11,
+        "n": 92,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 87.82,
+        "usage": 35.56,
+        "n": 64,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 89.69,
+        "usage": 8.33,
+        "n": 15,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 85.85,
+        "usage": 3.33,
+        "n": 6,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 85.8,
+        "usage": 1.67,
+        "n": 3,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "enoli paredes": {
+    "name": "Enoli Paredes",
+    "id": 660600,
+    "pitches": [
+      {
+        "code": "FC",
+        "mph": 87.99,
+        "usage": 44.34,
+        "n": 47,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 93.15,
+        "usage": 37.74,
+        "n": 40,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 84.7,
+        "usage": 10.38,
+        "n": 11,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 91.27,
+        "usage": 5.66,
+        "n": 6,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 86.35,
+        "usage": 1.89,
+        "n": 2,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "frank garces": {
+    "name": "Frank Garces",
+    "id": 571057,
+    "pitches": [
+      {
+        "code": "CH",
+        "mph": 83.94,
+        "usage": 66.67,
+        "n": 14,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 90.42,
+        "usage": 19.05,
+        "n": 4,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 76.97,
+        "usage": 14.29,
+        "n": 3,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "gregori louis": {
+    "name": "Gregori Louis",
+    "id": 805774,
+    "pitches": [
+      {
+        "code": "FF",
+        "mph": 92.36,
+        "usage": 64.29,
+        "n": 9,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 86.23,
+        "usage": 21.43,
+        "n": 3,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 94.3,
+        "usage": 14.29,
+        "n": 2,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "hansel robles": {
+    "name": "Hansel Robles",
+    "id": 570663,
+    "pitches": [
+      {
+        "code": "SI",
+        "mph": 92.03,
+        "usage": 42.77,
+        "n": 68,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 93.7,
+        "usage": 21.38,
+        "n": 34,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 86.8,
+        "usage": 16.98,
+        "n": 27,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 85.51,
+        "usage": 8.81,
+        "n": 14,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 88.21,
+        "usage": 6.29,
+        "n": 10,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FS",
+        "mph": 86.75,
+        "usage": 3.77,
+        "n": 6,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "helcris olivarez": {
+    "name": "Helcris Olivárez",
+    "id": 672487,
+    "pitches": [
+      {
+        "code": "SI",
+        "mph": 97.9,
+        "usage": 48.08,
+        "n": 25,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 84.28,
+        "usage": 34.62,
+        "n": 18,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 97.79,
+        "usage": 15.38,
+        "n": 8,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 83.5,
+        "usage": 1.92,
+        "n": 1,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "jackson goddard": {
+    "name": "Jackson Goddard",
+    "id": 680725,
+    "pitches": [
+      {
+        "code": "FF",
+        "mph": 92.35,
+        "usage": 63.33,
+        "n": 133,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 86.36,
+        "usage": 14.76,
+        "n": 31,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 80.28,
+        "usage": 10.95,
+        "n": 23,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 83.83,
+        "usage": 8.57,
+        "n": 18,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 86.87,
+        "usage": 1.43,
+        "n": 3,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 93.2,
+        "usage": 0.95,
+        "n": 2,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "jake eder": {
+    "name": "Jake Eder",
+    "id": 671109,
+    "pitches": [
+      {
+        "code": "SI",
+        "mph": 92.4,
+        "usage": 42.86,
+        "n": 114,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 82.85,
+        "usage": 19.92,
+        "n": 53,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 82.14,
+        "usage": 19.17,
+        "n": 51,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 91.87,
+        "usage": 11.28,
+        "n": 30,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 75.97,
+        "usage": 6.77,
+        "n": 18,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "jared wetherbee": {
+    "name": "Jared Wetherbee",
+    "id": 695244,
+    "pitches": [
+      {
+        "code": "FF",
+        "mph": 91.66,
+        "usage": 55.06,
+        "n": 49,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 84.88,
+        "usage": 17.98,
+        "n": 16,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 78.74,
+        "usage": 8.99,
+        "n": 8,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 92.34,
+        "usage": 8.99,
+        "n": 8,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 84.5,
+        "usage": 8.99,
+        "n": 8,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "jimmy cordero": {
+    "name": "Jimmy Cordero",
+    "id": 622772,
+    "pitches": [
+      {
+        "code": "SI",
+        "mph": 95.91,
+        "usage": 50.98,
+        "n": 52,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 84.23,
+        "usage": 21.57,
+        "n": 22,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 95.75,
+        "usage": 18.63,
+        "n": 19,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 93.16,
+        "usage": 4.9,
+        "n": 5,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 86,
+        "usage": 3.92,
+        "n": 4,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "joel cesar": {
+    "name": "Joel Cesar",
+    "id": 666802,
+    "pitches": [
+      {
+        "code": "FF",
+        "mph": 94.73,
+        "usage": 54.64,
+        "n": 53,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 85.29,
+        "usage": 31.96,
+        "n": 31,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 87.45,
+        "usage": 6.19,
+        "n": 6,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 85.75,
+        "usage": 4.12,
+        "n": 4,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 94.97,
+        "usage": 3.09,
+        "n": 3,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "jose ledesma": {
+    "name": "Jose Ledesma",
+    "id": 702874,
+    "pitches": [
+      {
+        "code": "SI",
+        "mph": 93.98,
+        "usage": 56.36,
+        "n": 31,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 85.8,
+        "usage": 18.18,
+        "n": 10,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 83.11,
+        "usage": 18.18,
+        "n": 10,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 90.4,
+        "usage": 7.27,
+        "n": 4,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "jose lopez": {
+    "name": "José Lopez",
+    "id": 673111,
+    "pitches": [
+      {
+        "code": "SI",
+        "mph": 94.85,
+        "usage": 42.86,
+        "n": 21,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 94.5,
+        "usage": 22.45,
+        "n": 11,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 87.03,
+        "usage": 18.37,
+        "n": 9,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 83.17,
+        "usage": 16.33,
+        "n": 8,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "kelvin caceres": {
+    "name": "Kelvin Cáceres",
+    "id": 680983,
+    "pitches": [
+      {
+        "code": "SI",
+        "mph": 94.33,
+        "usage": 30,
+        "n": 3,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 88.27,
+        "usage": 30,
+        "n": 3,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 78.95,
+        "usage": 20,
+        "n": 2,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 86.2,
+        "usage": 10,
+        "n": 1,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 86.9,
+        "usage": 10,
+        "n": 1,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "luis velasquez": {
+    "name": "Luis Velasquez",
+    "id": 686433,
+    "pitches": [
+      {
+        "code": "SI",
+        "mph": 94.17,
+        "usage": 50,
+        "n": 22,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 96.28,
+        "usage": 20.45,
+        "n": 9,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 84.29,
+        "usage": 18.18,
+        "n": 8,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 82.94,
+        "usage": 11.36,
+        "n": 5,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "miguel ullola": {
+    "name": "Miguel Ullola",
+    "id": 699044,
+    "pitches": [
+      {
+        "code": "FF",
+        "mph": 94.16,
+        "usage": 51.02,
+        "n": 25,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 86.02,
+        "usage": 36.73,
+        "n": 18,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 84.85,
+        "usage": 12.24,
+        "n": 6,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "richard rodriguez": {
+    "name": "Richard Rodríguez",
+    "id": 593144,
+    "pitches": [
+      {
+        "code": "SI",
+        "mph": 89.55,
+        "usage": 48.28,
+        "n": 28,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 79.51,
+        "usage": 29.31,
+        "n": 17,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 81.15,
+        "usage": 20.69,
+        "n": 12,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 90.5,
+        "usage": 1.72,
+        "n": 1,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "tyler thomas": {
+    "name": "Tyler Thomas",
+    "id": 668869,
+    "pitches": [
+      {
+        "code": "CH",
+        "mph": 84.43,
+        "usage": 41.51,
+        "n": 22,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 77.58,
+        "usage": 28.3,
+        "n": 15,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 89.19,
+        "usage": 15.09,
+        "n": 8,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 74.17,
+        "usage": 7.55,
+        "n": 4,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 90.58,
+        "usage": 7.55,
+        "n": 4,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "wandisson charles": {
+    "name": "Wandisson Charles",
+    "id": 664301,
+    "pitches": [
+      {
+        "code": "FF",
+        "mph": 95.19,
+        "usage": 61.54,
+        "n": 16,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 87.67,
+        "usage": 34.62,
+        "n": 9,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 85.9,
+        "usage": 3.85,
+        "n": 1,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "wellington diaz": {
+    "name": "Wellington Diaz",
+    "id": 670905,
+    "pitches": [
+      {
+        "code": "SI",
+        "mph": 94.05,
+        "usage": 40,
+        "n": 12,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 89.61,
+        "usage": 26.67,
+        "n": 8,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 93.48,
+        "usage": 16.67,
+        "n": 5,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 84.74,
+        "usage": 16.67,
+        "n": 5,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "wily peralta": {
+    "name": "Wily Peralta",
+    "id": 503449,
+    "pitches": [
+      {
+        "code": "FF",
+        "mph": 91.95,
+        "usage": 42.53,
+        "n": 94,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 81.41,
+        "usage": 29.41,
+        "n": 65,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 82.46,
+        "usage": 24.43,
+        "n": 54,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 90.94,
+        "usage": 3.17,
+        "n": 7,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 86.2,
+        "usage": 0.45,
+        "n": 1,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "yerry rodriguez": {
+    "name": "Yerry Rodríguez",
+    "id": 666720,
+    "pitches": [
+      {
+        "code": "FC",
+        "mph": 88.78,
+        "usage": 38.79,
+        "n": 45,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 95.49,
+        "usage": 37.93,
+        "n": 44,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 82.22,
+        "usage": 16.38,
+        "n": 19,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 85.3,
+        "usage": 5.17,
+        "n": 6,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 90.95,
+        "usage": 1.72,
+        "n": 2,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "yovanny cruz": {
+    "name": "Yovanny Cruz",
+    "id": 672442,
+    "pitches": [
+      {
+        "code": "FC",
+        "mph": 90.08,
+        "usage": 56.76,
+        "n": 21,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 98.72,
+        "usage": 43.24,
+        "n": 16,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "yunior tur": {
+    "name": "Yunior Tur",
+    "id": 814305,
+    "pitches": [
+      {
+        "code": "FC",
+        "mph": 90.51,
+        "usage": 43.2,
+        "n": 54,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 94.09,
+        "usage": 39.2,
+        "n": 49,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 86.41,
+        "usage": 15.2,
+        "n": 19,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 85.2,
+        "usage": 2.4,
+        "n": 3,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "alex colome": {
+    "name": "Alex Colomé",
+    "id": 517008,
+    "pitches": [
+      {
+        "code": "FF",
+        "mph": 92.61,
+        "usage": 61.76,
+        "n": 63,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 88.11,
+        "usage": 36.27,
+        "n": 37,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 84.35,
+        "usage": 1.96,
+        "n": 2,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "aneurys zabala": {
+    "name": "Aneurys Zabala",
+    "id": 656008,
+    "pitches": [
+      {
+        "code": "SI",
+        "mph": 93.44,
+        "usage": 40.71,
+        "n": 46,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 92.93,
+        "usage": 20.35,
+        "n": 23,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 87.35,
+        "usage": 15.04,
+        "n": 17,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 81.47,
+        "usage": 14.16,
+        "n": 16,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 78.04,
+        "usage": 7.96,
+        "n": 9,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FS",
+        "mph": 82.9,
+        "usage": 1.77,
+        "n": 2,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "angel sanchez": {
+    "name": "Angel Sánchez",
+    "id": 605795,
+    "pitches": [
+      {
+        "code": "SI",
+        "mph": 92.33,
+        "usage": 56.34,
+        "n": 151,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 93.11,
+        "usage": 22.39,
+        "n": 60,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 86.87,
+        "usage": 10.07,
+        "n": 27,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 81.69,
+        "usage": 8.96,
+        "n": 24,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 84.8,
+        "usage": 1.49,
+        "n": 4,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 87.3,
+        "usage": 0.75,
+        "n": 2,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "brian mckenna": {
+    "name": "Brian McKenna",
+    "id": 691869,
+    "pitches": [
+      {
+        "code": "FF",
+        "mph": 92.57,
+        "usage": 61.29,
+        "n": 57,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 83.39,
+        "usage": 29.03,
+        "n": 27,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 92.32,
+        "usage": 9.68,
+        "n": 9,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "derek west": {
+    "name": "Derek West",
+    "id": 663723,
+    "pitches": [
+      {
+        "code": "FF",
+        "mph": 93.2,
+        "usage": 60,
+        "n": 6,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 82.7,
+        "usage": 30,
+        "n": 3,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 82.2,
+        "usage": 10,
+        "n": 1,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "domingo german": {
+    "name": "Domingo Germán",
+    "id": 593334,
+    "pitches": [
+      {
+        "code": "FF",
+        "mph": 93.33,
+        "usage": 50,
+        "n": 7,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 85.9,
+        "usage": 28.57,
+        "n": 4,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 83.7,
+        "usage": 21.43,
+        "n": 3,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "eduardo rivera": {
+    "name": "Eduardo Rivera",
+    "id": 602993,
+    "pitches": [
+      {
+        "code": "FF",
+        "mph": 95.14,
+        "usage": 57.5,
+        "n": 23,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 80.6,
+        "usage": 32.5,
+        "n": 13,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 86.2,
+        "usage": 7.5,
+        "n": 3,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 89.6,
+        "usage": 2.5,
+        "n": 1,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "elvis peguero": {
+    "name": "Elvis Peguero",
+    "id": 665625,
+    "pitches": [
+      {
+        "code": "SI",
+        "mph": 94.52,
+        "usage": 63.74,
+        "n": 58,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 87.85,
+        "usage": 29.67,
+        "n": 27,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 86.65,
+        "usage": 6.59,
+        "n": 6,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "emmanuel reyes": {
+    "name": "Emmanuel Reyes",
+    "id": 800539,
+    "pitches": [
+      {
+        "code": "SI",
+        "mph": 95.58,
+        "usage": 50,
+        "n": 11,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 96.86,
+        "usage": 36.36,
+        "n": 8,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 89.5,
+        "usage": 13.64,
+        "n": 3,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "hansel marcelino": {
+    "name": "Hansel Marcelino",
+    "id": 691322,
+    "pitches": [
+      {
+        "code": "FF",
+        "mph": 95.46,
+        "usage": 32.5,
+        "n": 13,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 85.02,
+        "usage": 30,
+        "n": 12,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 87.6,
+        "usage": 15,
+        "n": 6,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 93.07,
+        "usage": 15,
+        "n": 6,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 87.37,
+        "usage": 7.5,
+        "n": 3,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "hector perez": {
+    "name": "Hector Perez",
+    "id": 660431,
+    "pitches": [
+      {
+        "code": "FF",
+        "mph": 95.59,
+        "usage": 67.44,
+        "n": 58,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 83.84,
+        "usage": 10.47,
+        "n": 9,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 87.01,
+        "usage": 9.3,
+        "n": 8,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 82.97,
+        "usage": 8.14,
+        "n": 7,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 86.25,
+        "usage": 4.65,
+        "n": 4,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "hector neris": {
+    "name": "Héctor Neris",
+    "id": 593576,
+    "pitches": [
+      {
+        "code": "FF",
+        "mph": 91.84,
+        "usage": 57.85,
+        "n": 151,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FS",
+        "mph": 82.58,
+        "usage": 27.97,
+        "n": 73,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 91.9,
+        "usage": 6.9,
+        "n": 18,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 83.46,
+        "usage": 2.68,
+        "n": 7,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FT",
+        "mph": 91.74,
+        "usage": 2.68,
+        "n": 7,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 81.65,
+        "usage": 0.77,
+        "n": 2,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 86.2,
+        "usage": 0.77,
+        "n": 2,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 82.4,
+        "usage": 0.38,
+        "n": 1,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "ivan armstrong": {
+    "name": "Ivan Armstrong",
+    "id": 678371,
+    "pitches": [
+      {
+        "code": "SI",
+        "mph": 93.99,
+        "usage": 56.67,
+        "n": 34,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 81.86,
+        "usage": 21.67,
+        "n": 13,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 94.4,
+        "usage": 18.33,
+        "n": 11,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 86.8,
+        "usage": 1.67,
+        "n": 1,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 80,
+        "usage": 1.67,
+        "n": 1,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "jarlin garcia": {
+    "name": "Jarlín García",
+    "id": 606424,
+    "pitches": [
+      {
+        "code": "CH",
+        "mph": 87.75,
+        "usage": 40,
+        "n": 6,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 89.78,
+        "usage": 33.33,
+        "n": 5,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 80.5,
+        "usage": 26.67,
+        "n": 4,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "jeremy rhoades": {
+    "name": "Jeremy Rhoades",
+    "id": 656889,
+    "pitches": [
+      {
+        "code": "SI",
+        "mph": 93.76,
+        "usage": 57.14,
+        "n": 112,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 87.5,
+        "usage": 14.29,
+        "n": 28,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 84.38,
+        "usage": 13.78,
+        "n": 27,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 86.77,
+        "usage": 11.22,
+        "n": 22,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 94.51,
+        "usage": 3.57,
+        "n": 7,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "jose espada": {
+    "name": "Jose Espada",
+    "id": 664744,
+    "pitches": [
+      {
+        "code": "FF",
+        "mph": 94.04,
+        "usage": 56.14,
+        "n": 32,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 83.75,
+        "usage": 28.07,
+        "n": 16,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 86.53,
+        "usage": 5.26,
+        "n": 3,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 82,
+        "usage": 5.26,
+        "n": 3,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 90.7,
+        "usage": 5.26,
+        "n": 3,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "juan mercedes": {
+    "name": "Juan Mercedes",
+    "id": 675195,
+    "pitches": [
+      {
+        "code": "FF",
+        "mph": 92.32,
+        "usage": 51.8,
+        "n": 115,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 80.61,
+        "usage": 16.67,
+        "n": 37,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 78.49,
+        "usage": 11.71,
+        "n": 26,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 87.65,
+        "usage": 10.36,
+        "n": 23,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 91.99,
+        "usage": 5.86,
+        "n": 13,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 86.6,
+        "usage": 3.6,
+        "n": 8,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "kelly austin": {
+    "name": "Kelly Austin",
+    "id": 675502,
+    "pitches": [
+      {
+        "code": "FF",
+        "mph": 92.96,
+        "usage": 68.65,
+        "n": 127,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 83.66,
+        "usage": 15.68,
+        "n": 29,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 84.93,
+        "usage": 7.57,
+        "n": 14,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 85.18,
+        "usage": 7.03,
+        "n": 13,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 81.65,
+        "usage": 1.08,
+        "n": 2,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "kenny hernandez": {
+    "name": "Kenny Hernandez",
+    "id": 665789,
+    "pitches": [
+      {
+        "code": "SI",
+        "mph": 91.87,
+        "usage": 46.05,
+        "n": 35,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 83.06,
+        "usage": 30.26,
+        "n": 23,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 90.29,
+        "usage": 13.16,
+        "n": 10,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 91.59,
+        "usage": 10.53,
+        "n": 8,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "lael lockhart": {
+    "name": "Lael Lockhart",
+    "id": 679712,
+    "pitches": [
+      {
+        "code": "SL",
+        "mph": 84.02,
+        "usage": 46.05,
+        "n": 70,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 86.09,
+        "usage": 26.97,
+        "n": 41,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 90.08,
+        "usage": 11.18,
+        "n": 17,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 88.18,
+        "usage": 10.53,
+        "n": 16,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 78.78,
+        "usage": 2.63,
+        "n": 4,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 87.72,
+        "usage": 2.63,
+        "n": 4,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "leonardo taveras": {
+    "name": "Leonardo Taveras",
+    "id": 672405,
+    "pitches": [
+      {
+        "code": "FC",
+        "mph": 88.55,
+        "usage": 66.67,
+        "n": 2,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 96.6,
+        "usage": 33.33,
+        "n": 1,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "luis guerrero": {
+    "name": "Luis Guerrero",
+    "id": 692285,
+    "pitches": [
+      {
+        "code": "FC",
+        "mph": 88.76,
+        "usage": 40.41,
+        "n": 59,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 96.96,
+        "usage": 26.03,
+        "n": 38,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 92.95,
+        "usage": 17.81,
+        "n": 26,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 84.97,
+        "usage": 13.7,
+        "n": 20,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 86.87,
+        "usage": 2.05,
+        "n": 3,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "mauricio estrella": {
+    "name": "Mauricio Estrella",
+    "id": 800442,
+    "pitches": [
+      {
+        "code": "SI",
+        "mph": 93.26,
+        "usage": 61.54,
+        "n": 8,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 82.16,
+        "usage": 38.46,
+        "n": 5,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "patrick halligan": {
+    "name": "Patrick Halligan",
+    "id": 701856,
+    "pitches": [
+      {
+        "code": "FF",
+        "mph": 93.89,
+        "usage": 52.94,
+        "n": 81,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 80.65,
+        "usage": 14.38,
+        "n": 22,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 87.48,
+        "usage": 13.73,
+        "n": 21,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 79.74,
+        "usage": 9.8,
+        "n": 15,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 80.28,
+        "usage": 5.88,
+        "n": 9,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 93.94,
+        "usage": 3.27,
+        "n": 5,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "radhames liz": {
+    "name": "Radhames Liz",
+    "id": 467785,
+    "pitches": [
+      {
+        "code": "FF",
+        "mph": 92.78,
+        "usage": 52.53,
+        "n": 104,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 92.94,
+        "usage": 17.68,
+        "n": 35,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 88.47,
+        "usage": 14.65,
+        "n": 29,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 84.3,
+        "usage": 10.1,
+        "n": 20,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 86.39,
+        "usage": 3.54,
+        "n": 7,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 81.8,
+        "usage": 1.52,
+        "n": 3,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "reid vanscoter": {
+    "name": "Reid VanScoter",
+    "id": 804577,
+    "pitches": [
+      {
+        "code": "SL",
+        "mph": 84.05,
+        "usage": 48.46,
+        "n": 110,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 90.73,
+        "usage": 20.7,
+        "n": 47,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 93.43,
+        "usage": 20.26,
+        "n": 46,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 91.23,
+        "usage": 5.73,
+        "n": 13,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 74.47,
+        "usage": 3.52,
+        "n": 8,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 90.67,
+        "usage": 1.32,
+        "n": 3,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "robinson martinez": {
+    "name": "Robinson Martínez",
+    "id": 660822,
+    "pitches": [
+      {
+        "code": "SI",
+        "mph": 96.24,
+        "usage": 53.65,
+        "n": 103,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 96.6,
+        "usage": 14.58,
+        "n": 28,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 87.41,
+        "usage": 11.46,
+        "n": 22,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 85.41,
+        "usage": 8.85,
+        "n": 17,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 87.32,
+        "usage": 6.77,
+        "n": 13,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FS",
+        "mph": 87.59,
+        "usage": 4.17,
+        "n": 8,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FT",
+        "mph": 97.9,
+        "usage": 0.52,
+        "n": 1,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "rolddy munoz": {
+    "name": "Rolddy Muñoz",
+    "id": 691548,
+    "pitches": [
+      {
+        "code": "SI",
+        "mph": 94.84,
+        "usage": 67.21,
+        "n": 41,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 86.76,
+        "usage": 18.03,
+        "n": 11,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 88.22,
+        "usage": 8.2,
+        "n": 5,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 88.85,
+        "usage": 3.28,
+        "n": 2,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 94.8,
+        "usage": 3.28,
+        "n": 2,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "sauryn lao": {
+    "name": "Sauryn Lao",
+    "id": 666659,
+    "pitches": [
+      {
+        "code": "FF",
+        "mph": 92.81,
+        "usage": 41.61,
+        "n": 67,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 87.31,
+        "usage": 26.09,
+        "n": 42,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 91.75,
+        "usage": 18.63,
+        "n": 30,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 83.67,
+        "usage": 7.45,
+        "n": 12,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 86.34,
+        "usage": 4.35,
+        "n": 7,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 79.6,
+        "usage": 1.86,
+        "n": 3,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "spencer bauer": {
+    "name": "Spencer Bauer",
+    "id": 824714,
+    "pitches": [
+      {
+        "code": "SI",
+        "mph": 96.1,
+        "usage": 56.52,
+        "n": 13,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 87.35,
+        "usage": 17.39,
+        "n": 4,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 95.8,
+        "usage": 13.04,
+        "n": 3,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 86.8,
+        "usage": 4.35,
+        "n": 1,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 82.7,
+        "usage": 4.35,
+        "n": 1,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 81.8,
+        "usage": 4.35,
+        "n": 1,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "stephen nogosek": {
+    "name": "Stephen Nogosek",
+    "id": 668665,
+    "pitches": [
+      {
+        "code": "FF",
+        "mph": 94.31,
+        "usage": 60.84,
+        "n": 87,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 84.11,
+        "usage": 20.28,
+        "n": 29,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FT",
+        "mph": 94.52,
+        "usage": 11.89,
+        "n": 17,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 87.89,
+        "usage": 6.99,
+        "n": 10,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "trevin michael": {
+    "name": "Trevin Michael",
+    "id": 800723,
+    "pitches": [
+      {
+        "code": "FF",
+        "mph": 92.02,
+        "usage": 39.13,
+        "n": 9,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 91.81,
+        "usage": 30.43,
+        "n": 7,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 87,
+        "usage": 17.39,
+        "n": 4,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 80.65,
+        "usage": 8.7,
+        "n": 2,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 79.8,
+        "usage": 4.35,
+        "n": 1,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "victor santos": {
+    "name": "Victor Santos",
+    "id": 673257,
+    "pitches": [
+      {
+        "code": "SI",
+        "mph": 92.72,
+        "usage": 63.64,
+        "n": 21,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 85.68,
+        "usage": 27.27,
+        "n": 9,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 80.6,
+        "usage": 6.06,
+        "n": 2,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 82.6,
+        "usage": 3.03,
+        "n": 1,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "winston santos": {
+    "name": "Winston Santos",
+    "id": 692437,
+    "pitches": [
+      {
+        "code": "SI",
+        "mph": 97.08,
+        "usage": 50,
+        "n": 16,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 97.28,
+        "usage": 31.25,
+        "n": 10,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 86.65,
+        "usage": 12.5,
+        "n": 4,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 85.5,
+        "usage": 6.25,
+        "n": 2,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "adonis medina": {
+    "name": "Adonis Medina",
+    "id": 658431,
+    "pitches": [
+      {
+        "code": "SI",
+        "mph": 92.05,
+        "usage": 38.57,
+        "n": 113,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 88.87,
+        "usage": 23.55,
+        "n": 69,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 85.79,
+        "usage": 19.45,
+        "n": 57,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 78.94,
+        "usage": 10.24,
+        "n": 30,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 80.56,
+        "usage": 8.19,
+        "n": 24,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "albert abreu": {
+    "name": "Albert Abreu",
+    "id": 656061,
+    "pitches": [
+      {
+        "code": "SI",
+        "mph": 95.4,
+        "usage": 54.02,
+        "n": 168,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 81.99,
+        "usage": 23.79,
+        "n": 74,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 76.11,
+        "usage": 18.01,
+        "n": 56,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 85.61,
+        "usage": 2.89,
+        "n": 9,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 95.58,
+        "usage": 1.29,
+        "n": 4,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "alexander cornielle": {
+    "name": "Alexander Cornielle",
+    "id": 529017,
+    "pitches": [
+      {
+        "code": "SL",
+        "mph": 83.75,
+        "usage": 33,
+        "n": 33,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 93.48,
+        "usage": 30,
+        "n": 30,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 88.73,
+        "usage": 18,
+        "n": 18,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 93.35,
+        "usage": 17,
+        "n": 17,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 87.6,
+        "usage": 1,
+        "n": 1,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 83,
+        "usage": 1,
+        "n": 1,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "andrew perez": {
+    "name": "Andrew Pérez",
+    "id": 680970,
+    "pitches": [
+      {
+        "code": "SL",
+        "mph": 84.49,
+        "usage": 44.74,
+        "n": 51,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 92.64,
+        "usage": 43.86,
+        "n": 50,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 91.97,
+        "usage": 6.14,
+        "n": 7,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 90.67,
+        "usage": 2.63,
+        "n": 3,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 77.4,
+        "usage": 1.75,
+        "n": 2,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 93.7,
+        "usage": 0.88,
+        "n": 1,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "carlos duran": {
+    "name": "Carlos Duran",
+    "id": 679922,
+    "pitches": [
+      {
+        "code": "SI",
+        "mph": 94.36,
+        "usage": 54.05,
+        "n": 20,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 86.58,
+        "usage": 27.03,
+        "n": 10,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 86.38,
+        "usage": 16.22,
+        "n": 6,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 96.1,
+        "usage": 2.7,
+        "n": 1,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "carlos vargas": {
+    "name": "Carlos Vargas",
+    "id": 672841,
+    "pitches": [
+      {
+        "code": "SI",
+        "mph": 96.59,
+        "usage": 54.1,
+        "n": 33,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 88.34,
+        "usage": 27.87,
+        "n": 17,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 95.34,
+        "usage": 16.39,
+        "n": 10,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 86.4,
+        "usage": 1.64,
+        "n": 1,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "daniel martinez": {
+    "name": "Daniel Martinez",
+    "id": 681979,
+    "pitches": [
+      {
+        "code": "FC",
+        "mph": 88.82,
+        "usage": 45.31,
+        "n": 87,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 92.14,
+        "usage": 36.46,
+        "n": 70,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 83.72,
+        "usage": 8.33,
+        "n": 16,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 81.27,
+        "usage": 4.69,
+        "n": 9,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 87.31,
+        "usage": 3.65,
+        "n": 7,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 90.03,
+        "usage": 1.56,
+        "n": 3,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "elniery garcia": {
+    "name": "Elniery García",
+    "id": 622556,
+    "pitches": [
+      {
+        "code": "SI",
+        "mph": 92.25,
+        "usage": 44.44,
+        "n": 8,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 92.78,
+        "usage": 27.78,
+        "n": 5,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 80.3,
+        "usage": 16.67,
+        "n": 3,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 75.55,
+        "usage": 11.11,
+        "n": 2,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "gerald ogando": {
+    "name": "Gerald Ogando",
+    "id": 676012,
+    "pitches": [
+      {
+        "code": "FF",
+        "mph": 97.66,
+        "usage": 66.67,
+        "n": 8,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 84.6,
+        "usage": 16.67,
+        "n": 2,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 86,
+        "usage": 8.33,
+        "n": 1,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 96.7,
+        "usage": 8.33,
+        "n": 1,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "humberto mejia": {
+    "name": "Humberto Mejía",
+    "id": 650668,
+    "pitches": [
+      {
+        "code": "FF",
+        "mph": 91.73,
+        "usage": 42.86,
+        "n": 27,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 86.78,
+        "usage": 30.16,
+        "n": 19,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 87.86,
+        "usage": 17.46,
+        "n": 11,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 77.72,
+        "usage": 9.52,
+        "n": 6,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "j c mejia": {
+    "name": "J.C. Mejía",
+    "id": 650496,
+    "pitches": [
+      {
+        "code": "SI",
+        "mph": 94.21,
+        "usage": 56.68,
+        "n": 106,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 84.38,
+        "usage": 26.2,
+        "n": 49,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 85.99,
+        "usage": 16.58,
+        "n": 31,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 82.7,
+        "usage": 0.53,
+        "n": 1,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "javy guerra": {
+    "name": "Javy Guerra",
+    "id": 642770,
+    "pitches": [
+      {
+        "code": "FF",
+        "mph": 94.75,
+        "usage": 64.71,
+        "n": 77,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 88.31,
+        "usage": 26.05,
+        "n": 31,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FT",
+        "mph": 97.58,
+        "usage": 9.24,
+        "n": 11,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "jordi martinez": {
+    "name": "Jordi Martinez",
+    "id": 679025,
+    "pitches": [
+      {
+        "code": "FF",
+        "mph": 94.08,
+        "usage": 49.44,
+        "n": 44,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 84.46,
+        "usage": 30.34,
+        "n": 27,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 93.55,
+        "usage": 12.36,
+        "n": 11,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 92.93,
+        "usage": 6.74,
+        "n": 6,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 86.4,
+        "usage": 1.12,
+        "n": 1,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "jose e hernandez": {
+    "name": "Jose E. Hernandez",
+    "id": 669796,
+    "pitches": [
+      {
+        "code": "FF",
+        "mph": 90.59,
+        "usage": 51.85,
+        "n": 14,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 81.24,
+        "usage": 29.63,
+        "n": 8,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 85.67,
+        "usage": 14.81,
+        "n": 4,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 90.4,
+        "usage": 3.7,
+        "n": 1,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "jose quintana": {
+    "name": "Jose Quintana",
+    "id": 500779,
+    "pitches": [
+      {
+        "code": "CU",
+        "mph": 79.71,
+        "usage": 38.18,
+        "n": 21,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 91.03,
+        "usage": 27.27,
+        "n": 15,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 90.74,
+        "usage": 18.18,
+        "n": 10,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 85.61,
+        "usage": 16.36,
+        "n": 9,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "luis frias": {
+    "name": "Luis Frías",
+    "id": 666818,
+    "pitches": [
+      {
+        "code": "FF",
+        "mph": 94.56,
+        "usage": 25.85,
+        "n": 61,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 94.82,
+        "usage": 24.58,
+        "n": 58,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 84.25,
+        "usage": 16.53,
+        "n": 39,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 87.49,
+        "usage": 15.68,
+        "n": 37,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 82.06,
+        "usage": 11.86,
+        "n": 28,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 86.59,
+        "usage": 5.51,
+        "n": 13,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "luis gil": {
+    "name": "Luis Gil",
+    "id": 661563,
+    "pitches": [
+      {
+        "code": "FF",
+        "mph": 94.07,
+        "usage": 65.09,
+        "n": 138,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 86.97,
+        "usage": 18.4,
+        "n": 39,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 84.28,
+        "usage": 9.43,
+        "n": 20,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 89.92,
+        "usage": 4.72,
+        "n": 10,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 87.3,
+        "usage": 1.89,
+        "n": 4,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 80,
+        "usage": 0.47,
+        "n": 1,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "luis peralta": {
+    "name": "Luis Peralta",
+    "id": 678821,
+    "pitches": [
+      {
+        "code": "SI",
+        "mph": 92.95,
+        "usage": 68.57,
+        "n": 24,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 86.88,
+        "usage": 11.43,
+        "n": 4,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 79.78,
+        "usage": 11.43,
+        "n": 4,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 92.07,
+        "usage": 8.57,
+        "n": 3,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "michael arias": {
+    "name": "Michael Arias",
+    "id": 683522,
+    "pitches": [
+      {
+        "code": "SI",
+        "mph": 94.38,
+        "usage": 80.46,
+        "n": 140,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 87.47,
+        "usage": 9.2,
+        "n": 16,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 82.02,
+        "usage": 7.47,
+        "n": 13,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 86.4,
+        "usage": 2.3,
+        "n": 4,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 78.3,
+        "usage": 0.57,
+        "n": 1,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "michel otanez": {
+    "name": "Michel Otañez",
+    "id": 671305,
+    "pitches": [
+      {
+        "code": "FF",
+        "mph": 100.03,
+        "usage": 31.03,
+        "n": 18,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 100.65,
+        "usage": 29.31,
+        "n": 17,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 85.48,
+        "usage": 25.86,
+        "n": 15,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 86.66,
+        "usage": 13.79,
+        "n": 8,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "miguel diaz": {
+    "name": "Miguel Díaz",
+    "id": 622766,
+    "pitches": [
+      {
+        "code": "FF",
+        "mph": 92.1,
+        "usage": 68.75,
+        "n": 11,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 86.7,
+        "usage": 31.25,
+        "n": 5,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "mike clevinger": {
+    "name": "Mike Clevinger",
+    "id": 605182,
+    "pitches": [
+      {
+        "code": "FF",
+        "mph": 93.36,
+        "usage": 45.28,
+        "n": 24,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 84.31,
+        "usage": 26.42,
+        "n": 14,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 87.78,
+        "usage": 24.53,
+        "n": 13,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 78.55,
+        "usage": 3.77,
+        "n": 2,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "misael tamarez": {
+    "name": "Misael Tamarez",
+    "id": 685377,
+    "pitches": [
+      {
+        "code": "SI",
+        "mph": 93.31,
+        "usage": 35.71,
+        "n": 10,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 91.19,
+        "usage": 28.57,
+        "n": 8,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 87.43,
+        "usage": 25,
+        "n": 7,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 88.83,
+        "usage": 10.71,
+        "n": 3,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "nico tellache": {
+    "name": "Nico Tellache",
+    "id": 688548,
+    "pitches": [
+      {
+        "code": "CH",
+        "mph": 87.74,
+        "usage": 72.73,
+        "n": 8,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 90.5,
+        "usage": 18.18,
+        "n": 2,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 83.5,
+        "usage": 9.09,
+        "n": 1,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "ofreidy gomez": {
+    "name": "Ofreidy Gómez",
+    "id": 628709,
+    "pitches": [
+      {
+        "code": "FF",
+        "mph": 93.98,
+        "usage": 36.45,
+        "n": 39,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 93.42,
+        "usage": 35.51,
+        "n": 38,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 88.02,
+        "usage": 15.89,
+        "n": 17,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 87.55,
+        "usage": 11.21,
+        "n": 12,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 85.8,
+        "usage": 0.93,
+        "n": 1,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "oliver ortega": {
+    "name": "Oliver Ortega",
+    "id": 661383,
+    "pitches": [
+      {
+        "code": "FF",
+        "mph": 95.52,
+        "usage": 49.67,
+        "n": 76,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 84.1,
+        "usage": 43.79,
+        "n": 67,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 83.04,
+        "usage": 3.27,
+        "n": 5,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 94.85,
+        "usage": 2.61,
+        "n": 4,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 86.7,
+        "usage": 0.65,
+        "n": 1,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "randel clemente": {
+    "name": "Randel Clemente",
+    "id": 695003,
+    "pitches": [
+      {
+        "code": "FC",
+        "mph": 87.54,
+        "usage": 51.47,
+        "n": 35,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 96.75,
+        "usage": 29.41,
+        "n": 20,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 85.96,
+        "usage": 13.24,
+        "n": 9,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 95.62,
+        "usage": 5.88,
+        "n": 4,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "vladimir gutierrez": {
+    "name": "Vladimir Gutierrez",
+    "id": 661269,
+    "pitches": [
+      {
+        "code": "SL",
+        "mph": 84.34,
+        "usage": 42.06,
+        "n": 159,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 93.68,
+        "usage": 31.75,
+        "n": 120,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 80.89,
+        "usage": 14.55,
+        "n": 55,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 86.65,
+        "usage": 11.11,
+        "n": 42,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 84.1,
+        "usage": 0.53,
+        "n": 2,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "wander suero": {
+    "name": "Wander Suero",
+    "id": 593833,
+    "pitches": [
+      {
+        "code": "CH",
+        "mph": 88.1,
+        "usage": 77.44,
+        "n": 127,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 77.22,
+        "usage": 15.24,
+        "n": 25,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 88.76,
+        "usage": 4.88,
+        "n": 8,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 89.42,
+        "usage": 2.44,
+        "n": 4,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "yordanny monegro": {
+    "name": "Yordanny Monegro",
+    "id": 694057,
+    "pitches": [
+      {
+        "code": "FF",
+        "mph": 95.78,
+        "usage": 35.29,
+        "n": 6,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 89.46,
+        "usage": 29.41,
+        "n": 5,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 95.67,
+        "usage": 23.53,
+        "n": 4,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 80.55,
+        "usage": 11.76,
+        "n": 2,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "aaron brooks": {
+    "name": "Aaron Brooks",
+    "id": 605156,
+    "pitches": [
+      {
+        "code": "SI",
+        "mph": 92.55,
+        "usage": 57.46,
+        "n": 131,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 82.89,
+        "usage": 14.47,
+        "n": 33,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 87.19,
+        "usage": 12.72,
+        "n": 29,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 83.97,
+        "usage": 11.4,
+        "n": 26,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 79.84,
+        "usage": 3.95,
+        "n": 9,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "angel felipe": {
+    "name": "Angel Felipe",
+    "id": 665734,
+    "pitches": [
+      {
+        "code": "FF",
+        "mph": 95.25,
+        "usage": 30.41,
+        "n": 59,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 94.89,
+        "usage": 24.74,
+        "n": 48,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 81.4,
+        "usage": 24.23,
+        "n": 47,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 82.85,
+        "usage": 15.98,
+        "n": 31,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 82.5,
+        "usage": 4.12,
+        "n": 8,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 92.5,
+        "usage": 0.52,
+        "n": 1,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "antonio jimenez": {
+    "name": "Antonio Jimenez",
+    "id": 682607,
+    "pitches": [
+      {
+        "code": "SL",
+        "mph": 80.21,
+        "usage": 33.33,
+        "n": 7,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 85.48,
+        "usage": 23.81,
+        "n": 5,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 92.34,
+        "usage": 23.81,
+        "n": 5,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 92,
+        "usage": 19.05,
+        "n": 4,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "bryce conley": {
+    "name": "Bryce Conley",
+    "id": 676785,
+    "pitches": [
+      {
+        "code": "FF",
+        "mph": 92.69,
+        "usage": 30.61,
+        "n": 90,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 88.5,
+        "usage": 23.13,
+        "n": 68,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 81.7,
+        "usage": 20.75,
+        "n": 61,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 78.49,
+        "usage": 13.61,
+        "n": 40,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 93.01,
+        "usage": 10.88,
+        "n": 32,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 86.6,
+        "usage": 1.02,
+        "n": 3,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "carlos rodriguez": {
+    "name": "Carlos Rodriguez",
+    "id": 692230,
+    "pitches": [
+      {
+        "code": "FF",
+        "mph": 93,
+        "usage": 31.55,
+        "n": 53,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 86.84,
+        "usage": 25.6,
+        "n": 43,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 92.29,
+        "usage": 16.67,
+        "n": 28,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 81.67,
+        "usage": 14.29,
+        "n": 24,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 89.37,
+        "usage": 7.74,
+        "n": 13,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 78.84,
+        "usage": 4.17,
+        "n": 7,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "deyni olivero": {
+    "name": "Deyni Olivero",
+    "id": 666007,
+    "pitches": [
+      {
+        "code": "SI",
+        "mph": 93.25,
+        "usage": 53.01,
+        "n": 44,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 87.22,
+        "usage": 22.89,
+        "n": 19,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 83.11,
+        "usage": 15.66,
+        "n": 13,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 87.16,
+        "usage": 6.02,
+        "n": 5,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 94.55,
+        "usage": 2.41,
+        "n": 2,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "domingo acevedo": {
+    "name": "Domingo Acevedo",
+    "id": 642758,
+    "pitches": [
+      {
+        "code": "CH",
+        "mph": 89.82,
+        "usage": 51.65,
+        "n": 47,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 84.13,
+        "usage": 47.25,
+        "n": 43,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 93.5,
+        "usage": 1.1,
+        "n": 1,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "emailin montilla": {
+    "name": "Emailin Montilla",
+    "id": 692983,
+    "pitches": [
+      {
+        "code": "SI",
+        "mph": 95.57,
+        "usage": 63.16,
+        "n": 96,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 93.92,
+        "usage": 12.5,
+        "n": 19,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 87.54,
+        "usage": 10.53,
+        "n": 16,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 86,
+        "usage": 7.89,
+        "n": 12,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 92.23,
+        "usage": 5.92,
+        "n": 9,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "evan grills": {
+    "name": "Evan Grills",
+    "id": 592361,
+    "pitches": [
+      {
+        "code": "CH",
+        "mph": 84.56,
+        "usage": 47.95,
+        "n": 152,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 71.94,
+        "usage": 25.24,
+        "n": 80,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 77.29,
+        "usage": 12.62,
+        "n": 40,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 88.07,
+        "usage": 10.41,
+        "n": 33,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 88.64,
+        "usage": 3.79,
+        "n": 12,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "francys peguero": {
+    "name": "Francys Peguero",
+    "id": 644413,
+    "pitches": [
+      {
+        "code": "SI",
+        "mph": 93.18,
+        "usage": 40.91,
+        "n": 18,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 84.66,
+        "usage": 31.82,
+        "n": 14,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 94.42,
+        "usage": 27.27,
+        "n": 12,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "gabriel ponce": {
+    "name": "Gabriel Ponce",
+    "id": 676362,
+    "pitches": [
+      {
+        "code": "SI",
+        "mph": 89.11,
+        "usage": 39.13,
+        "n": 9,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 80.62,
+        "usage": 34.78,
+        "n": 8,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 85.5,
+        "usage": 17.39,
+        "n": 4,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 80.05,
+        "usage": 8.7,
+        "n": 2,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "gerson moreno": {
+    "name": "Gerson Moreno",
+    "id": 642575,
+    "pitches": [
+      {
+        "code": "FF",
+        "mph": 91.5,
+        "usage": 32.81,
+        "n": 21,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 82.52,
+        "usage": 25,
+        "n": 16,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 85.11,
+        "usage": 21.88,
+        "n": 14,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 90.92,
+        "usage": 17.19,
+        "n": 11,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 80.7,
+        "usage": 1.56,
+        "n": 1,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 83.7,
+        "usage": 1.56,
+        "n": 1,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "hector yan": {
+    "name": "Hector Yan",
+    "id": 666668,
+    "pitches": [
+      {
+        "code": "SI",
+        "mph": 91.26,
+        "usage": 38.46,
+        "n": 25,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 83.07,
+        "usage": 35.38,
+        "n": 23,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 85.29,
+        "usage": 21.54,
+        "n": 14,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 91.6,
+        "usage": 3.08,
+        "n": 2,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 88.1,
+        "usage": 1.54,
+        "n": 1,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "janser lara": {
+    "name": "Janser Lara",
+    "id": 665878,
+    "pitches": [
+      {
+        "code": "FC",
+        "mph": 87.17,
+        "usage": 51.43,
+        "n": 18,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 94.05,
+        "usage": 37.14,
+        "n": 13,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 94.15,
+        "usage": 11.43,
+        "n": 4,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "jhony brito": {
+    "name": "Jhony Brito",
+    "id": 666745,
+    "pitches": [
+      {
+        "code": "SI",
+        "mph": 94.16,
+        "usage": 64.58,
+        "n": 31,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 84.46,
+        "usage": 16.67,
+        "n": 8,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 89.15,
+        "usage": 12.5,
+        "n": 6,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 89.97,
+        "usage": 6.25,
+        "n": 3,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "joe corbett": {
+    "name": "Joe Corbett",
+    "id": 663782,
+    "pitches": [
+      {
+        "code": "SL",
+        "mph": 82.2,
+        "usage": 37.21,
+        "n": 16,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 90.45,
+        "usage": 34.88,
+        "n": 15,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 79.26,
+        "usage": 11.63,
+        "n": 5,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 89.04,
+        "usage": 11.63,
+        "n": 5,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 86.65,
+        "usage": 4.65,
+        "n": 2,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "joe record": {
+    "name": "Joe Record",
+    "id": 682489,
+    "pitches": [
+      {
+        "code": "FF",
+        "mph": 93.51,
+        "usage": 34.86,
+        "n": 61,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 91.89,
+        "usage": 20,
+        "n": 35,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 82.97,
+        "usage": 18.86,
+        "n": 33,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 93.08,
+        "usage": 16,
+        "n": 28,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 86.1,
+        "usage": 5.71,
+        "n": 10,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 87.28,
+        "usage": 4.57,
+        "n": 8,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "johan simon": {
+    "name": "Johan Simon",
+    "id": 696059,
+    "pitches": [
+      {
+        "code": "FF",
+        "mph": 95.12,
+        "usage": 25.27,
+        "n": 23,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 84.74,
+        "usage": 24.18,
+        "n": 22,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 94.09,
+        "usage": 21.98,
+        "n": 20,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 94.87,
+        "usage": 20.88,
+        "n": 19,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 85.2,
+        "usage": 4.4,
+        "n": 4,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 72.3,
+        "usage": 3.3,
+        "n": 3,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "jose adames": {
+    "name": "Jose Adames",
+    "id": 600853,
+    "pitches": [
+      {
+        "code": "SI",
+        "mph": 96.34,
+        "usage": 47.96,
+        "n": 47,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 82.35,
+        "usage": 28.57,
+        "n": 28,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 81.39,
+        "usage": 13.27,
+        "n": 13,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 87.24,
+        "usage": 5.1,
+        "n": 5,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 97.03,
+        "usage": 4.08,
+        "n": 4,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 88.1,
+        "usage": 1.02,
+        "n": 1,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "jose manuel fernandez": {
+    "name": "José Manuel Fernández",
+    "id": 622774,
+    "pitches": [
+      {
+        "code": "SL",
+        "mph": 78.86,
+        "usage": 46.43,
+        "n": 26,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 88.93,
+        "usage": 39.29,
+        "n": 22,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 76.95,
+        "usage": 7.14,
+        "n": 4,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 76.65,
+        "usage": 3.57,
+        "n": 2,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 88.65,
+        "usage": 3.57,
+        "n": 2,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "juan carela": {
+    "name": "Juan Carela",
+    "id": 683636,
+    "pitches": [
+      {
+        "code": "SI",
+        "mph": 91.18,
+        "usage": 35.71,
+        "n": 5,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 84.97,
+        "usage": 28.57,
+        "n": 4,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 87.75,
+        "usage": 14.29,
+        "n": 2,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 90.55,
+        "usage": 14.29,
+        "n": 2,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 84.9,
+        "usage": 7.14,
+        "n": 1,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "juan zapata": {
+    "name": "Juan Zapata",
+    "id": 679033,
+    "pitches": [
+      {
+        "code": "FC",
+        "mph": 87.28,
+        "usage": 62.5,
+        "n": 10,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 92.8,
+        "usage": 25,
+        "n": 4,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 92.3,
+        "usage": 6.25,
+        "n": 1,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 85.7,
+        "usage": 6.25,
+        "n": 1,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "julian fernandez": {
+    "name": "Julian Fernández",
+    "id": 642759,
+    "pitches": [
+      {
+        "code": "FF",
+        "mph": 94.96,
+        "usage": 67.08,
+        "n": 108,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 84.05,
+        "usage": 19.88,
+        "n": 32,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 87.11,
+        "usage": 9.94,
+        "n": 16,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 85.7,
+        "usage": 3.11,
+        "n": 5,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "lucas sims": {
+    "name": "Lucas Sims",
+    "id": 608371,
+    "pitches": [
+      {
+        "code": "FF",
+        "mph": 93.38,
+        "usage": 45.52,
+        "n": 61,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 85.9,
+        "usage": 29.85,
+        "n": 40,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 81.8,
+        "usage": 21.64,
+        "n": 29,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 86.88,
+        "usage": 2.99,
+        "n": 4,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "luis rodriguez": {
+    "name": "Luis Rodriguez",
+    "id": 845212,
+    "pitches": [
+      {
+        "code": "SL",
+        "mph": 83.95,
+        "usage": 38.89,
+        "n": 14,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 84.46,
+        "usage": 30.56,
+        "n": 11,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 93.27,
+        "usage": 16.67,
+        "n": 6,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 92.1,
+        "usage": 11.11,
+        "n": 4,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 86.5,
+        "usage": 2.78,
+        "n": 1,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "michael ynoa": {
+    "name": "Michael Ynoa",
+    "id": 573589,
+    "pitches": [
+      {
+        "code": "SI",
+        "mph": 91.83,
+        "usage": 42.31,
+        "n": 11,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 82.23,
+        "usage": 26.92,
+        "n": 7,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 85.7,
+        "usage": 19.23,
+        "n": 5,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 80.13,
+        "usage": 11.54,
+        "n": 3,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "miguel castro": {
+    "name": "Miguel Castro",
+    "id": 612434,
+    "pitches": [
+      {
+        "code": "SL",
+        "mph": 85.88,
+        "usage": 61.54,
+        "n": 8,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 94.58,
+        "usage": 38.46,
+        "n": 5,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "nick hernandez": {
+    "name": "Nick Hernandez",
+    "id": 663321,
+    "pitches": [
+      {
+        "code": "SL",
+        "mph": 82.21,
+        "usage": 55.56,
+        "n": 15,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 90.16,
+        "usage": 33.33,
+        "n": 9,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 80.13,
+        "usage": 11.11,
+        "n": 3,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "noah skirrow": {
+    "name": "Noah Skirrow",
+    "id": 659418,
+    "pitches": [
+      {
+        "code": "FF",
+        "mph": 91.32,
+        "usage": 51.89,
+        "n": 55,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 84.66,
+        "usage": 15.09,
+        "n": 16,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 79.89,
+        "usage": 13.21,
+        "n": 14,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 87.39,
+        "usage": 12.26,
+        "n": 13,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 90.52,
+        "usage": 4.72,
+        "n": 5,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 84.77,
+        "usage": 2.83,
+        "n": 3,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "phillips valdez": {
+    "name": "Phillips Valdez",
+    "id": 570488,
+    "pitches": [
+      {
+        "code": "SI",
+        "mph": 94.35,
+        "usage": 59.29,
+        "n": 150,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 86.47,
+        "usage": 15.81,
+        "n": 40,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 84.79,
+        "usage": 13.44,
+        "n": 34,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 86.71,
+        "usage": 11.07,
+        "n": 28,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 81.6,
+        "usage": 0.4,
+        "n": 1,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "reymin guduan": {
+    "name": "Reymin Guduan",
+    "id": 594056,
+    "pitches": [
+      {
+        "code": "FF",
+        "mph": 94.52,
+        "usage": 49.61,
+        "n": 63,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 81.84,
+        "usage": 44.88,
+        "n": 57,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 93.22,
+        "usage": 3.15,
+        "n": 4,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 81.4,
+        "usage": 1.57,
+        "n": 2,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 93.8,
+        "usage": 0.79,
+        "n": 1,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "rodolfo martinez": {
+    "name": "Rodolfo Martinez",
+    "id": 650869,
+    "pitches": [
+      {
+        "code": "FF",
+        "mph": 97.29,
+        "usage": 72.73,
+        "n": 24,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 97.67,
+        "usage": 21.21,
+        "n": 7,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 84.2,
+        "usage": 6.06,
+        "n": 2,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "ronaldo alesandro": {
+    "name": "Ronaldo Alesandro",
+    "id": 682551,
+    "pitches": [
+      {
+        "code": "FF",
+        "mph": 93.74,
+        "usage": 52.31,
+        "n": 68,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 79,
+        "usage": 37.69,
+        "n": 49,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 94.22,
+        "usage": 4.62,
+        "n": 6,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 81.18,
+        "usage": 3.85,
+        "n": 5,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 85.1,
+        "usage": 1.54,
+        "n": 2,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "spencer turnbull": {
+    "name": "Spencer Turnbull",
+    "id": 605513,
+    "pitches": [
+      {
+        "code": "SL",
+        "mph": 82.62,
+        "usage": 34.84,
+        "n": 54,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 91.88,
+        "usage": 30.32,
+        "n": 47,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 90.88,
+        "usage": 25.16,
+        "n": 39,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 83.76,
+        "usage": 5.16,
+        "n": 8,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CU",
+        "mph": 75.87,
+        "usage": 4.52,
+        "n": 7,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "taylor lehman": {
+    "name": "Taylor Lehman",
+    "id": 656647,
+    "pitches": [
+      {
+        "code": "SL",
+        "mph": 83.29,
+        "usage": 54.69,
+        "n": 35,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 89.93,
+        "usage": 31.25,
+        "n": 20,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 93.68,
+        "usage": 7.81,
+        "n": 5,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 86.4,
+        "usage": 4.69,
+        "n": 3,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 90.1,
+        "usage": 1.56,
+        "n": 1,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "wilian bormie": {
+    "name": "Wilian Bormie",
+    "id": 693781,
+    "pitches": [
+      {
+        "code": "FC",
+        "mph": 88.88,
+        "usage": 41.38,
+        "n": 48,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FF",
+        "mph": 97.37,
+        "usage": 29.31,
+        "n": 34,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SI",
+        "mph": 97.57,
+        "usage": 25.86,
+        "n": 30,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 87.97,
+        "usage": 3.45,
+        "n": 4,
+        "source": "observado_lidom"
+      }
+    ]
+  },
+  "yaramil hiraldo": {
+    "name": "Yaramil Hiraldo",
+    "id": 682274,
+    "pitches": [
+      {
+        "code": "FF",
+        "mph": 93.09,
+        "usage": 63.64,
+        "n": 28,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "FC",
+        "mph": 86.64,
+        "usage": 22.73,
+        "n": 10,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "SL",
+        "mph": 85.03,
+        "usage": 9.09,
+        "n": 4,
+        "source": "observado_lidom"
+      },
+      {
+        "code": "CH",
+        "mph": 86.85,
+        "usage": 4.55,
+        "n": 2,
+        "source": "observado_lidom"
+      }
+    ]
+  }
+}

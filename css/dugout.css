@@ -1,0 +1,49 @@
+.dugout-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(245px, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.dugout-grid > .card { margin: 0; min-width: 0; }
+.dugout-next {
+  padding: clamp(20px, 3.2vw, 36px);
+  background: linear-gradient(128deg, #1b3455, #121f34 78%);
+}
+.dugout-eyebrow, .dugout-caption { color: var(--muted); margin: 0 0 12px; font-size: .88rem; }
+.dugout-eyebrow span { color: var(--gold); margin: 0 .24em; }
+.dugout-next h2 { margin: 0 0 18px; font-size: clamp(1.35rem, 3vw, 2.1rem); letter-spacing: -.035em; }
+.dugout-matchup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .4rem .8rem;
+  font-size: clamp(1.05rem, 2.1vw, 1.5rem);
+}
+.dugout-matchup > span { color: var(--gold); font-size: .78em; }
+.dugout-match-meta { color: var(--muted); display: flex; gap: .5rem 1rem; flex-wrap: wrap; margin: 12px 0 5px; }
+.dugout-match-meta span { color: var(--text); }
+.dugout-stadium { margin: 0 0 18px; font-weight: 650; }
+.dugout-next .button-row { margin-top: 16px; }
+.dugout-prep { grid-column: 1; }
+.dugout-table { grid-column: 2; grid-row: 1 / span 2; }
+.dugout-table .section-title, .dugout-panel-heading .section-title { margin: 0 0 5px; }
+.dugout-panel-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px 8px; }
+.dugout-standings { width: 100%; border-collapse: collapse; font-size: .9rem; text-align: right; font-variant-numeric: tabular-nums; }
+.dugout-standings th, .dugout-standings td { padding: 10px 8px; border-bottom: 1px solid var(--line); }
+.dugout-standings th:first-child { text-align: left; }
+.dugout-standings thead { color: var(--muted); }
+.dugout-standings tbody tr:last-child > * { border-bottom: 0; }
+.dugout-my-team { background: var(--surface3); }
+.dugout-my-team th { box-shadow: inset 3px 0 var(--gold); }
+.dugout-prep-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(115px, 1fr)); gap: 8px; }
+.dugout-prep-grid > div { padding: 10px; border-radius: 8px; background: var(--surface2); }
+.dugout-prep-grid dt { color: var(--muted); font-size: .82rem; }
+.dugout-prep-grid dd { margin: 4px 0 0; font-weight: 700; overflow-wrap: anywhere; }
+.dugout-pending, .dugout-warnings { color: var(--muted); font-size: .88rem; line-height: 1.55; }
+.dugout-pending, .dugout-warnings ul { padding-left: 20px; }
+.dugout-warnings { margin-top: 10px; }
+.dugout-warnings summary { cursor: pointer; width: fit-content; }
+@media (max-width: 800px) {
+  .dugout-grid { grid-template-columns: minmax(0, 1fr); }
+  .dugout-table { grid-column: 1; grid-row: auto; }
+}

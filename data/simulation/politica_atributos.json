@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "status": "POLITICA_PROPUESTA_NO_APLICADA",
+  "missingLegacyRatingsCount": 328,
+  "historicalFields": "INMUTABLES",
+  "simulationProvisionalRatings": "NO_GENERADOS",
+  "gameplayEnabled": false,
+  "policy": "Valores de simulacion futuros se almacenaran en espacio separado, con origen ESTIMADO, metodo documentado y aprobacion previa; no sustituiran los valores historicos.",
+  "guardrail": "Bloque 2 no puede simular con jugadores sin atributos ni fabricar datos historicos"
+}

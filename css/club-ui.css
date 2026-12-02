@@ -1,0 +1,129 @@
+.club-hero {
+  --club-accent: #ffcd89;
+  background: linear-gradient(102deg,#13243a 18%,#172c42ee 66%,#142538a6),
+    url('../assets/estadio-nocturno.png') right 54% / cover;
+  border-top: 2px solid var(--club-accent);
+  padding: clamp(1rem,2.3vw,1.65rem);
+}
+.club-hero .section-title { margin: 0; font-size: clamp(1.25rem,2.5vw,2rem); letter-spacing: -.025em; }
+.club-hero .field, .club-unit .field { min-width: 0; }
+.club-hero .field .control, .club-unit .field .control { width: 100%; min-width: 0; }
+.club-hero .row-head, .club-unit .row-head { align-items: center; flex-wrap: wrap; gap: .75rem; }
+.club-hero .row-head + .field, .club-hero .row-head + .filters, .club-hero .row-head + .form-line { margin-top: .85rem; }
+.club-hero .button-row { margin-top: .8rem; }
+.club-hero .management-season { margin: .4rem 0 1rem; color: #b8cde2; }
+.club-metrics, .club-hero .management-summary {
+  display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,11rem),1fr)); gap: .55rem;
+  margin-block: .85rem;
+}
+.club-metric, .club-hero .management-summary > div {
+  min-width: 0; border: 1px solid #53768c77; border-radius: .6rem;
+  padding: .66rem .8rem; background: #102135d9;
+}
+.club-metric > span, .club-hero .management-summary dt { display: block; color: #bdcfe2; font-size: .79rem; }
+.club-metric > strong, .club-hero .management-summary dd:not(.management-detail) {
+  display: block; font-size: clamp(1.12rem,2.1vw,1.52rem); margin: .16rem 0 .32rem;
+  font-weight: 760; font-variant-numeric: tabular-nums;
+}
+.club-metric > strong small { font-size: .82rem; font-weight: 550; color: #b7cfdd; }
+.club-metric > small, .club-hero .management-detail { display: block; color: #b7cfdd; margin: 0; line-height: 1.35; }
+.club-metric meter { width: 100%; height: .55rem; margin-bottom: .36rem; }
+.club-metric.club-warning { border-color: #e69f70; }
+.club-section-nav {
+  display: flex; align-items: stretch; flex-wrap: wrap; gap: .45rem; padding: .34rem;
+  background: #101f32; border: 1px solid #31475d; border-radius: .72rem;
+}
+.club-section-nav .club-section-link { border: 1px solid transparent; background: transparent; color: #c8d9eb; }
+.club-section-nav .club-section-link[aria-pressed="true"] { background: #27364b; color: #ffe1ae; border-color: #b9956682; }
+.club-section-nav .club-section-link:hover { background: #25364b; }
+.club-panel[hidden], .club-person[hidden], .roster-position-group[hidden] { display: none; }
+.club-filters { display: grid; grid-template-columns: minmax(0,1.6fr) repeat(2,minmax(0,1fr)); gap: .7rem; }
+.club-filters .field { margin: 0; }
+.club-people-grid {
+  display: grid; grid-template-columns: repeat(auto-fill,minmax(min(100%,13.9rem),1fr));
+  gap: .68rem; align-items: stretch;
+}
+.club-person {
+  min-width: 0; display: flex; flex-direction: column; gap: .55rem;
+  background: linear-gradient(142deg,#1b2e45,#152437 70%);
+  border: 1px solid #34516b; border-radius: .65rem; padding: .76rem .85rem;
+}
+.club-person:focus-within { border-color: #d0a672; }
+.club-person-top { min-width: 0; display: flex; align-items: flex-start; justify-content: space-between; gap: .55rem; }
+.club-person-top > div { min-width: 0; }
+.club-person h3, .club-person h4 { margin: .28rem 0 .1rem; overflow-wrap: anywhere; font-size: .98rem; line-height: 1.28; }
+.club-person h3 button, .club-person h4 button { text-align: left; white-space: normal; font: inherit; color: #f1f7ff; }
+.club-person h3 button:hover, .club-person h4 button:hover { color: #ffd8a6; }
+.club-person p { font-size: .83rem; color: #becfe2; margin: .14rem 0; }
+.club-person .team-logo { width: 1.25rem; height: 1.25rem; }
+.position-chip { display: inline-block; font-size: .71rem; font-weight: 790; letter-spacing: .035em;
+  color: #cbe4f1; background: #2b485c; border-radius: .3rem; padding: .16rem .36rem; }
+.rating-badge { display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+  vertical-align: middle; flex: 0 0 auto; min-width: 2.9rem; text-align: center; color: #ffdb9d;
+  background: #322d2a; border: 1px solid #b68d575c; border-radius: .5rem; padding: .28rem .4rem; }
+.rating-badge strong { display: block; font-size: 1.24rem; line-height: 1.08; }
+.rating-badge small { display: block; color: #efd5a6; font-size: .62rem; }
+.club-mini-stats { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .34rem;
+  padding-top: .48rem; margin: 0; border-top: 1px solid #405970; }
+.club-mini-stats dt { color: #b1c7df; font-size: .74rem; }
+.club-mini-stats dd { font-weight: 700; margin: .12rem 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.club-person .button-row { margin-top: auto; gap: .35rem; }
+.club-person .button { padding: .44rem .5rem; font-size: .79rem; }
+.club-person .button[aria-pressed="true"] { border-color: #54a287; color: #a7eed4; }
+.club-more { margin-top: .85rem; }
+.roster-position-group { margin-top: 1.15rem; }
+.roster-position-group h3 { display: flex; gap: .65rem; align-items: center; margin: 0 0 .45rem; color: #ffdcaa; font-size: .92rem; }
+.roster-position-group h3 span { color: #b4c8df; font-size: .74rem; font-weight: 500; }
+.roster-person.in-daily { border-color: #578772; background: linear-gradient(142deg,#203d3c,#16283a 72%); }
+.roster-person summary { color: #b8cfe2; font-size: .78rem; }
+.roster-membership { display: flex; gap: .45rem; flex-wrap: wrap; margin-top: auto; }
+.roster-membership label { display: flex; align-items: center; gap: .25rem; padding: .32rem .4rem;
+  background: #132338; border: 1px solid #435a70; border-radius: .4rem; font-size: .8rem; }
+.roster-membership input { margin: 0; accent-color: #f1bc7b; }
+.training-week-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap: .68rem; }
+.training-day { min-width: 0; display: flex; flex-direction: column; gap: .45rem; padding: .7rem;
+  background: linear-gradient(155deg,#24364d,#17273a 65%); border: 1px solid #405c76; border-top: 2px solid #9f855c; border-radius: .62rem; }
+.training-day.is-recorded { border-top-color: #64c8ab; }
+.training-day header { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: .3rem; }
+.training-day h3 { text-transform: capitalize; margin: 0; font-size: .98rem; }
+.training-day time, .training-day-status { font-size: .74rem; color: #b9cee2; }
+.training-day-status { color: #f1d7b2; }
+.training-day.is-recorded .training-day-status { color: #a1ead2; }
+.training-day .field { margin: 0; }
+.training-day p { margin: .15rem 0; }
+.training-opponent { font-size: .78rem; color: #b6cde4; min-height: 1.15rem; }
+.training-day-load { display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: .24rem .45rem;
+  padding-block: .4rem; border-block: 1px solid #45708b60; font-size: .8rem; margin-top: auto; }
+.training-day-load > span { color: #c0d2e3; }
+.training-day-load .elevated { color: #f9d999; }
+.training-day-load .high { color: #ffaaa4; }
+.training-day .button { min-height: 2.3rem; align-self: start; }
+.training-risk-option { display: block; margin-top: .9rem; }
+.training-individual { display: grid; gap: .85rem; }
+.contract-status.covered { color: #a5e1ca; }
+.contract-status.expiring { color: #ffda9e; }
+.contract-person > .button { margin-top: auto; align-self: flex-start; }
+.contract-editor { border-color: #ba9767; }
+.roster-pos-summary { padding: .85rem 1rem; border-color: #36516b; background: linear-gradient(155deg,#17283d,#101d2e 78%); }
+.roster-pos-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; margin-bottom: .65rem; }
+.roster-pos-legend { display: flex; flex-wrap: wrap; align-items: center; gap: .85rem; font-size: .8rem; color: #dbe9f6; }
+.roster-pos-legend-item { display: inline-flex; align-items: center; gap: .35rem; }
+.roster-pos-dot { width: .62rem; height: .62rem; border-radius: 999px; display: inline-block; }
+.roster-pos-dot.is-weekly { background: #38bdf8; box-shadow: 0 0 6px #38bdf866; }
+.roster-pos-dot.is-daily { background: #34d399; box-shadow: 0 0 6px #34d39966; }
+.roster-pos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); gap: .48rem; }
+.roster-pos-chip { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .12rem; padding: .48rem .4rem; background: #0f1d2e; border: 1px solid #354e68; border-radius: .52rem; text-align: center; }
+.roster-pos-name { font-size: .74rem; font-weight: 700; color: #ffdcaa; letter-spacing: .01em; }
+.roster-pos-ratio { display: inline-flex; align-items: baseline; gap: .22rem; font-variant-numeric: tabular-nums; font-size: 1.08rem; line-height: 1.15; }
+.rp-weekly { color: #38bdf8; }
+.rp-sep { color: rgba(148,163,184,.58); font-size: .92rem; }
+.rp-daily { color: #34d399; }
+.rp-daily.is-zero { color: #f59e0b; opacity: .88; }
+.roster-pos-sub { font-size: .64rem; color: #90a9c3; letter-spacing: .03em; text-transform: uppercase; }
+@media (max-width: 640px) {
+  .club-filters { grid-template-columns: 1fr 1fr; }
+  .club-filters > .field:first-child { grid-column: 1 / -1; }
+  .club-hero .section-title { font-size: 1.28rem; }
+  .club-section-nav { gap: .24rem; }
+  .club-section-nav .club-section-link { padding-inline: .55rem; font-size: .82rem; }
+}

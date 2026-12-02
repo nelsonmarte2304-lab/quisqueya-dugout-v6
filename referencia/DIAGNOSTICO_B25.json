@@ -1,0 +1,261 @@
+{
+  "model": "B25_T061_EXPERIMENTAL_v1",
+  "mode": "DEMO_NO_LIDOM",
+  "reference": {
+    "reference": "LIDOM_V5_2023_2025_SAMPLE_HITTING",
+    "dataKind": "AGGREGATE_SAMPLE_REFERENCE_NOT_OFFICIAL_LEAGUE_TOTAL",
+    "sourceFile": "registro_historico_v5(1).json",
+    "sourceFileSha256": "c234e86d355569fb7da9f981dcd2cbd54c228e53b86c82b13286fa6624e9a6aa",
+    "seasons": [
+      2023,
+      2024,
+      2025
+    ],
+    "phase": "R",
+    "group": "hitting",
+    "records": 626,
+    "sums": {
+      "plateAppearances": 34300,
+      "strikeOuts": 6805,
+      "baseOnBalls": 3428,
+      "hitByPitch": 406,
+      "hits": 7393,
+      "atBats": 29935
+    },
+    "ratesPct": {
+      "SO_per_PA": 19.8397,
+      "BB_per_PA": 9.9942,
+      "HBP_per_PA": 1.1837
+    },
+    "warnings": [
+      "Sólo los registros contenidos en el consolidado V5, no asegura cobertura completa de LIDOM.",
+      "Las tasas son agregadas; no determinan equivalencias individuales ni repertorios, defensa, velocidades o valoraciones históricas.",
+      "Los parámetros del experimento se ajustaron de forma exploratoria a estas tasas; no está validado con datos fuera de la muestra."
+    ]
+  },
+  "simulatedRates": {
+    "SO_per_PA": 20.3,
+    "BB_per_PA": 9.86,
+    "HBP_per_PA": 1.1733
+  },
+  "deltaPercentagePoints": {
+    "SO_per_PA": 0.4603,
+    "BB_per_PA": -0.1342,
+    "HBP_per_PA": -0.0104
+  },
+  "interpretation": "Solo diagnóstico de salida y sensibilidad de probabilidades. No son predicciones ni calibración LIDOM.",
+  "catalogSize": 381,
+  "ovrReviewed": 380,
+  "missingOvr": [
+    {
+      "name": "José Cruz",
+      "teamId": "estrellas"
+    }
+  ],
+  "partialBattingProfiles": 145,
+  "partialPitchingProfiles": 188,
+  "teams": [
+    {
+      "teamId": "licey",
+      "teamUid": "team_licey",
+      "name": "Tigres del Licey",
+      "playerCount": 62,
+      "withOvr": 62,
+      "battersReady": 22,
+      "pitchersReady": 30,
+      "fullPitchRepertoireValidated": 0,
+      "enabledForCareer": false
+    },
+    {
+      "teamId": "aguilas",
+      "teamUid": "team_aguilas",
+      "name": "Águilas Cibaeñas",
+      "playerCount": 68,
+      "withOvr": 68,
+      "battersReady": 27,
+      "pitchersReady": 30,
+      "fullPitchRepertoireValidated": 0,
+      "enabledForCareer": false
+    },
+    {
+      "teamId": "escogido",
+      "teamUid": "team_escogido",
+      "name": "Leones del Escogido",
+      "playerCount": 62,
+      "withOvr": 62,
+      "battersReady": 24,
+      "pitchersReady": 30,
+      "fullPitchRepertoireValidated": 0,
+      "enabledForCareer": false
+    },
+    {
+      "teamId": "estrellas",
+      "teamUid": "team_estrellas",
+      "name": "Estrellas Orientales",
+      "playerCount": 59,
+      "withOvr": 58,
+      "battersReady": 21,
+      "pitchersReady": 28,
+      "fullPitchRepertoireValidated": 0,
+      "enabledForCareer": false
+    },
+    {
+      "teamId": "gigantes",
+      "teamUid": "team_gigantes",
+      "name": "Gigantes del Cibao",
+      "playerCount": 63,
+      "withOvr": 63,
+      "battersReady": 24,
+      "pitchersReady": 33,
+      "fullPitchRepertoireValidated": 0,
+      "enabledForCareer": false
+    },
+    {
+      "teamId": "toros",
+      "teamUid": "team_toros",
+      "name": "Toros del Este",
+      "playerCount": 67,
+      "withOvr": 67,
+      "battersReady": 27,
+      "pitchersReady": 35,
+      "fullPitchRepertoireValidated": 0,
+      "enabledForCareer": false
+    }
+  ],
+  "simulationSettings": {
+    "appearancesPerDuel": 2500,
+    "duels": 6,
+    "target": "EDGE",
+    "approach": "NORMAL",
+    "noPitchSpeed": true,
+    "contactOutcomeNotSimulated": true
+  },
+  "duels": [
+    {
+      "away": "Tigres del Licey",
+      "home": "Águilas Cibaeñas",
+      "pitcherUid": "pl_ce5da800659d46307a06",
+      "batterUid": "pl_7eb861291c9601ee7f6a",
+      "pitcherName": "Joan Adon",
+      "batterName": "Gustavo Nunez",
+      "metrics": {
+        "appearanceCount": 2500,
+        "walks": 251,
+        "strikeouts": 497,
+        "hbp": 33,
+        "contact": 1719,
+        "pitches": 8704,
+        "unknown": 0,
+        "walkPct": 10.04,
+        "strikeoutPct": 19.88,
+        "contactPct": 68.76,
+        "pitchesPerAppearance": 3.48
+      }
+    },
+    {
+      "away": "Águilas Cibaeñas",
+      "home": "Leones del Escogido",
+      "pitcherUid": "pl_83775a6070543428fb51",
+      "batterUid": "pl_417c880589636262aab5",
+      "pitcherName": "Angel Sánchez",
+      "batterName": "J.C. Escarra",
+      "metrics": {
+        "appearanceCount": 2500,
+        "walks": 269,
+        "strikeouts": 522,
+        "hbp": 31,
+        "contact": 1678,
+        "pitches": 8802,
+        "unknown": 0,
+        "walkPct": 10.76,
+        "strikeoutPct": 20.88,
+        "contactPct": 67.12,
+        "pitchesPerAppearance": 3.52
+      }
+    },
+    {
+      "away": "Leones del Escogido",
+      "home": "Estrellas Orientales",
+      "pitcherUid": "pl_1e50f32476170d3d2994",
+      "batterUid": "pl_cf16c0a52355a5e67677",
+      "pitcherName": "Oscar De La Cruz",
+      "batterName": "Erik González",
+      "metrics": {
+        "appearanceCount": 2500,
+        "walks": 242,
+        "strikeouts": 454,
+        "hbp": 26,
+        "contact": 1778,
+        "pitches": 8530,
+        "unknown": 0,
+        "walkPct": 9.68,
+        "strikeoutPct": 18.16,
+        "contactPct": 71.12,
+        "pitchesPerAppearance": 3.41
+      }
+    },
+    {
+      "away": "Estrellas Orientales",
+      "home": "Gigantes del Cibao",
+      "pitcherUid": "pl_e7e774bc5d2234e828c3",
+      "batterUid": "pl_11f4e725476da7784ce9",
+      "pitcherName": "Jake Eder",
+      "batterName": "Harold Ramírez",
+      "metrics": {
+        "appearanceCount": 2500,
+        "walks": 274,
+        "strikeouts": 530,
+        "hbp": 24,
+        "contact": 1672,
+        "pitches": 8739,
+        "unknown": 0,
+        "walkPct": 10.96,
+        "strikeoutPct": 21.2,
+        "contactPct": 66.88,
+        "pitchesPerAppearance": 3.5
+      }
+    },
+    {
+      "away": "Gigantes del Cibao",
+      "home": "Toros del Este",
+      "pitcherUid": "pl_070442b52423a7512741",
+      "batterUid": "pl_3eb3201581337d89d98e",
+      "pitcherName": "Evan Grills",
+      "batterName": "Noelvi Marte",
+      "metrics": {
+        "appearanceCount": 2500,
+        "walks": 175,
+        "strikeouts": 494,
+        "hbp": 33,
+        "contact": 1798,
+        "pitches": 8271,
+        "unknown": 0,
+        "walkPct": 7,
+        "strikeoutPct": 19.76,
+        "contactPct": 71.92,
+        "pitchesPerAppearance": 3.31
+      }
+    },
+    {
+      "away": "Toros del Este",
+      "home": "Tigres del Licey",
+      "pitcherUid": "pl_e4364aabf406e7b166ec",
+      "batterUid": "pl_8c1ac132c641bc3f1f50",
+      "pitcherName": "Vladimir Gutierrez",
+      "batterName": "Gilberto Celestino",
+      "metrics": {
+        "appearanceCount": 2500,
+        "walks": 268,
+        "strikeouts": 548,
+        "hbp": 29,
+        "contact": 1655,
+        "pitches": 8609,
+        "unknown": 0,
+        "walkPct": 10.72,
+        "strikeoutPct": 21.92,
+        "contactPct": 66.2,
+        "pitchesPerAppearance": 3.44
+      }
+    }
+  ]
+}

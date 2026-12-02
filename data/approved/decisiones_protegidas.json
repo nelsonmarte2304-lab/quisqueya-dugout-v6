@@ -1,0 +1,61 @@
+{
+  "source": "Decisiones expresas del usuario documentadas en el plan del proyecto",
+  "status": "referencia protegida; atributos detallados pendientes de reconciliación documental",
+  "players": {
+    "Sauryn Lao": {
+      "approvedStatcastVelocityMph": 87,
+      "note": "87 mph aprobado por usuario; no asignar a un tipo de pitcheo sin confirmar",
+      "approvedRatings": [
+        "calidad",
+        "movimiento horizontal",
+        "movimiento vertical",
+        "control"
+      ],
+      "ratingValues": "Pendientes de recuperar de aprobación original",
+      "repertoireStatus": "Diferencia entre propuestas: requiere conciliación"
+    },
+    "Deury Carrasco": {
+      "approvedPitches": [
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "speedMphRange": [
+            93,
+            94
+          ]
+        },
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "speedMphRange": [
+            91,
+            92
+          ]
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "speedMphRange": null
+        },
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "speedMphRange": null
+        },
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "speedMphRange": null
+        },
+        {
+          "code": "CU",
+          "name": "Curva",
+          "speedMphRange": null
+        }
+      ],
+      "approvedRatingsAndUsage": true,
+      "ratingValues": "Pendientes de recuperar de aprobación original",
+      "note": "No se sobrescriben valores originales; discrepancia frente a datos observados heredados se conserva"
+    }
+  }
+}

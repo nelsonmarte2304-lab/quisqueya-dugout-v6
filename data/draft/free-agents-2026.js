@@ -1,0 +1,40 @@
+// Datos de la lista publicada tras el Draft 2026, con posición, mano (B/L) y posiciones secundarias.
+export const FREE_AGENT_YEAR=2026;
+export const FREE_AGENT_SOURCE="https://lidom.com/sorteo-de-novatos/un-total-de-34-peloteros-pasan-a-la-agencia-libre-en-la-lidom-94732.html";
+
+export const FREE_AGENTS=Object.freeze([
+  Object.freeze({"uid":"fa2026_1","name":"Dailoui Abad","position":"RHP","organization":"Dodgers","level":"LOW-A","bateo":"D","lanzamiento":"D","posicionesSecundarias":[]}),
+  Object.freeze({"uid":"fa2026_2","name":"Starlin Aguilar","position":"2B","organization":"Seattle","level":"LOW-A","bateo":"D","lanzamiento":"D","posicionesSecundarias":[]}),
+  Object.freeze({"uid":"fa2026_3","name":"Luis Almeyda","position":"SS","organization":"Orioles","level":"LOW-A","bateo":"D","lanzamiento":"D","posicionesSecundarias":[]}),
+  Object.freeze({"uid":"fa2026_6","name":"Edwin Amparo","position":"SS","organization":"Orioles","level":"A+","bateo":"D","lanzamiento":"D","posicionesSecundarias":[]}),
+  Object.freeze({"uid":"fa2026_17","name":"Bawin David Colón","position":"RHP","organization":"Verano Cibao","level":"23+","bateo":"D","lanzamiento":"D","posicionesSecundarias":[]}),
+  Object.freeze({"uid":"fa2026_19","name":"Anthony Cruz","position":"RHP","organization":"Houston","level":"A+","bateo":"D","lanzamiento":"D","posicionesSecundarias":[]}),
+  Object.freeze({"uid":"fa2026_23","name":"Juan de la Cruz","position":"RHP","organization":"Marlins","level":"A+","bateo":"D","lanzamiento":"D","posicionesSecundarias":[]}),
+  Object.freeze({"uid":"fa2026_25","name":"Nicolás de la Cruz","position":"LHP","organization":"Boston","level":"LOW-A","bateo":"Z","lanzamiento":"Z","posicionesSecundarias":[]}),
+  Object.freeze({"uid":"fa2026_26","name":"Samil de la Rosa","position":"IF","organization":"Frontier","level":"A+","bateo":"D","lanzamiento":"D","posicionesSecundarias":["SS","3B","1B"]}),
+  Object.freeze({"uid":"fa2026_27","name":"Víctor Díaz","position":"C/1B","organization":"Frontier","level":"A+","bateo":"D","lanzamiento":"D","posicionesSecundarias":["1B"]}),
+  Object.freeze({"uid":"fa2026_33","name":"Eminen Flores","position":"RHP","organization":"Toronto","level":"A+","bateo":"D","lanzamiento":"D","posicionesSecundarias":[]}),
+  Object.freeze({"uid":"fa2026_36","name":"Claudio Enrique Galvá","position":"LHP","organization":"Frontier","level":"A+","bateo":"Z","lanzamiento":"Z","posicionesSecundarias":[]}),
+  Object.freeze({"uid":"fa2026_37","name":"Jean Luis García","position":"RHP","organization":"Verano Cibao","level":"23+","bateo":"D","lanzamiento":"D","posicionesSecundarias":[]}),
+  Object.freeze({"uid":"fa2026_38","name":"Pedro Luis García","position":"RHP","organization":"Detroit","level":"LOW-A","bateo":"D","lanzamiento":"D","posicionesSecundarias":[]}),
+  Object.freeze({"uid":"fa2026_42","name":"Bernard José","position":"RHP","organization":"San Diego","level":"AA","bateo":"D","lanzamiento":"D","posicionesSecundarias":[]}),
+  Object.freeze({"uid":"fa2026_43","name":"Jean Joseph","position":"CF","organization":"Toronto","level":"A+","bateo":"D","lanzamiento":"D","posicionesSecundarias":[]}),
+  Object.freeze({"uid":"fa2026_50","name":"Aneudis Mejía","position":"RHP","organization":"Texas","level":"LOW-A","bateo":"D","lanzamiento":"D","posicionesSecundarias":[]}),
+  Object.freeze({"uid":"fa2026_53","name":"Teófilo Méndez","position":"RHP","organization":"Arizona","level":"LOW-A","bateo":"D","lanzamiento":"D","posicionesSecundarias":[]}),
+  Object.freeze({"uid":"fa2026_55","name":"Jeffrey Mercedes","position":"SS","organization":"Guardians","level":"A+","bateo":"D","lanzamiento":"D","posicionesSecundarias":[]}),
+  Object.freeze({"uid":"fa2026_56","name":"Julián Minaya","position":"RHP","organization":"Atlantic League","level":"A+","bateo":"D","lanzamiento":"D","posicionesSecundarias":[]}),
+  Object.freeze({"uid":"fa2026_60","name":"Jormy Nivar","position":"RHP","organization":"Texas","level":"LOW-A","bateo":"D","lanzamiento":"D","posicionesSecundarias":[]}),
+  Object.freeze({"uid":"fa2026_61","name":"Fraynel Nova","position":"RHP","organization":"Frontier","level":"A+","bateo":"D","lanzamiento":"D","posicionesSecundarias":[]}),
+  Object.freeze({"uid":"fa2026_71","name":"Christopher Pujols","position":"3B","organization":"Verano Cibao","level":"23+","bateo":"Z","lanzamiento":"D","posicionesSecundarias":[]}),
+  Object.freeze({"uid":"fa2026_72","name":"Germán Ramírez","position":"SS","organization":"Houston","level":"LOW-A","bateo":"Z","lanzamiento":"D","posicionesSecundarias":[]}),
+  Object.freeze({"uid":"fa2026_76","name":"Luis Albert Reyes","position":"RHP","organization":"Cubs","level":"LOW-A","bateo":"D","lanzamiento":"D","posicionesSecundarias":[]}),
+  Object.freeze({"uid":"fa2026_77","name":"Erick Reynoso","position":"RHP","organization":"Arizona","level":"LOW-A","bateo":"D","lanzamiento":"D","posicionesSecundarias":[]}),
+  Object.freeze({"uid":"fa2026_78","name":"Kendy Richard","position":"RHP","organization":"Atlanta","level":"LOW-A","bateo":"D","lanzamiento":"D","posicionesSecundarias":[]}),
+  Object.freeze({"uid":"fa2026_80","name":"Francis Rivera","position":"RHP","organization":"Colorado","level":"A+","bateo":"D","lanzamiento":"D","posicionesSecundarias":[]}),
+  Object.freeze({"uid":"fa2026_81","name":"Jeremy Rodríguez","position":"SS","organization":"Mets","level":"LOW-A","bateo":"D","lanzamiento":"D","posicionesSecundarias":[]}),
+  Object.freeze({"uid":"fa2026_83","name":"Tyler Rodríguez","position":"SS","organization":"Milwaukee","level":"A+","bateo":"D","lanzamiento":"D","posicionesSecundarias":[]}),
+  Object.freeze({"uid":"fa2026_86","name":"Johan Sala","position":"CF","organization":"Verano Cibao","level":"23+","bateo":"D","lanzamiento":"D","posicionesSecundarias":[]}),
+  Object.freeze({"uid":"fa2026_87","name":"Braulio Salas","position":"RHP","organization":"Marlins","level":"A+","bateo":"D","lanzamiento":"D","posicionesSecundarias":[]}),
+  Object.freeze({"uid":"fa2026_88","name":"Michael Saturria","position":"RHP","organization":"Frontier","level":"LOW-A","bateo":"D","lanzamiento":"D","posicionesSecundarias":[]}),
+  Object.freeze({"uid":"fa2026_96","name":"Anderson Vargas","position":"LHP","organization":"Verano Cibao","level":"23+","bateo":"Z","lanzamiento":"Z","posicionesSecundarias":[]})
+]);

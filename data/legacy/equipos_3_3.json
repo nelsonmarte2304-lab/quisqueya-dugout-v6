@@ -1,0 +1,128 @@
+[
+  {
+    "id": "licey",
+    "playballId": 667,
+    "name": "Tigres del Licey",
+    "short": "LIC",
+    "nickname": "El Glorioso",
+    "city": "Santo Domingo",
+    "stadium": "Estadio Quisqueya Juan Marichal",
+    "parkFactor": {
+      "run": 0.96,
+      "hr": 0.92
+    },
+    "capacity": 13186,
+    "primaryColor": "#0038A8",
+    "secondaryColor": "#EAB308",
+    "logoUrl": "https://app.playballrd.com/assets/teams/667.png",
+    "budget": 1480000,
+    "ticketPrice": 18,
+    "expectation": "Campeón Nacional (Exigencia Máxima)",
+    "svgBadge": "<svg viewBox=\"0 0 100 100\"><circle cx=\"50\" cy=\"50\" r=\"46\" fill=\"#0038A8\" stroke=\"#fff\" stroke-width=\"5\"/><circle cx=\"50\" cy=\"50\" r=\"38\" fill=\"none\" stroke=\"#EAB308\" stroke-width=\"2\"/><text x=\"50\" y=\"65\" font-family=\"Georgia,serif\" font-size=\"45\" font-weight=\"900\" fill=\"#fff\" text-anchor=\"middle\">L</text><text x=\"50\" y=\"24\" font-family=\"Arial\" font-size=\"10\" font-weight=\"bold\" fill=\"#EAB308\" text-anchor=\"middle\">TIGRES</text></svg>"
+  },
+  {
+    "id": "aguilas",
+    "playballId": 668,
+    "name": "Águilas Cibaeñas",
+    "short": "AC",
+    "nickname": "Las Cuyayas",
+    "city": "Santiago de los Caballeros",
+    "stadium": "Estadio Cibao (El Valle de la Muerte)",
+    "parkFactor": {
+      "run": 1.07,
+      "hr": 1.09
+    },
+    "capacity": 18077,
+    "primaryColor": "#D97706",
+    "secondaryColor": "#FACC15",
+    "logoUrl": "https://app.playballrd.com/assets/teams/668.png",
+    "budget": 1450000,
+    "ticketPrice": 18,
+    "expectation": "Disputar la Serie Final (Exigencia Alta)",
+    "svgBadge": "<svg viewBox=\"0 0 100 100\"><circle cx=\"50\" cy=\"50\" r=\"46\" fill=\"#111\" stroke=\"#FACC15\" stroke-width=\"5\"/><text x=\"50\" y=\"64\" font-family=\"Impact,sans-serif\" font-size=\"42\" fill=\"#FACC15\" text-anchor=\"middle\">AC</text><text x=\"50\" y=\"25\" font-family=\"Arial\" font-size=\"10\" font-weight=\"bold\" fill=\"#fff\" text-anchor=\"middle\">ÁGUILAS</text></svg>"
+  },
+  {
+    "id": "escogido",
+    "playballId": 669,
+    "name": "Leones del Escogido",
+    "short": "ESC",
+    "nickname": "Los Melenudos",
+    "city": "Santo Domingo",
+    "stadium": "Estadio Quisqueya Juan Marichal",
+    "parkFactor": {
+      "run": 0.96,
+      "hr": 0.92
+    },
+    "capacity": 13186,
+    "primaryColor": "#B91C1C",
+    "secondaryColor": "#FCA5A5",
+    "logoUrl": "https://app.playballrd.com/assets/teams/669.png",
+    "budget": 1390000,
+    "ticketPrice": 17,
+    "expectation": "Avanzar a la Serie Final",
+    "svgBadge": "<svg viewBox=\"0 0 100 100\"><circle cx=\"50\" cy=\"50\" r=\"46\" fill=\"#B91C1C\" stroke=\"#fff\" stroke-width=\"5\"/><text x=\"50\" y=\"65\" font-family=\"Georgia,serif\" font-size=\"45\" font-weight=\"900\" fill=\"#fff\" text-anchor=\"middle\">E</text><text x=\"50\" y=\"24\" font-family=\"Arial\" font-size=\"10\" font-weight=\"bold\" fill=\"#FBBF24\" text-anchor=\"middle\">LEONES</text></svg>"
+  },
+  {
+    "id": "estrellas",
+    "playballId": 670,
+    "name": "Estrellas Orientales",
+    "short": "EO",
+    "nickname": "La Maquinaria Verde",
+    "city": "San Pedro de Macorís",
+    "stadium": "Estadio Tetelo Vargas",
+    "parkFactor": {
+      "run": 1.01,
+      "hr": 0.98
+    },
+    "capacity": 8000,
+    "primaryColor": "#047857",
+    "secondaryColor": "#FBBF24",
+    "logoUrl": "https://app.playballrd.com/assets/teams/670.png",
+    "budget": 1240000,
+    "ticketPrice": 15,
+    "expectation": "Clasificar al Round Robin y competir",
+    "svgBadge": "<svg viewBox=\"0 0 100 100\"><circle cx=\"50\" cy=\"50\" r=\"46\" fill=\"#047857\" stroke=\"#FBBF24\" stroke-width=\"5\"/><polygon points=\"50,14 61,38 87,38 66,54 74,79 50,64 26,79 34,54 13,38 39,38\" fill=\"#FBBF24\"/><text x=\"50\" y=\"58\" font-family=\"Arial\" font-size=\"20\" font-weight=\"900\" fill=\"#047857\" text-anchor=\"middle\">EO</text></svg>"
+  },
+  {
+    "id": "gigantes",
+    "playballId": 671,
+    "name": "Gigantes del Cibao",
+    "short": "GIG",
+    "nickname": "Los Potros del Jaya",
+    "city": "San Francisco de Macorís",
+    "stadium": "Estadio Julián Javier",
+    "parkFactor": {
+      "run": 1.09,
+      "hr": 1.14
+    },
+    "capacity": 12000,
+    "primaryColor": "#7F1D1D",
+    "secondaryColor": "#F59E0B",
+    "logoUrl": "https://app.playballrd.com/assets/teams/671.png",
+    "budget": 1210000,
+    "ticketPrice": 15,
+    "expectation": "Clasificar al Todos contra Todos",
+    "svgBadge": "<svg viewBox=\"0 0 100 100\"><circle cx=\"50\" cy=\"50\" r=\"46\" fill=\"#7F1D1D\" stroke=\"#F59E0B\" stroke-width=\"5\"/><text x=\"50\" y=\"65\" font-family=\"Georgia,serif\" font-size=\"45\" font-weight=\"900\" fill=\"#F59E0B\" text-anchor=\"middle\">G</text><text x=\"50\" y=\"25\" font-family=\"Arial\" font-size=\"10\" font-weight=\"bold\" fill=\"#fff\" text-anchor=\"middle\">GIGANTES</text></svg>"
+  },
+  {
+    "id": "toros",
+    "playballId": 672,
+    "name": "Toros del Este",
+    "short": "TOR",
+    "nickname": "Los Taurinos",
+    "city": "La Romana",
+    "stadium": "Estadio Francisco A. Micheli (El Corral)",
+    "parkFactor": {
+      "run": 0.99,
+      "hr": 0.97
+    },
+    "capacity": 8838,
+    "primaryColor": "#EA580C",
+    "secondaryColor": "#FDE047",
+    "logoUrl": "https://app.playballrd.com/assets/teams/672.png",
+    "budget": 1190000,
+    "ticketPrice": 15,
+    "expectation": "Clasificar al Round Robin (¡Lío en el Corral!)",
+    "svgBadge": "<svg viewBox=\"0 0 100 100\"><circle cx=\"50\" cy=\"50\" r=\"46\" fill=\"#EA580C\" stroke=\"#111\" stroke-width=\"5\"/><path d=\"M22,34 Q35,16 50,34 Q65,16 78,34\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\"/><text x=\"50\" y=\"69\" font-family=\"Impact,sans-serif\" font-size=\"38\" fill=\"#fff\" text-anchor=\"middle\">TE</text></svg>"
+  }
+]

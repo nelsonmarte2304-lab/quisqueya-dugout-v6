@@ -1,0 +1,32 @@
+{
+  "reference": "LIDOM_V5_2023_2025_SAMPLE_HITTING",
+  "dataKind": "AGGREGATE_SAMPLE_REFERENCE_NOT_OFFICIAL_LEAGUE_TOTAL",
+  "sourceFile": "registro_historico_v5(1).json",
+  "sourceFileSha256": "c234e86d355569fb7da9f981dcd2cbd54c228e53b86c82b13286fa6624e9a6aa",
+  "seasons": [
+    2023,
+    2024,
+    2025
+  ],
+  "phase": "R",
+  "group": "hitting",
+  "records": 626,
+  "sums": {
+    "plateAppearances": 34300,
+    "strikeOuts": 6805,
+    "baseOnBalls": 3428,
+    "hitByPitch": 406,
+    "hits": 7393,
+    "atBats": 29935
+  },
+  "ratesPct": {
+    "SO_per_PA": 19.8397,
+    "BB_per_PA": 9.9942,
+    "HBP_per_PA": 1.1837
+  },
+  "warnings": [
+    "Sólo los registros contenidos en el consolidado V5, no asegura cobertura completa de LIDOM.",
+    "Las tasas son agregadas; no determinan equivalencias individuales ni repertorios, defensa, velocidades o valoraciones históricas.",
+    "Los parámetros del experimento se ajustaron de forma exploratoria a estas tasas; no está validado con datos fuera de la muestra."
+  ]
+}

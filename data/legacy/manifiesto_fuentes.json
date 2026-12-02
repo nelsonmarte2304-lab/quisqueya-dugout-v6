@@ -1,0 +1,23 @@
+{
+  "htmlOriginalSha256": "feab75bc793986a47354bebce844dd96035fe3f255f6476cd191d348578c88d2",
+  "htmlOriginalBytes": 315556,
+  "source": "Quisqueya_Dugout_3_3_Roster_Semanal_50(2).html",
+  "playersImportedAsUnverifiedRecords": 381,
+  "sourceRosterCounts": {
+    "aguilas": 68,
+    "toros": 67,
+    "estrellas": 59,
+    "gigantes": 63,
+    "escogido": 62,
+    "licey": 62
+  },
+  "registeredSourcePitchers": 214,
+  "warningsCount": 0,
+  "notes": [
+    "Los ratings derivados por makePlayer() para jugadores sin ficha inicial son estimaciones, NO incluidos como ratings históricos",
+    "No se fusionaron nombres coincidentes entre franquicias",
+    "La fuente de velocidad de repertorios es una etiqueta del HTML original, no verificación externa"
+  ],
+  "pitcherCountDefinition": "Número de registros del catálogo con type=P y listedPosition=P; incluye registros no verificados.",
+  "previousCatalogHashNotReproducible": "a59ef42b9360c97dd6dbdd8b194ef086afc14bce3b9fdf7f6b69768358071dab"
+}

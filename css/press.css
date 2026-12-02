@@ -1,0 +1,407 @@
+/* Barra superior y vista mensual estilo Football Manager */
+.fm-bar {
+  background: linear-gradient(115deg, #13253e 0%, #0f1d31 68%, #1a2840 100%);
+  border: 1px solid #355070;
+  border-left: 4px solid var(--gold);
+  border-radius: var(--radius);
+  padding: 13px 16px;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+}
+.fm-bar-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 11px;
+}
+.fm-date-block {
+  display: flex;
+  align-items: baseline;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.fm-phase-pill {
+  background: #243b58;
+  border: 1px solid #48688f;
+  color: #ffe2a8;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 4px 9px;
+  border-radius: 999px;
+}
+.fm-current-date {
+  font-size: clamp(16px, 2vw, 20px);
+  font-weight: 850;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+}
+.fm-status-sub {
+  font-size: 12.5px;
+  color: #b5cae2;
+}
+.fm-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.fm-continue-btn {
+  padding: 10px 18px;
+  font-size: 13.5px;
+  font-weight: 850;
+  letter-spacing: 0.02em;
+  box-shadow: 0 3px 10px rgba(225, 73, 80, 0.32);
+}
+.fm-week-strip {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 7px;
+}
+.fm-day-pill {
+  background: #0d1828;
+  border: 1px solid #263a54;
+  border-radius: 9px;
+  padding: 7px 9px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.fm-day-pill.is-past {
+  opacity: 0.68;
+}
+.fm-day-pill.is-today {
+  background: linear-gradient(145deg, #233856, #16263d);
+  border-color: var(--gold);
+  box-shadow: inset 0 0 0 1px rgba(233, 184, 75, 0.35);
+}
+.fm-day-pill.kind-matchday {
+  border-top: 2px solid var(--red);
+}
+.fm-day-pill.kind-win {
+  border-top: 2px solid var(--green);
+}
+.fm-day-pill.kind-loss {
+  border-top: 2px solid #d96b70;
+}
+.fm-day-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 700;
+}
+.fm-today-tag {
+  font-style: normal;
+  font-size: 9.5px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  background: var(--gold);
+  color: #101b2b;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+.fm-day-event {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 750;
+  color: #eef4fc;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fm-day-event .team-logo {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 auto;
+}
+.fm-day-pill.kind-offday .fm-day-event {
+  color: #9ab0ca;
+  font-weight: 600;
+}
+
+/* Cuadrícula mensual estilo Football Manager */
+.fm-month-card {
+  margin-bottom: 18px;
+}
+.fm-month-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 6px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #8fa6c2;
+}
+.fm-month-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+.fm-month-cell {
+  min-height: 76px;
+  background: #0f1c2e;
+  border: 1px solid #263a54;
+  border-radius: 9px;
+  padding: 7px 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+  color: var(--text);
+  min-width: 0;
+}
+button.fm-month-cell:hover {
+  border-color: #5b7ca6;
+  background: #162840;
+}
+.fm-month-cell.is-empty {
+  background: transparent;
+  border-color: transparent;
+  min-height: 0;
+}
+.fm-month-cell.is-today {
+  border-color: var(--gold);
+  background: linear-gradient(145deg, #223754, #142338);
+  box-shadow: inset 0 0 0 1px rgba(233, 184, 75, 0.35);
+}
+.fm-month-cell.kind-matchday {
+  border-left: 3px solid var(--red);
+}
+.fm-month-cell.kind-win {
+  border-left: 3px solid var(--green);
+}
+.fm-month-cell.kind-loss {
+  border-left: 3px solid #d96b70;
+}
+.fm-cell-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+}
+.fm-holiday-dot {
+  color: var(--gold);
+  font-size: 11px;
+}
+.fm-cell-body {
+  display: grid;
+  gap: 2px;
+  font-size: 11.5px;
+  font-weight: 700;
+  margin-top: 6px;
+  min-width: 0;
+}
+.fm-cell-body .team-logo {
+  width: 14px;
+  height: 14px;
+}
+.fm-cell-body small {
+  font-size: 10px;
+  font-weight: 550;
+  color: #96acc7;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Prensa y Rueda de Prensa */
+.press-masthead {
+  --club-accent: #e9b84b;
+}
+.press-podium-hero {
+  --club-accent: #e14950;
+}
+.press-front-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(280px, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.press-rumors-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 15px;
+}
+.press-rumor-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.press-card-title {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.35;
+}
+.press-side-title {
+  margin: 6px 0 8px;
+  font-size: 15px;
+  line-height: 1.35;
+}
+.press-swap-box {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  background: #0e1a2b;
+  border: 1px solid #2e4562;
+  border-radius: 10px;
+  padding: 11px 12px;
+}
+.press-swap-side {
+  min-width: 0;
+}
+.press-team-line {
+  font-size: 13px;
+  margin-bottom: 7px;
+  flex-wrap: wrap;
+}
+.press-swap-arrow {
+  color: var(--gold);
+  font-size: 19px;
+  font-weight: 800;
+  padding: 0 4px;
+}
+.press-player-list {
+  display: grid;
+  gap: 6px;
+}
+.press-player-chip {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  background: #16263d;
+  border: 1px solid #314968;
+  border-radius: 7px;
+  padding: 5px 8px;
+  font-size: 12.5px;
+}
+.press-player-name {
+  font-weight: 700;
+  min-width: 0;
+}
+.press-ovr {
+  margin-left: auto;
+  color: #ffdb9d;
+  font-size: 11.5px;
+  font-weight: 750;
+}
+.press-rationale {
+  margin: 0;
+  border-top: 1px solid #293e59;
+  padding-top: 8px;
+}
+.press-quote {
+  margin: 8px 0;
+  padding: 8px 12px;
+  border-left: 3px solid var(--gold);
+  background: #101d30;
+  border-radius: 0 8px 8px 0;
+  color: #dce8f7;
+  font-style: italic;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.press-score-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  padding: 3px 0;
+}
+.press-question-box {
+  margin: 0;
+  border-color: #3a5270;
+}
+.press-question-box legend {
+  padding: 0 6px;
+}
+.press-question-text {
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.45;
+  margin: 6px 0 12px;
+  color: #f4f8fd;
+}
+.press-options-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+  gap: 10px;
+}
+.press-option-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 12px;
+  border: 1px solid #354c68;
+  border-radius: 10px;
+  background: #111e31;
+  cursor: pointer;
+}
+.press-option-card:hover {
+  border-color: #6382a8;
+}
+.press-option-card:has(input:checked) {
+  border-color: var(--gold);
+  background: #1a2c46;
+}
+.press-option-card input[type="radio"] {
+  margin-top: 3px;
+  accent-color: var(--gold);
+}
+.press-option-body {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+.press-option-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+.press-option-quote {
+  display: block;
+  color: #b7cae0;
+}
+@media (max-width: 900px) {
+  .press-front-grid {
+    grid-template-columns: 1fr;
+  }
+  .fm-week-strip {
+    grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+  }
+}
+@media (max-width: 680px) {
+  .fm-month-weekdays {
+    display: none;
+  }
+  .fm-month-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .fm-month-cell.is-empty {
+    display: none;
+  }
+  .press-swap-box {
+    grid-template-columns: 1fr;
+  }
+  .press-swap-arrow {
+    text-align: center;
+  }
+}

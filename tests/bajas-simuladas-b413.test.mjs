@@ -1,0 +1,65 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {advanceCalendarSeason,careerForCalendarSeason} from '../js/league/calendar-seasons.js';
+import {editInjuryPeriod,injuryForDay} from '../js/league/injuries.js';
+import {editDatedRoster} from '../js/league/roster-planning.js';
+import {editTrainingDay,editTrainingInjurySimulation} from '../js/league/training-plan.js';
+import {forkImportedCareer} from '../js/storage/migrations.js';
+import {validateState} from '../js/storage/validation.js';
+import {renderRosters} from '../js/ui/roster-screen.js';
+import {renderTraining} from '../js/ui/training-screen.js';
+
+const read=path=>JSON.parse(readFileSync(new URL('../'+path,import.meta.url),'utf8'));
+const catalog=read('data/catalogo_v6_base.json'),decisions=read('data/approved/decisiones_protegidas.json');
+const fixture=()=>read('pruebas_manuales/Carrera_prueba_B4.13.json');
+const validate=career=>validateState(career,{catalog,decisions});
+const club=career=>career.teams[career.manager.currentTeamUid];
+const date='2026-10-23',startDate='2026-10-24',returnDate='2026-10-28';
+const register=(career,value=true)=>editTrainingDay(career,date,{field:'completed',value});
+const enable=career=>editTrainingInjurySimulation(career,true);
+
+test('B4.13 genera una baja reproducible al aplicar la regla de sobrecarga y respeta el descanso',()=>{
+  const original=fixture();
+  assert.ok(validate(original).ok);
+  assert.equal(club(register(original)).injuryPeriods,undefined);
+  const enabled=enable(original);
+  const lower=editTrainingDay(enabled,date,{field:'intensity',value:'light'});
+  assert.equal(club(register(lower)).injuryPeriods,undefined);
+  assert.equal(club(register(editTrainingDay(enabled,date,{field:'activity',value:'rest'}))).injuryPeriods,undefined);
+  const completed=register(enabled);
+  assert.equal(club(completed).injuryPeriods.length,1);
+  const [period]=club(completed).injuryPeriods;
+  assert.equal(completed.players[period.playerUid].name,'Jordi Martinez');
+  assert.deepEqual(period,{playerUid:period.playerUid,trainingDate:date,startDate,returnDate});
+  assert.equal(register(completed),completed);
+  const loaded=JSON.parse(JSON.stringify(completed));
+  assert.ok(validate(loaded).ok);
+  const copied=forkImportedCareer(loaded,()=> 'car_copia_prueba');
+  assert.deepEqual(club(register(register(copied,false))).injuryPeriods,[period]);
+  const reopened=register(loaded,false);
+  assert.deepEqual(club(reopened).injuryPeriods,[]);
+  assert.deepEqual(club(register(reopened)).injuryPeriods,[period]);
+});
+
+test('B4.13 muestra la baja, respeta el roster y conserva la sesión de origen al archivar',()=>{
+  let career=register(enable(fixture()));
+  const [period]=club(career).injuryPeriods;
+  const {playerUid}=period;
+  assert.ok(!injuryForDay(club(career),playerUid,date));
+  assert.equal(injuryForDay(club(career),playerUid,startDate),period);
+  assert.ok(!injuryForDay(club(career),playerUid,returnDate));
+  career=editDatedRoster(career,[],startDate,{list:'weekly',playerUid,included:true});
+  assert.throws(()=>editDatedRoster(career,[],startDate,{list:'daily',playerUid,included:true}),/de baja/);
+  assert.throws(()=>editInjuryPeriod(career,playerUid,startDate,null),/reabre la sesión/);
+  const html=renderRosters({career,rosterDate:startDate,store:true},String);
+  assert.match(html,/Jordi Martinez<br><span class="small">Entrenamiento del/);
+  assert.doesNotMatch(html,/Quitar baja de Jordi Martinez/);
+  assert.match(renderTraining({career},String),/Baja de entrenamiento<\/strong> · Jordi Martinez/);
+  const next=advanceCalendarSeason(career,catalog.teams);
+  assert.ok(validate(next).ok);
+  assert.equal(injuryForDay(club(careerForCalendarSeason(next,career.universe.seasonLabel)),playerUid,startDate),period);
+  const invalid=structuredClone(next);
+  club(invalid).injuryPeriods[0].returnDate='2026-10-29';
+  assert.ok(validate(invalid).errors.some(issue=>issue.code==='INJURY_PERIODS'));
+});

@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "league": "LIDOM",
+  "source": "Cuerpo Arbitral Oficial LIDOM - Quisqueya Dugout V6",
+  "homeUmpires": [
+    {
+      "id": "ump_josmar_soto",
+      "name": "Josmar Soto",
+      "role": "HOME",
+      "tendencyId": "STRICT_SQUARE",
+      "tendencyLabel": "Zona Estricta / Cuadrada",
+      "tendencySummary": "Exige precisión en las esquinas; ligera ventaja al bateador disciplinado.",
+      "zoneBias": {
+        "baseZoneShift": -0.024,
+        "edgeZoneShift": -0.018,
+        "borderlineErrorRate": 0.14
+      }
+    },
+    {
+      "id": "ump_felix_neon",
+      "name": "Felix Neon",
+      "role": "HOME",
+      "tendencyId": "OUTSIDE_GENEROUS",
+      "tendencyLabel": "Generoso en Esquina Exterior",
+      "tendencySummary": "Premia pitcheos pegados a la raya de afuera contra bateadores opuestos.",
+      "zoneBias": {
+        "baseZoneShift": 0.008,
+        "edgeZoneShift": 0.016,
+        "oppositeHandShift": 0.022,
+        "borderlineErrorRate": 0.22
+      }
+    },
+    {
+      "id": "ump_yunior_torres",
+      "name": "Yunior Torres",
+      "role": "HOME",
+      "tendencyId": "LOW_ZONE",
+      "tendencyLabel": "Zona Baja",
+      "tendencySummary": "Canta strikes bajos debajo de las rodillas en sinkers y curvas.",
+      "zoneBias": {
+        "baseZoneShift": 0.006,
+        "sinkerCurveShift": 0.028,
+        "borderlineErrorRate": 0.20
+      }
+    },
+    {
+      "id": "ump_hansel_correa",
+      "name": "Hansel Correa",
+      "role": "HOME",
+      "tendencyId": "HIGH_ZONE",
+      "tendencyLabel": "Zona Alta",
+      "tendencySummary": "Favorece rectas altas en la parte superior del cuadro.",
+      "zoneBias": {
+        "baseZoneShift": 0.006,
+        "fastballShift": 0.026,
+        "borderlineErrorRate": 0.20
+      }
+    },
+    {
+      "id": "ump_rodolfo_garcia",
+      "name": "Rodolfo Garcia",
+      "role": "HOME",
+      "tendencyId": "WIDE_PITCHER",
+      "tendencyLabel": "Zona Amplia / Amigable al Pitcher",
+      "tendencySummary": "Expande ligeramente todos los bordes de la zona.",
+      "zoneBias": {
+        "baseZoneShift": 0.028,
+        "edgeZoneShift": 0.015,
+        "borderlineErrorRate": 0.25
+      }
+    },
+    {
+      "id": "ump_ricardo_capois",
+      "name": "Ricardo Capois",
+      "role": "HOME",
+      "tendencyId": "COMPACT_BATTER",
+      "tendencyLabel": "Zona Compacta / Amigable al Bateador",
+      "tendencySummary": "Aprieta los bordes en conteos llenos 3-2.",
+      "zoneBias": {
+        "baseZoneShift": -0.020,
+        "fullCountShift": -0.025,
+        "borderlineErrorRate": 0.18
+      }
+    },
+    {
+      "id": "ump_airton_quintero",
+      "name": "Airton Quintero",
+      "role": "HOME",
+      "tendencyId": "CONSISTENT",
+      "tendencyLabel": "Consistente / Equilibrado",
+      "tendencySummary": "Muy fiel al centro y bordes reglamentarios.",
+      "zoneBias": {
+        "baseZoneShift": 0,
+        "edgeZoneShift": 0,
+        "borderlineErrorRate": 0.10
+      }
+    },
+    {
+      "id": "ump_marco_florimon",
+      "name": "Marco Florimon",
+      "role": "HOME",
+      "tendencyId": "INSIDE_GENEROUS",
+      "tendencyLabel": "Generoso en Esquina Interior",
+      "tendencySummary": "Canta pitcheos cerrados adentro.",
+      "zoneBias": {
+        "baseZoneShift": 0.010,
+        "edgeZoneShift": 0.018,
+        "fastballShift": 0.010,
+        "borderlineErrorRate": 0.22
+      }
+    },
+    {
+      "id": "ump_edward_pinales",
+      "name": "Edward Pinales",
+      "role": "HOME",
+      "tendencyId": "STRICT_BREAKING",
+      "tendencyLabel": "Estricta en Pitcheos Quebrados",
+      "tendencySummary": "Pide que curvas y sliders crucen limpiamente el plato.",
+      "zoneBias": {
+        "baseZoneShift": -0.004,
+        "breakingShift": -0.028,
+        "borderlineErrorRate": 0.16
+      }
+    },
+    {
+      "id": "ump_mariano_vizcaino",
+      "name": "Mariano Vizcaino",
+      "role": "HOME",
+      "tendencyId": "WIDE_TWO_STRIKES",
+      "tendencyLabel": "Amplia en 2 Strikes",
+      "tendencySummary": "Tiende a expandir ligeramente cuando el bateador está en 2 strikes.",
+      "zoneBias": {
+        "baseZoneShift": 0.004,
+        "twoStrikeShift": 0.030,
+        "borderlineErrorRate": 0.23
+      }
+    },
+    {
+      "id": "ump_natanael_rodriguez_garcia",
+      "name": "Natanael Rodriguez Garcia",
+      "role": "HOME",
+      "tendencyId": "VERTICAL_ZONE",
+      "tendencyLabel": "Zona Vertical",
+      "tendencySummary": "Generoso arriba y abajo, estricto a los lados.",
+      "zoneBias": {
+        "baseZoneShift": 0.008,
+        "fastballShift": 0.014,
+        "sinkerCurveShift": 0.014,
+        "edgeZoneShift": -0.012,
+        "borderlineErrorRate": 0.21
+      }
+    },
+    {
+      "id": "ump_felix_tejada",
+      "name": "Felix Tejada",
+      "role": "HOME",
+      "tendencyId": "HORIZONTAL_ZONE",
+      "tendencyLabel": "Zona Horizontal",
+      "tendencySummary": "Generoso en las esquinas laterales, estricto arriba y abajo.",
+      "zoneBias": {
+        "baseZoneShift": 0.008,
+        "edgeZoneShift": 0.024,
+        "fastballShift": -0.008,
+        "borderlineErrorRate": 0.21
+      }
+    }
+  ],
+  "baseUmpires": [
+    { "id": "ump_lewin_pichardo", "name": "Lewin Pichardo", "role": "BASE" },
+    { "id": "ump_luis_de_los_santos", "name": "Luis De Los Santos", "role": "BASE" },
+    { "id": "ump_paul_batista", "name": "Paul Batista", "role": "BASE" },
+    { "id": "ump_domingo_paulino", "name": "Domingo Paulino", "role": "BASE" },
+    { "id": "ump_osvaldo_martinez", "name": "Osvaldo Martinez", "role": "BASE" },
+    { "id": "ump_carlos_andujar", "name": "Carlos Andujar", "role": "BASE" },
+    { "id": "ump_brian_monero", "name": "Brian Monero", "role": "BASE" },
+    { "id": "ump_jose_valerio", "name": "Jose Valerio", "role": "BASE" },
+    { "id": "ump_albert_urena", "name": "Albert Ureña", "role": "BASE" },
+    { "id": "ump_miguel_jackson", "name": "Miguel Jackson", "role": "BASE" }
+  ]
+}

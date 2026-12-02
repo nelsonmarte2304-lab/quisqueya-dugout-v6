@@ -1,0 +1,32 @@
+.round-section { margin-block: 16px 22px; padding-block: 16px 20px; border-block: 1px solid var(--line); }
+.round-section .section-title { margin-bottom: 4px; }
+.round-summary { color: var(--muted); margin: 0 0 12px; }
+.round-games {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(215px, 100%), 1fr));
+  gap: 10px;
+}
+.round-game {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface2);
+}
+.round-game-own { border-inline-start: 3px solid var(--gold); }
+.round-game-status { color: var(--muted); font-size: .82rem; margin: 0 0 8px; }
+.round-game-score { margin: 0; }
+.round-game-score div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: baseline;
+}
+.round-game-score div + div { margin-top: 6px; }
+.round-game-score dt { font-size: .95rem; font-weight: 650; overflow-wrap: anywhere; }
+.round-game-score dd { margin: 0; font-weight: 750; font-variant-numeric: tabular-nums; }
+.round-game-venue { margin: 9px 0 0; font-size: .86rem; }
+.round-game-prep { color: var(--muted); font-size: .82rem; margin: 9px 0 0; }
+.round-game .button-row { margin-top: 9px; }
+.round-game .nav-link { text-align: left; }
+

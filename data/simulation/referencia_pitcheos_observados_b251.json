@@ -1,0 +1,5440 @@
+{
+  "kind": "B251_OBSERVED_UNVERIFIED_REFERENCE",
+  "schemaVersion": 1,
+  "source": "data/legacy/pitcheos_observados_sin_verificar_3_3.json",
+  "sourceSha256": "482e97eb4aa3820daacb8ee64e9d44e899c98a068d4ab7b0f8f5c01e32d35301",
+  "sourceStatus": "LEGACY_OBSERVATIONS_NOT_EXTERNALLY_VERIFIED",
+  "matchingRule": "exact full name normalized plus unique player in V6; not identity verification",
+  "minimumTotalObservations": 30,
+  "minimumPitchObservations": 5,
+  "gameplayApproved": false,
+  "notes": [
+    "Las velocidades son promedios históricos no validados, nunca velocidades instantáneas de lanzamientos simulados.",
+    "El motor mantiene probabilidades genéricas experimentales, incluso cuando hay una referencia observada.",
+    "No se incluyen jugadores con decisiones individuales protegidas."
+  ],
+  "pitchers": {
+    "pl_5dd221145ed6a7e196a5": {
+      "playerName": "Adonis Medina",
+      "teamId": "licey",
+      "sourcePlayerId": 658431,
+      "totalObserved": 293,
+      "pitches": [
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 92.05,
+          "observedN": 113,
+          "observedUsagePct": 38.57
+        },
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 88.87,
+          "observedN": 69,
+          "observedUsagePct": 23.55
+        },
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 85.79,
+          "observedN": 57,
+          "observedUsagePct": 19.45
+        },
+        {
+          "code": "CU",
+          "name": "Curva",
+          "meanMph": 78.94,
+          "observedN": 30,
+          "observedUsagePct": 10.24
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 80.56,
+          "observedN": 24,
+          "observedUsagePct": 8.19
+        }
+      ]
+    },
+    "pl_50ea49e0731c1d373d25": {
+      "playerName": "Albert Abreu",
+      "teamId": "licey",
+      "sourcePlayerId": 656061,
+      "totalObserved": 311,
+      "pitches": [
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 95.4,
+          "observedN": 168,
+          "observedUsagePct": 54.02
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 81.99,
+          "observedN": 74,
+          "observedUsagePct": 23.79
+        },
+        {
+          "code": "CU",
+          "name": "Curva",
+          "meanMph": 76.11,
+          "observedN": 56,
+          "observedUsagePct": 18.01
+        },
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 85.61,
+          "observedN": 9,
+          "observedUsagePct": 2.89
+        }
+      ]
+    },
+    "pl_4103dca0ef2720f2b45c": {
+      "playerName": "Alexander Cornielle",
+      "teamId": "licey",
+      "sourcePlayerId": 529017,
+      "totalObserved": 100,
+      "pitches": [
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 83.75,
+          "observedN": 33,
+          "observedUsagePct": 33
+        },
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 93.48,
+          "observedN": 30,
+          "observedUsagePct": 30
+        },
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 88.73,
+          "observedN": 18,
+          "observedUsagePct": 18
+        },
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 93.35,
+          "observedN": 17,
+          "observedUsagePct": 17
+        }
+      ]
+    },
+    "pl_2ce6d97cdac362ee9dfb": {
+      "playerName": "Andrew Pérez",
+      "teamId": "licey",
+      "sourcePlayerId": 680970,
+      "totalObserved": 114,
+      "pitches": [
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 84.49,
+          "observedN": 51,
+          "observedUsagePct": 44.74
+        },
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 92.64,
+          "observedN": 50,
+          "observedUsagePct": 43.86
+        },
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 91.97,
+          "observedN": 7,
+          "observedUsagePct": 6.14
+        }
+      ]
+    },
+    "pl_991520a3f20b40e7241f": {
+      "playerName": "Carlos Duran",
+      "teamId": "licey",
+      "sourcePlayerId": 679922,
+      "totalObserved": 37,
+      "pitches": [
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 94.36,
+          "observedN": 20,
+          "observedUsagePct": 54.05
+        },
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 86.58,
+          "observedN": 10,
+          "observedUsagePct": 27.03
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 86.38,
+          "observedN": 6,
+          "observedUsagePct": 16.22
+        }
+      ]
+    },
+    "pl_2a8ba954e28e047b1b25": {
+      "playerName": "Carlos Vargas",
+      "teamId": "licey",
+      "sourcePlayerId": 672841,
+      "totalObserved": 61,
+      "pitches": [
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 96.59,
+          "observedN": 33,
+          "observedUsagePct": 54.1
+        },
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 88.34,
+          "observedN": 17,
+          "observedUsagePct": 27.87
+        },
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 95.34,
+          "observedN": 10,
+          "observedUsagePct": 16.39
+        }
+      ]
+    },
+    "pl_259ca0c067e0ab209633": {
+      "playerName": "Daniel Martinez",
+      "teamId": "licey",
+      "sourcePlayerId": 681979,
+      "totalObserved": 192,
+      "pitches": [
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 88.82,
+          "observedN": 87,
+          "observedUsagePct": 45.31
+        },
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 92.14,
+          "observedN": 70,
+          "observedUsagePct": 36.46
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 83.72,
+          "observedN": 16,
+          "observedUsagePct": 8.33
+        },
+        {
+          "code": "CU",
+          "name": "Curva",
+          "meanMph": 81.27,
+          "observedN": 9,
+          "observedUsagePct": 4.69
+        },
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 87.31,
+          "observedN": 7,
+          "observedUsagePct": 3.65
+        }
+      ]
+    },
+    "pl_b6c48ad507c38c67921a": {
+      "playerName": "Humberto Mejía",
+      "teamId": "licey",
+      "sourcePlayerId": 650668,
+      "totalObserved": 63,
+      "pitches": [
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 91.73,
+          "observedN": 27,
+          "observedUsagePct": 42.86
+        },
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 86.78,
+          "observedN": 19,
+          "observedUsagePct": 30.16
+        },
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 87.86,
+          "observedN": 11,
+          "observedUsagePct": 17.46
+        },
+        {
+          "code": "CU",
+          "name": "Curva",
+          "meanMph": 77.72,
+          "observedN": 6,
+          "observedUsagePct": 9.52
+        }
+      ]
+    },
+    "pl_847484bb6d2cf9cd0c52": {
+      "playerName": "Javy Guerra",
+      "teamId": "licey",
+      "sourcePlayerId": 642770,
+      "totalObserved": 119,
+      "pitches": [
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 94.75,
+          "observedN": 77,
+          "observedUsagePct": 64.71
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 88.31,
+          "observedN": 31,
+          "observedUsagePct": 26.05
+        },
+        {
+          "code": "FT",
+          "name": "Recta de dos costuras",
+          "meanMph": 97.58,
+          "observedN": 11,
+          "observedUsagePct": 9.24
+        }
+      ]
+    },
+    "pl_a3f44c5cf527ba918c98": {
+      "playerName": "Jordi Martinez",
+      "teamId": "licey",
+      "sourcePlayerId": 679025,
+      "totalObserved": 89,
+      "pitches": [
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 94.08,
+          "observedN": 44,
+          "observedUsagePct": 49.44
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 84.46,
+          "observedN": 27,
+          "observedUsagePct": 30.34
+        },
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 93.55,
+          "observedN": 11,
+          "observedUsagePct": 12.36
+        },
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 92.93,
+          "observedN": 6,
+          "observedUsagePct": 6.74
+        }
+      ]
+    },
+    "pl_c944fb82b172f45afacf": {
+      "playerName": "Jose Quintana",
+      "teamId": "licey",
+      "sourcePlayerId": 500779,
+      "totalObserved": 55,
+      "pitches": [
+        {
+          "code": "CU",
+          "name": "Curva",
+          "meanMph": 79.71,
+          "observedN": 21,
+          "observedUsagePct": 38.18
+        },
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 91.03,
+          "observedN": 15,
+          "observedUsagePct": 27.27
+        },
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 90.74,
+          "observedN": 10,
+          "observedUsagePct": 18.18
+        },
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 85.61,
+          "observedN": 9,
+          "observedUsagePct": 16.36
+        }
+      ]
+    },
+    "pl_f05d3410f744098fd13e": {
+      "playerName": "Luis Frías",
+      "teamId": "licey",
+      "sourcePlayerId": 666818,
+      "totalObserved": 236,
+      "pitches": [
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 94.56,
+          "observedN": 61,
+          "observedUsagePct": 25.85
+        },
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 94.82,
+          "observedN": 58,
+          "observedUsagePct": 24.58
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 84.25,
+          "observedN": 39,
+          "observedUsagePct": 16.53
+        },
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 87.49,
+          "observedN": 37,
+          "observedUsagePct": 15.68
+        },
+        {
+          "code": "CU",
+          "name": "Curva",
+          "meanMph": 82.06,
+          "observedN": 28,
+          "observedUsagePct": 11.86
+        },
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 86.59,
+          "observedN": 13,
+          "observedUsagePct": 5.51
+        }
+      ]
+    },
+    "pl_594fd88e2513a472888d": {
+      "playerName": "Luis Gil",
+      "teamId": "licey",
+      "sourcePlayerId": 661563,
+      "totalObserved": 212,
+      "pitches": [
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 94.07,
+          "observedN": 138,
+          "observedUsagePct": 65.09
+        },
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 86.97,
+          "observedN": 39,
+          "observedUsagePct": 18.4
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 84.28,
+          "observedN": 20,
+          "observedUsagePct": 9.43
+        },
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 89.92,
+          "observedN": 10,
+          "observedUsagePct": 4.72
+        }
+      ]
+    },
+    "pl_7581ac60eda79d0141ab": {
+      "playerName": "Luis Peralta",
+      "teamId": "licey",
+      "sourcePlayerId": 678821,
+      "totalObserved": 35,
+      "pitches": [
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 92.95,
+          "observedN": 24,
+          "observedUsagePct": 68.57
+        }
+      ]
+    },
+    "pl_8d0e78f07921162ce76f": {
+      "playerName": "Michael Arias",
+      "teamId": "licey",
+      "sourcePlayerId": 683522,
+      "totalObserved": 174,
+      "pitches": [
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 94.38,
+          "observedN": 140,
+          "observedUsagePct": 80.46
+        },
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 87.47,
+          "observedN": 16,
+          "observedUsagePct": 9.2
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 82.02,
+          "observedN": 13,
+          "observedUsagePct": 7.47
+        }
+      ]
+    },
+    "pl_dc05151bd9f0c7f957cb": {
+      "playerName": "Michel Otañez",
+      "teamId": "licey",
+      "sourcePlayerId": 671305,
+      "totalObserved": 58,
+      "pitches": [
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 100.03,
+          "observedN": 18,
+          "observedUsagePct": 31.03
+        },
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 100.65,
+          "observedN": 17,
+          "observedUsagePct": 29.31
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 85.48,
+          "observedN": 15,
+          "observedUsagePct": 25.86
+        },
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 86.66,
+          "observedN": 8,
+          "observedUsagePct": 13.79
+        }
+      ]
+    },
+    "pl_5cff82bbecd17f48fd4f": {
+      "playerName": "Mike Clevinger",
+      "teamId": "licey",
+      "sourcePlayerId": 605182,
+      "totalObserved": 53,
+      "pitches": [
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 93.36,
+          "observedN": 24,
+          "observedUsagePct": 45.28
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 84.31,
+          "observedN": 14,
+          "observedUsagePct": 26.42
+        },
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 87.78,
+          "observedN": 13,
+          "observedUsagePct": 24.53
+        }
+      ]
+    },
+    "pl_22767bd6e46e64d39609": {
+      "playerName": "Ofreidy Gómez",
+      "teamId": "licey",
+      "sourcePlayerId": 628709,
+      "totalObserved": 107,
+      "pitches": [
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 93.98,
+          "observedN": 39,
+          "observedUsagePct": 36.45
+        },
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 93.42,
+          "observedN": 38,
+          "observedUsagePct": 35.51
+        },
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 88.02,
+          "observedN": 17,
+          "observedUsagePct": 15.89
+        },
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 87.55,
+          "observedN": 12,
+          "observedUsagePct": 11.21
+        }
+      ]
+    },
+    "pl_542e7f3ae409a03fce0a": {
+      "playerName": "Oliver Ortega",
+      "teamId": "licey",
+      "sourcePlayerId": 661383,
+      "totalObserved": 153,
+      "pitches": [
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 95.52,
+          "observedN": 76,
+          "observedUsagePct": 49.67
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 84.1,
+          "observedN": 67,
+          "observedUsagePct": 43.79
+        },
+        {
+          "code": "CU",
+          "name": "Curva",
+          "meanMph": 83.04,
+          "observedN": 5,
+          "observedUsagePct": 3.27
+        }
+      ]
+    },
+    "pl_f529418f884fd7a385a5": {
+      "playerName": "Randel Clemente",
+      "teamId": "licey",
+      "sourcePlayerId": 695003,
+      "totalObserved": 68,
+      "pitches": [
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 87.54,
+          "observedN": 35,
+          "observedUsagePct": 51.47
+        },
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 96.75,
+          "observedN": 20,
+          "observedUsagePct": 29.41
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 85.96,
+          "observedN": 9,
+          "observedUsagePct": 13.24
+        }
+      ]
+    },
+    "pl_e4364aabf406e7b166ec": {
+      "playerName": "Vladimir Gutierrez",
+      "teamId": "licey",
+      "sourcePlayerId": 661269,
+      "totalObserved": 378,
+      "pitches": [
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 84.34,
+          "observedN": 159,
+          "observedUsagePct": 42.06
+        },
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 93.68,
+          "observedN": 120,
+          "observedUsagePct": 31.75
+        },
+        {
+          "code": "CU",
+          "name": "Curva",
+          "meanMph": 80.89,
+          "observedN": 55,
+          "observedUsagePct": 14.55
+        },
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 86.65,
+          "observedN": 42,
+          "observedUsagePct": 11.11
+        }
+      ]
+    },
+    "pl_3be040a2026c0e01cec5": {
+      "playerName": "Wander Suero",
+      "teamId": "licey",
+      "sourcePlayerId": 593833,
+      "totalObserved": 164,
+      "pitches": [
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 88.1,
+          "observedN": 127,
+          "observedUsagePct": 77.44
+        },
+        {
+          "code": "CU",
+          "name": "Curva",
+          "meanMph": 77.22,
+          "observedN": 25,
+          "observedUsagePct": 15.24
+        },
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 88.76,
+          "observedN": 8,
+          "observedUsagePct": 4.88
+        }
+      ]
+    },
+    "pl_8ca7461883ed034fa671": {
+      "playerName": "Alfred Morillo",
+      "teamId": "aguilas",
+      "sourcePlayerId": 801219,
+      "totalObserved": 61,
+      "pitches": [
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 96.95,
+          "observedN": 30,
+          "observedUsagePct": 49.18
+        },
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 88.01,
+          "observedN": 18,
+          "observedUsagePct": 29.51
+        },
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 97.06,
+          "observedN": 11,
+          "observedUsagePct": 18.03
+        }
+      ]
+    },
+    "pl_09f03e7861d013f7760b": {
+      "playerName": "Carlos Peña",
+      "teamId": "aguilas",
+      "sourcePlayerId": 685329,
+      "totalObserved": 59,
+      "pitches": [
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 85.56,
+          "observedN": 21,
+          "observedUsagePct": 35.59
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 78.48,
+          "observedN": 19,
+          "observedUsagePct": 32.2
+        },
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 91.72,
+          "observedN": 17,
+          "observedUsagePct": 28.81
+        }
+      ]
+    },
+    "pl_0a5d047a053797afdcf7": {
+      "playerName": "Dylan File",
+      "teamId": "aguilas",
+      "sourcePlayerId": 668766,
+      "totalObserved": 194,
+      "pitches": [
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 91.84,
+          "observedN": 72,
+          "observedUsagePct": 37.11
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 83.91,
+          "observedN": 36,
+          "observedUsagePct": 18.56
+        },
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 87.5,
+          "observedN": 32,
+          "observedUsagePct": 16.49
+        },
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 92.52,
+          "observedN": 29,
+          "observedUsagePct": 14.95
+        },
+        {
+          "code": "CU",
+          "name": "Curva",
+          "meanMph": 79.66,
+          "observedN": 17,
+          "observedUsagePct": 8.76
+        },
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 84.12,
+          "observedN": 8,
+          "observedUsagePct": 4.12
+        }
+      ]
+    },
+    "pl_f2af72b50c0b522837c5": {
+      "playerName": "Erick Mejia",
+      "teamId": "aguilas",
+      "sourcePlayerId": 625510,
+      "totalObserved": 70,
+      "pitches": [
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 89.34,
+          "observedN": 29,
+          "observedUsagePct": 41.43
+        },
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 97.4,
+          "observedN": 23,
+          "observedUsagePct": 32.86
+        },
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 94.63,
+          "observedN": 18,
+          "observedUsagePct": 25.71
+        }
+      ]
+    },
+    "pl_d565b51013fd763bb35d": {
+      "playerName": "Génesis Cabrera",
+      "teamId": "aguilas",
+      "sourcePlayerId": 650893,
+      "totalObserved": 63,
+      "pitches": [
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 88.54,
+          "observedN": 24,
+          "observedUsagePct": 38.1
+        },
+        {
+          "code": "CU",
+          "name": "Curva",
+          "meanMph": 84.16,
+          "observedN": 21,
+          "observedUsagePct": 33.33
+        },
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 94.67,
+          "observedN": 12,
+          "observedUsagePct": 19.05
+        },
+        {
+          "code": "FT",
+          "name": "Recta de dos costuras",
+          "meanMph": 94.65,
+          "observedN": 6,
+          "observedUsagePct": 9.52
+        }
+      ]
+    },
+    "pl_949ac24df76b49f82364": {
+      "playerName": "Gerson Garabito",
+      "teamId": "aguilas",
+      "sourcePlayerId": 642520,
+      "totalObserved": 72,
+      "pitches": [
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 92.35,
+          "observedN": 21,
+          "observedUsagePct": 29.17
+        },
+        {
+          "code": "CU",
+          "name": "Curva",
+          "meanMph": 80.65,
+          "observedN": 15,
+          "observedUsagePct": 20.83
+        },
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 92.09,
+          "observedN": 14,
+          "observedUsagePct": 19.44
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 83.97,
+          "observedN": 11,
+          "observedUsagePct": 15.28
+        },
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 88.16,
+          "observedN": 8,
+          "observedUsagePct": 11.11
+        }
+      ]
+    },
+    "pl_4ee8eddd274ed8995898": {
+      "playerName": "Huascar Ynoa",
+      "teamId": "aguilas",
+      "sourcePlayerId": 660623,
+      "totalObserved": 112,
+      "pitches": [
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 95.67,
+          "observedN": 70,
+          "observedUsagePct": 62.5
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 84.09,
+          "observedN": 35,
+          "observedUsagePct": 31.25
+        }
+      ]
+    },
+    "pl_15ed30f3351957128a1d": {
+      "playerName": "Jeurys Familia",
+      "teamId": "aguilas",
+      "sourcePlayerId": 544727,
+      "totalObserved": 37,
+      "pitches": [
+        {
+          "code": "FS",
+          "name": "Splitter",
+          "meanMph": 91.94,
+          "observedN": 18,
+          "observedUsagePct": 48.65
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 83.38,
+          "observedN": 8,
+          "observedUsagePct": 21.62
+        },
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 93.87,
+          "observedN": 7,
+          "observedUsagePct": 18.92
+        }
+      ]
+    },
+    "pl_1ae088684047e317c6da": {
+      "playerName": "Jhordany Mezquita",
+      "teamId": "aguilas",
+      "sourcePlayerId": 674245,
+      "totalObserved": 240,
+      "pitches": [
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 86.27,
+          "observedN": 81,
+          "observedUsagePct": 33.75
+        },
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 89.9,
+          "observedN": 66,
+          "observedUsagePct": 27.5
+        },
+        {
+          "code": "CU",
+          "name": "Curva",
+          "meanMph": 76.88,
+          "observedN": 49,
+          "observedUsagePct": 20.42
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 77.99,
+          "observedN": 43,
+          "observedUsagePct": 17.92
+        }
+      ]
+    },
+    "pl_ce5da800659d46307a06": {
+      "playerName": "Joan Adon",
+      "teamId": "aguilas",
+      "sourcePlayerId": 672851,
+      "totalObserved": 333,
+      "pitches": [
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 93.76,
+          "observedN": 111,
+          "observedUsagePct": 33.33
+        },
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 94.82,
+          "observedN": 106,
+          "observedUsagePct": 31.83
+        },
+        {
+          "code": "CU",
+          "name": "Curva",
+          "meanMph": 80.9,
+          "observedN": 78,
+          "observedUsagePct": 23.42
+        },
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 87.23,
+          "observedN": 31,
+          "observedUsagePct": 9.31
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 82.82,
+          "observedN": 6,
+          "observedUsagePct": 1.8
+        }
+      ]
+    },
+    "pl_daa10a8cdffd567e4793": {
+      "playerName": "Jonathan Aro",
+      "teamId": "aguilas",
+      "sourcePlayerId": 608167,
+      "totalObserved": 145,
+      "pitches": [
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 91.35,
+          "observedN": 76,
+          "observedUsagePct": 52.41
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 82.76,
+          "observedN": 38,
+          "observedUsagePct": 26.21
+        },
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 83.51,
+          "observedN": 23,
+          "observedUsagePct": 15.86
+        },
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 90.03,
+          "observedN": 6,
+          "observedUsagePct": 4.14
+        }
+      ]
+    },
+    "pl_972f60ad9389548ff282": {
+      "playerName": "Jonathan Hernández",
+      "teamId": "aguilas",
+      "sourcePlayerId": 642546,
+      "totalObserved": 103,
+      "pitches": [
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 89.58,
+          "observedN": 53,
+          "observedUsagePct": 51.46
+        },
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 96.34,
+          "observedN": 41,
+          "observedUsagePct": 39.81
+        },
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 97.09,
+          "observedN": 7,
+          "observedUsagePct": 6.8
+        }
+      ]
+    },
+    "pl_0fdafc54639de0ac1d29": {
+      "playerName": "Jorge Alcala",
+      "teamId": "aguilas",
+      "sourcePlayerId": 660896,
+      "totalObserved": 81,
+      "pitches": [
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 94.29,
+          "observedN": 29,
+          "observedUsagePct": 35.8
+        },
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 93.61,
+          "observedN": 21,
+          "observedUsagePct": 25.93
+        },
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 88.03,
+          "observedN": 19,
+          "observedUsagePct": 23.46
+        },
+        {
+          "code": "CU",
+          "name": "Curva",
+          "meanMph": 82.21,
+          "observedN": 8,
+          "observedUsagePct": 9.88
+        }
+      ]
+    },
+    "pl_cd18e59379cc4d190db2": {
+      "playerName": "Jorge Tavarez",
+      "teamId": "aguilas",
+      "sourcePlayerId": 664590,
+      "totalObserved": 175,
+      "pitches": [
+        {
+          "code": "CU",
+          "name": "Curva",
+          "meanMph": 80.87,
+          "observedN": 51,
+          "observedUsagePct": 29.14
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 84.19,
+          "observedN": 47,
+          "observedUsagePct": 26.86
+        },
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 90.21,
+          "observedN": 37,
+          "observedUsagePct": 21.14
+        },
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 90.53,
+          "observedN": 22,
+          "observedUsagePct": 12.57
+        },
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 86.35,
+          "observedN": 10,
+          "observedUsagePct": 5.71
+        },
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 87.5,
+          "observedN": 8,
+          "observedUsagePct": 4.57
+        }
+      ]
+    },
+    "pl_006505c29e15b322044d": {
+      "playerName": "José Leclerc",
+      "teamId": "aguilas",
+      "sourcePlayerId": 600917,
+      "totalObserved": 71,
+      "pitches": [
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 85.12,
+          "observedN": 34,
+          "observedUsagePct": 47.89
+        },
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 93.3,
+          "observedN": 27,
+          "observedUsagePct": 38.03
+        },
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 88.61,
+          "observedN": 9,
+          "observedUsagePct": 12.68
+        }
+      ]
+    },
+    "pl_da4fb8a3eca6d98b12db": {
+      "playerName": "Junior Fernández",
+      "teamId": "aguilas",
+      "sourcePlayerId": 658551,
+      "totalObserved": 104,
+      "pitches": [
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 95.86,
+          "observedN": 42,
+          "observedUsagePct": 40.38
+        },
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 95.44,
+          "observedN": 41,
+          "observedUsagePct": 39.42
+        },
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 86.89,
+          "observedN": 16,
+          "observedUsagePct": 15.38
+        }
+      ]
+    },
+    "pl_bedd2ac936e414d58d00": {
+      "playerName": "Justin Martinez",
+      "teamId": "aguilas",
+      "sourcePlayerId": 679885,
+      "totalObserved": 103,
+      "pitches": [
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 99.21,
+          "observedN": 73,
+          "observedUsagePct": 70.87
+        },
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 96.23,
+          "observedN": 23,
+          "observedUsagePct": 22.33
+        },
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 92.28,
+          "observedN": 6,
+          "observedUsagePct": 5.83
+        }
+      ]
+    },
+    "pl_791250859abc7c70313a": {
+      "playerName": "Leandro Lopez",
+      "teamId": "aguilas",
+      "sourcePlayerId": 699214,
+      "totalObserved": 138,
+      "pitches": [
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 95.78,
+          "observedN": 78,
+          "observedUsagePct": 56.52
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 85.66,
+          "observedN": 35,
+          "observedUsagePct": 25.36
+        },
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 88.49,
+          "observedN": 10,
+          "observedUsagePct": 7.25
+        },
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 94.39,
+          "observedN": 7,
+          "observedUsagePct": 5.07
+        },
+        {
+          "code": "CU",
+          "name": "Curva",
+          "meanMph": 83.47,
+          "observedN": 6,
+          "observedUsagePct": 4.35
+        }
+      ]
+    },
+    "pl_ce4a37a24fcf1cd8d7ee": {
+      "playerName": "Luis González",
+      "teamId": "aguilas",
+      "sourcePlayerId": 593574,
+      "totalObserved": 49,
+      "pitches": [
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 82.79,
+          "observedN": 22,
+          "observedUsagePct": 44.9
+        },
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 90.47,
+          "observedN": 11,
+          "observedUsagePct": 22.45
+        },
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 91.11,
+          "observedN": 10,
+          "observedUsagePct": 20.41
+        },
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 83.04,
+          "observedN": 5,
+          "observedUsagePct": 10.2
+        }
+      ]
+    },
+    "pl_cff4a2477cec52bca8d0": {
+      "playerName": "Luis Pena",
+      "teamId": "aguilas",
+      "sourcePlayerId": 677667,
+      "totalObserved": 59,
+      "pitches": [
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 84.35,
+          "observedN": 19,
+          "observedUsagePct": 32.2
+        },
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 85.63,
+          "observedN": 15,
+          "observedUsagePct": 25.42
+        },
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 91.19,
+          "observedN": 11,
+          "observedUsagePct": 18.64
+        },
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 91.25,
+          "observedN": 10,
+          "observedUsagePct": 16.95
+        }
+      ]
+    },
+    "pl_c747be3601f52cb215f7": {
+      "playerName": "Nathanael Heredia",
+      "teamId": "aguilas",
+      "sourcePlayerId": 678975,
+      "totalObserved": 75,
+      "pitches": [
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 95.1,
+          "observedN": 44,
+          "observedUsagePct": 58.67
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 84.92,
+          "observedN": 25,
+          "observedUsagePct": 33.33
+        },
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 93.22,
+          "observedN": 6,
+          "observedUsagePct": 8
+        }
+      ]
+    },
+    "pl_826c5a90209d21e39f5f": {
+      "playerName": "Rafael Montero",
+      "teamId": "aguilas",
+      "sourcePlayerId": 606160,
+      "totalObserved": 80,
+      "pitches": [
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 93.06,
+          "observedN": 40,
+          "observedUsagePct": 50
+        },
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 88.68,
+          "observedN": 36,
+          "observedUsagePct": 45
+        }
+      ]
+    },
+    "pl_d56a92de28042840a34d": {
+      "playerName": "Randy Vásquez",
+      "teamId": "aguilas",
+      "sourcePlayerId": 681190,
+      "totalObserved": 92,
+      "pitches": [
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 92.95,
+          "observedN": 39,
+          "observedUsagePct": 42.39
+        },
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 94.75,
+          "observedN": 29,
+          "observedUsagePct": 31.52
+        },
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 89.5,
+          "observedN": 13,
+          "observedUsagePct": 14.13
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 84.67,
+          "observedN": 7,
+          "observedUsagePct": 7.61
+        }
+      ]
+    },
+    "pl_1a2828bc3944596ee709": {
+      "playerName": "Raul Brito",
+      "teamId": "aguilas",
+      "sourcePlayerId": 669993,
+      "totalObserved": 97,
+      "pitches": [
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 94.11,
+          "observedN": 42,
+          "observedUsagePct": 43.3
+        },
+        {
+          "code": "CU",
+          "name": "Curva",
+          "meanMph": 77.86,
+          "observedN": 38,
+          "observedUsagePct": 39.18
+        },
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 93.04,
+          "observedN": 11,
+          "observedUsagePct": 11.34
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 83.53,
+          "observedN": 6,
+          "observedUsagePct": 6.19
+        }
+      ]
+    },
+    "pl_61a6155ff8d2009df477": {
+      "playerName": "Ryan Hendrix",
+      "teamId": "aguilas",
+      "sourcePlayerId": 641682,
+      "totalObserved": 109,
+      "pitches": [
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 96.83,
+          "observedN": 58,
+          "observedUsagePct": 53.21
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 87.58,
+          "observedN": 18,
+          "observedUsagePct": 16.51
+        },
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 88.3,
+          "observedN": 16,
+          "observedUsagePct": 14.68
+        },
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 97.27,
+          "observedN": 13,
+          "observedUsagePct": 11.93
+        }
+      ]
+    },
+    "pl_3136d6c2abf6e0e4f312": {
+      "playerName": "Sadrac Franco",
+      "teamId": "aguilas",
+      "sourcePlayerId": 677614,
+      "totalObserved": 62,
+      "pitches": [
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 95.86,
+          "observedN": 42,
+          "observedUsagePct": 67.74
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 83.02,
+          "observedN": 13,
+          "observedUsagePct": 20.97
+        },
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 97.37,
+          "observedN": 6,
+          "observedUsagePct": 9.68
+        }
+      ]
+    },
+    "pl_fb66c857a7f9309fccad": {
+      "playerName": "Wilkin Ramos",
+      "teamId": "aguilas",
+      "sourcePlayerId": 678576,
+      "totalObserved": 66,
+      "pitches": [
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 94.96,
+          "observedN": 50,
+          "observedUsagePct": 75.76
+        },
+        {
+          "code": "CU",
+          "name": "Curva",
+          "meanMph": 78.12,
+          "observedN": 16,
+          "observedUsagePct": 24.24
+        }
+      ]
+    },
+    "pl_7f168c46306edee74613": {
+      "playerName": "Alex Colomé",
+      "teamId": "escogido",
+      "sourcePlayerId": 517008,
+      "totalObserved": 102,
+      "pitches": [
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 92.61,
+          "observedN": 63,
+          "observedUsagePct": 61.76
+        },
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 88.11,
+          "observedN": 37,
+          "observedUsagePct": 36.27
+        }
+      ]
+    },
+    "pl_3c9e3ab324ef9fdc577a": {
+      "playerName": "Aneurys Zabala",
+      "teamId": "escogido",
+      "sourcePlayerId": 656008,
+      "totalObserved": 113,
+      "pitches": [
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 93.44,
+          "observedN": 46,
+          "observedUsagePct": 40.71
+        },
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 92.93,
+          "observedN": 23,
+          "observedUsagePct": 20.35
+        },
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 87.35,
+          "observedN": 17,
+          "observedUsagePct": 15.04
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 81.47,
+          "observedN": 16,
+          "observedUsagePct": 14.16
+        },
+        {
+          "code": "CU",
+          "name": "Curva",
+          "meanMph": 78.04,
+          "observedN": 9,
+          "observedUsagePct": 7.96
+        }
+      ]
+    },
+    "pl_83775a6070543428fb51": {
+      "playerName": "Angel Sánchez",
+      "teamId": "escogido",
+      "sourcePlayerId": 605795,
+      "totalObserved": 268,
+      "pitches": [
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 92.33,
+          "observedN": 151,
+          "observedUsagePct": 56.34
+        },
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 93.11,
+          "observedN": 60,
+          "observedUsagePct": 22.39
+        },
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 86.87,
+          "observedN": 27,
+          "observedUsagePct": 10.07
+        },
+        {
+          "code": "CU",
+          "name": "Curva",
+          "meanMph": 81.69,
+          "observedN": 24,
+          "observedUsagePct": 8.96
+        }
+      ]
+    },
+    "pl_760b97bcb52807ec5959": {
+      "playerName": "Brian McKenna",
+      "teamId": "escogido",
+      "sourcePlayerId": 691869,
+      "totalObserved": 93,
+      "pitches": [
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 92.57,
+          "observedN": 57,
+          "observedUsagePct": 61.29
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 83.39,
+          "observedN": 27,
+          "observedUsagePct": 29.03
+        },
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 92.32,
+          "observedN": 9,
+          "observedUsagePct": 9.68
+        }
+      ]
+    },
+    "pl_e7dbc7fad3a0606f91ed": {
+      "playerName": "Eduardo Rivera",
+      "teamId": "escogido",
+      "sourcePlayerId": 602993,
+      "totalObserved": 40,
+      "pitches": [
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 95.14,
+          "observedN": 23,
+          "observedUsagePct": 57.5
+        },
+        {
+          "code": "CU",
+          "name": "Curva",
+          "meanMph": 80.6,
+          "observedN": 13,
+          "observedUsagePct": 32.5
+        }
+      ]
+    },
+    "pl_e4ca940063a13bba8a39": {
+      "playerName": "Elvis Peguero",
+      "teamId": "escogido",
+      "sourcePlayerId": 665625,
+      "totalObserved": 91,
+      "pitches": [
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 94.52,
+          "observedN": 58,
+          "observedUsagePct": 63.74
+        },
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 87.85,
+          "observedN": 27,
+          "observedUsagePct": 29.67
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 86.65,
+          "observedN": 6,
+          "observedUsagePct": 6.59
+        }
+      ]
+    },
+    "pl_e8171c73bda7c9931359": {
+      "playerName": "Hansel Marcelino",
+      "teamId": "escogido",
+      "sourcePlayerId": 691322,
+      "totalObserved": 40,
+      "pitches": [
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 95.46,
+          "observedN": 13,
+          "observedUsagePct": 32.5
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 85.02,
+          "observedN": 12,
+          "observedUsagePct": 30
+        },
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 87.6,
+          "observedN": 6,
+          "observedUsagePct": 15
+        },
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 93.07,
+          "observedN": 6,
+          "observedUsagePct": 15
+        }
+      ]
+    },
+    "pl_67c31374385f6311cd10": {
+      "playerName": "Héctor Neris",
+      "teamId": "escogido",
+      "sourcePlayerId": 593576,
+      "totalObserved": 261,
+      "pitches": [
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 91.84,
+          "observedN": 151,
+          "observedUsagePct": 57.85
+        },
+        {
+          "code": "FS",
+          "name": "Splitter",
+          "meanMph": 82.58,
+          "observedN": 73,
+          "observedUsagePct": 27.97
+        },
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 91.9,
+          "observedN": 18,
+          "observedUsagePct": 6.9
+        },
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 83.46,
+          "observedN": 7,
+          "observedUsagePct": 2.68
+        },
+        {
+          "code": "FT",
+          "name": "Recta de dos costuras",
+          "meanMph": 91.74,
+          "observedN": 7,
+          "observedUsagePct": 2.68
+        }
+      ]
+    },
+    "pl_354589c7f37fca1a3880": {
+      "playerName": "Hector Perez",
+      "teamId": "escogido",
+      "sourcePlayerId": 660431,
+      "totalObserved": 86,
+      "pitches": [
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 95.59,
+          "observedN": 58,
+          "observedUsagePct": 67.44
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 83.84,
+          "observedN": 9,
+          "observedUsagePct": 10.47
+        },
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 87.01,
+          "observedN": 8,
+          "observedUsagePct": 9.3
+        },
+        {
+          "code": "CU",
+          "name": "Curva",
+          "meanMph": 82.97,
+          "observedN": 7,
+          "observedUsagePct": 8.14
+        }
+      ]
+    },
+    "pl_a4e46d5f7f86042d7992": {
+      "playerName": "Ivan Armstrong",
+      "teamId": "escogido",
+      "sourcePlayerId": 678371,
+      "totalObserved": 60,
+      "pitches": [
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 93.99,
+          "observedN": 34,
+          "observedUsagePct": 56.67
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 81.86,
+          "observedN": 13,
+          "observedUsagePct": 21.67
+        },
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 94.4,
+          "observedN": 11,
+          "observedUsagePct": 18.33
+        }
+      ]
+    },
+    "pl_4d7ed9a56563b2cc11bd": {
+      "playerName": "Jeremy Rhoades",
+      "teamId": "escogido",
+      "sourcePlayerId": 656889,
+      "totalObserved": 196,
+      "pitches": [
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 93.76,
+          "observedN": 112,
+          "observedUsagePct": 57.14
+        },
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 87.5,
+          "observedN": 28,
+          "observedUsagePct": 14.29
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 84.38,
+          "observedN": 27,
+          "observedUsagePct": 13.78
+        },
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 86.77,
+          "observedN": 22,
+          "observedUsagePct": 11.22
+        },
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 94.51,
+          "observedN": 7,
+          "observedUsagePct": 3.57
+        }
+      ]
+    },
+    "pl_61a386e6b060bf855e5e": {
+      "playerName": "Juan Mercedes",
+      "teamId": "escogido",
+      "sourcePlayerId": 675195,
+      "totalObserved": 222,
+      "pitches": [
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 92.32,
+          "observedN": 115,
+          "observedUsagePct": 51.8
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 80.61,
+          "observedN": 37,
+          "observedUsagePct": 16.67
+        },
+        {
+          "code": "CU",
+          "name": "Curva",
+          "meanMph": 78.49,
+          "observedN": 26,
+          "observedUsagePct": 11.71
+        },
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 87.65,
+          "observedN": 23,
+          "observedUsagePct": 10.36
+        },
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 91.99,
+          "observedN": 13,
+          "observedUsagePct": 5.86
+        },
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 86.6,
+          "observedN": 8,
+          "observedUsagePct": 3.6
+        }
+      ]
+    },
+    "pl_08b7e237161506ddb9eb": {
+      "playerName": "Kelly Austin",
+      "teamId": "escogido",
+      "sourcePlayerId": 675502,
+      "totalObserved": 185,
+      "pitches": [
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 92.96,
+          "observedN": 127,
+          "observedUsagePct": 68.65
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 83.66,
+          "observedN": 29,
+          "observedUsagePct": 15.68
+        },
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 84.93,
+          "observedN": 14,
+          "observedUsagePct": 7.57
+        },
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 85.18,
+          "observedN": 13,
+          "observedUsagePct": 7.03
+        }
+      ]
+    },
+    "pl_b888ee40be11ee8ab1a7": {
+      "playerName": "Kenny Hernandez",
+      "teamId": "escogido",
+      "sourcePlayerId": 665789,
+      "totalObserved": 76,
+      "pitches": [
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 91.87,
+          "observedN": 35,
+          "observedUsagePct": 46.05
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 83.06,
+          "observedN": 23,
+          "observedUsagePct": 30.26
+        },
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 90.29,
+          "observedN": 10,
+          "observedUsagePct": 13.16
+        },
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 91.59,
+          "observedN": 8,
+          "observedUsagePct": 10.53
+        }
+      ]
+    },
+    "pl_a2eccfa2556df97a5ccc": {
+      "playerName": "Lael Lockhart",
+      "teamId": "escogido",
+      "sourcePlayerId": 679712,
+      "totalObserved": 152,
+      "pitches": [
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 84.02,
+          "observedN": 70,
+          "observedUsagePct": 46.05
+        },
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 86.09,
+          "observedN": 41,
+          "observedUsagePct": 26.97
+        },
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 90.08,
+          "observedN": 17,
+          "observedUsagePct": 11.18
+        },
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 88.18,
+          "observedN": 16,
+          "observedUsagePct": 10.53
+        }
+      ]
+    },
+    "pl_9072723d5729558c57fe": {
+      "playerName": "Luis Guerrero",
+      "teamId": "escogido",
+      "sourcePlayerId": 692285,
+      "totalObserved": 146,
+      "pitches": [
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 88.76,
+          "observedN": 59,
+          "observedUsagePct": 40.41
+        },
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 96.96,
+          "observedN": 38,
+          "observedUsagePct": 26.03
+        },
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 92.95,
+          "observedN": 26,
+          "observedUsagePct": 17.81
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 84.97,
+          "observedN": 20,
+          "observedUsagePct": 13.7
+        }
+      ]
+    },
+    "pl_a67c4a82604fd9450f6e": {
+      "playerName": "Patrick Halligan",
+      "teamId": "escogido",
+      "sourcePlayerId": 701856,
+      "totalObserved": 153,
+      "pitches": [
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 93.89,
+          "observedN": 81,
+          "observedUsagePct": 52.94
+        },
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 80.65,
+          "observedN": 22,
+          "observedUsagePct": 14.38
+        },
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 87.48,
+          "observedN": 21,
+          "observedUsagePct": 13.73
+        },
+        {
+          "code": "CU",
+          "name": "Curva",
+          "meanMph": 79.74,
+          "observedN": 15,
+          "observedUsagePct": 9.8
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 80.28,
+          "observedN": 9,
+          "observedUsagePct": 5.88
+        },
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 93.94,
+          "observedN": 5,
+          "observedUsagePct": 3.27
+        }
+      ]
+    },
+    "pl_e24ad18ba4f358e2d518": {
+      "playerName": "Radhames Liz",
+      "teamId": "escogido",
+      "sourcePlayerId": 467785,
+      "totalObserved": 198,
+      "pitches": [
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 92.78,
+          "observedN": 104,
+          "observedUsagePct": 52.53
+        },
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 92.94,
+          "observedN": 35,
+          "observedUsagePct": 17.68
+        },
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 88.47,
+          "observedN": 29,
+          "observedUsagePct": 14.65
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 84.3,
+          "observedN": 20,
+          "observedUsagePct": 10.1
+        },
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 86.39,
+          "observedN": 7,
+          "observedUsagePct": 3.54
+        }
+      ]
+    },
+    "pl_a7b89e72366b1f219023": {
+      "playerName": "Reid VanScoter",
+      "teamId": "escogido",
+      "sourcePlayerId": 804577,
+      "totalObserved": 227,
+      "pitches": [
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 84.05,
+          "observedN": 110,
+          "observedUsagePct": 48.46
+        },
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 90.73,
+          "observedN": 47,
+          "observedUsagePct": 20.7
+        },
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 93.43,
+          "observedN": 46,
+          "observedUsagePct": 20.26
+        },
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 91.23,
+          "observedN": 13,
+          "observedUsagePct": 5.73
+        },
+        {
+          "code": "CU",
+          "name": "Curva",
+          "meanMph": 74.47,
+          "observedN": 8,
+          "observedUsagePct": 3.52
+        }
+      ]
+    },
+    "pl_0a0670d99dbf95cb6b66": {
+      "playerName": "Robinson Martínez",
+      "teamId": "escogido",
+      "sourcePlayerId": 660822,
+      "totalObserved": 192,
+      "pitches": [
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 96.24,
+          "observedN": 103,
+          "observedUsagePct": 53.65
+        },
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 96.6,
+          "observedN": 28,
+          "observedUsagePct": 14.58
+        },
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 87.41,
+          "observedN": 22,
+          "observedUsagePct": 11.46
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 85.41,
+          "observedN": 17,
+          "observedUsagePct": 8.85
+        },
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 87.32,
+          "observedN": 13,
+          "observedUsagePct": 6.77
+        },
+        {
+          "code": "FS",
+          "name": "Splitter",
+          "meanMph": 87.59,
+          "observedN": 8,
+          "observedUsagePct": 4.17
+        }
+      ]
+    },
+    "pl_07ce1e16ce0b9463309b": {
+      "playerName": "Rolddy Muñoz",
+      "teamId": "escogido",
+      "sourcePlayerId": 691548,
+      "totalObserved": 61,
+      "pitches": [
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 94.84,
+          "observedN": 41,
+          "observedUsagePct": 67.21
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 86.76,
+          "observedN": 11,
+          "observedUsagePct": 18.03
+        },
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 88.22,
+          "observedN": 5,
+          "observedUsagePct": 8.2
+        }
+      ]
+    },
+    "pl_30b48b383342b6163a5a": {
+      "playerName": "Stephen Nogosek",
+      "teamId": "escogido",
+      "sourcePlayerId": 668665,
+      "totalObserved": 143,
+      "pitches": [
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 94.31,
+          "observedN": 87,
+          "observedUsagePct": 60.84
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 84.11,
+          "observedN": 29,
+          "observedUsagePct": 20.28
+        },
+        {
+          "code": "FT",
+          "name": "Recta de dos costuras",
+          "meanMph": 94.52,
+          "observedN": 17,
+          "observedUsagePct": 11.89
+        },
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 87.89,
+          "observedN": 10,
+          "observedUsagePct": 6.99
+        }
+      ]
+    },
+    "pl_56d09634d890ea56c444": {
+      "playerName": "Victor Santos",
+      "teamId": "escogido",
+      "sourcePlayerId": 673257,
+      "totalObserved": 33,
+      "pitches": [
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 92.72,
+          "observedN": 21,
+          "observedUsagePct": 63.64
+        },
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 85.68,
+          "observedN": 9,
+          "observedUsagePct": 27.27
+        }
+      ]
+    },
+    "pl_86ddcccc32318b5e8ba7": {
+      "playerName": "Winston Santos",
+      "teamId": "escogido",
+      "sourcePlayerId": 692437,
+      "totalObserved": 32,
+      "pitches": [
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 97.08,
+          "observedN": 16,
+          "observedUsagePct": 50
+        },
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 97.28,
+          "observedN": 10,
+          "observedUsagePct": 31.25
+        }
+      ]
+    },
+    "pl_73f33e0dc258eeb184ee": {
+      "playerName": "Carlos Belen",
+      "teamId": "estrellas",
+      "sourcePlayerId": 627893,
+      "totalObserved": 87,
+      "pitches": [
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 95.05,
+          "observedN": 44,
+          "observedUsagePct": 50.57
+        },
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 95.53,
+          "observedN": 24,
+          "observedUsagePct": 27.59
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 85.19,
+          "observedN": 11,
+          "observedUsagePct": 12.64
+        }
+      ]
+    },
+    "pl_8dbc7ccc734a2841922a": {
+      "playerName": "Darlin Saladin",
+      "teamId": "estrellas",
+      "sourcePlayerId": 692404,
+      "totalObserved": 54,
+      "pitches": [
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 87.29,
+          "observedN": 21,
+          "observedUsagePct": 38.89
+        },
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 95.08,
+          "observedN": 17,
+          "observedUsagePct": 31.48
+        },
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 92.86,
+          "observedN": 9,
+          "observedUsagePct": 16.67
+        }
+      ]
+    },
+    "pl_f3eea5c2273bd456d10a": {
+      "playerName": "Domingo Robles",
+      "teamId": "estrellas",
+      "sourcePlayerId": 660781,
+      "totalObserved": 39,
+      "pitches": [
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 84.26,
+          "observedN": 14,
+          "observedUsagePct": 35.9
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 81.16,
+          "observedN": 11,
+          "observedUsagePct": 28.21
+        },
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 91.06,
+          "observedN": 9,
+          "observedUsagePct": 23.08
+        },
+        {
+          "code": "CU",
+          "name": "Curva",
+          "meanMph": 77.86,
+          "observedN": 5,
+          "observedUsagePct": 12.82
+        }
+      ]
+    },
+    "pl_9c4c9a88783ddf35634e": {
+      "playerName": "Eddy Yean",
+      "teamId": "estrellas",
+      "sourcePlayerId": 678868,
+      "totalObserved": 127,
+      "pitches": [
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 95.84,
+          "observedN": 84,
+          "observedUsagePct": 66.14
+        },
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 86.56,
+          "observedN": 23,
+          "observedUsagePct": 18.11
+        },
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 88.34,
+          "observedN": 14,
+          "observedUsagePct": 11.02
+        },
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 96.66,
+          "observedN": 5,
+          "observedUsagePct": 3.94
+        }
+      ]
+    },
+    "pl_bcdd6150b8a0ef0d5f33": {
+      "playerName": "Enny Romero",
+      "teamId": "estrellas",
+      "sourcePlayerId": 544836,
+      "totalObserved": 281,
+      "pitches": [
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 92.05,
+          "observedN": 107,
+          "observedUsagePct": 38.08
+        },
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 92.31,
+          "observedN": 107,
+          "observedUsagePct": 38.08
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 82.77,
+          "observedN": 60,
+          "observedUsagePct": 21.35
+        },
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 86.86,
+          "observedN": 7,
+          "observedUsagePct": 2.49
+        }
+      ]
+    },
+    "pl_6cbfb17eec4f6512476f": {
+      "playerName": "Esmil Rogers",
+      "teamId": "estrellas",
+      "sourcePlayerId": 469134,
+      "totalObserved": 109,
+      "pitches": [
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 89.29,
+          "observedN": 30,
+          "observedUsagePct": 27.52
+        },
+        {
+          "code": "CU",
+          "name": "Curva",
+          "meanMph": 75.68,
+          "observedN": 26,
+          "observedUsagePct": 23.85
+        },
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 88.24,
+          "observedN": 21,
+          "observedUsagePct": 19.27
+        },
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 86.17,
+          "observedN": 16,
+          "observedUsagePct": 14.68
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 81.79,
+          "observedN": 16,
+          "observedUsagePct": 14.68
+        }
+      ]
+    },
+    "pl_26c9fdab03a06a794e5d": {
+      "playerName": "Felipe De La Cruz",
+      "teamId": "estrellas",
+      "sourcePlayerId": 700370,
+      "totalObserved": 41,
+      "pitches": [
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 96.35,
+          "observedN": 28,
+          "observedUsagePct": 68.29
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 84.21,
+          "observedN": 13,
+          "observedUsagePct": 31.71
+        }
+      ]
+    },
+    "pl_87953f33aaf727aad3dc": {
+      "playerName": "Geison Urbaez",
+      "teamId": "estrellas",
+      "sourcePlayerId": 696064,
+      "totalObserved": 160,
+      "pitches": [
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 94.93,
+          "observedN": 79,
+          "observedUsagePct": 49.38
+        },
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 85.16,
+          "observedN": 39,
+          "observedUsagePct": 24.38
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 85.06,
+          "observedN": 24,
+          "observedUsagePct": 15
+        },
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 88.09,
+          "observedN": 16,
+          "observedUsagePct": 10
+        }
+      ]
+    },
+    "pl_b44d0385086acb69b183": {
+      "playerName": "Geronimo Franzua",
+      "teamId": "estrellas",
+      "sourcePlayerId": 601980,
+      "totalObserved": 78,
+      "pitches": [
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 92.22,
+          "observedN": 50,
+          "observedUsagePct": 64.1
+        },
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 85.78,
+          "observedN": 14,
+          "observedUsagePct": 17.95
+        },
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 90.34,
+          "observedN": 7,
+          "observedUsagePct": 8.97
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 81.56,
+          "observedN": 5,
+          "observedUsagePct": 6.41
+        }
+      ]
+    },
+    "pl_5bea54667d71cdcac7d0": {
+      "playerName": "Gregory Santos",
+      "teamId": "estrellas",
+      "sourcePlayerId": 666619,
+      "totalObserved": 129,
+      "pitches": [
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 97.55,
+          "observedN": 80,
+          "observedUsagePct": 62.02
+        },
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 92.12,
+          "observedN": 39,
+          "observedUsagePct": 30.23
+        },
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 95.23,
+          "observedN": 7,
+          "observedUsagePct": 5.43
+        }
+      ]
+    },
+    "pl_3af712b507368c52e972": {
+      "playerName": "Hancel Rincon",
+      "teamId": "estrellas",
+      "sourcePlayerId": 684516,
+      "totalObserved": 221,
+      "pitches": [
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 92.46,
+          "observedN": 97,
+          "observedUsagePct": 43.89
+        },
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 95.52,
+          "observedN": 88,
+          "observedUsagePct": 39.82
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 85.79,
+          "observedN": 21,
+          "observedUsagePct": 9.5
+        },
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 87.69,
+          "observedN": 11,
+          "observedUsagePct": 4.98
+        }
+      ]
+    },
+    "pl_d033e3e4ea7ff0c3ed05": {
+      "playerName": "Jaime Barria",
+      "teamId": "estrellas",
+      "sourcePlayerId": 642545,
+      "totalObserved": 184,
+      "pitches": [
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 91.72,
+          "observedN": 72,
+          "observedUsagePct": 39.13
+        },
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 84.24,
+          "observedN": 58,
+          "observedUsagePct": 31.52
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 85.53,
+          "observedN": 40,
+          "observedUsagePct": 21.74
+        },
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 90.34,
+          "observedN": 14,
+          "observedUsagePct": 7.61
+        }
+      ]
+    },
+    "pl_c20981030b984e443b63": {
+      "playerName": "Jefry Yan",
+      "teamId": "estrellas",
+      "sourcePlayerId": 642376,
+      "totalObserved": 90,
+      "pitches": [
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 96.29,
+          "observedN": 30,
+          "observedUsagePct": 33.33
+        },
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 97.56,
+          "observedN": 27,
+          "observedUsagePct": 30
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 87.12,
+          "observedN": 18,
+          "observedUsagePct": 20
+        },
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 96.35,
+          "observedN": 11,
+          "observedUsagePct": 12.22
+        }
+      ]
+    },
+    "pl_7cc9bd4eac115aa700c6": {
+      "playerName": "Jhan Mariñez",
+      "teamId": "estrellas",
+      "sourcePlayerId": 501697,
+      "totalObserved": 152,
+      "pitches": [
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 93.05,
+          "observedN": 81,
+          "observedUsagePct": 53.29
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 84.99,
+          "observedN": 50,
+          "observedUsagePct": 32.89
+        },
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 87.08,
+          "observedN": 10,
+          "observedUsagePct": 6.58
+        },
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 86.45,
+          "observedN": 8,
+          "observedUsagePct": 5.26
+        }
+      ]
+    },
+    "pl_89a85e9b875e31d54e0f": {
+      "playerName": "Junior Santos",
+      "teamId": "estrellas",
+      "sourcePlayerId": 681744,
+      "totalObserved": 58,
+      "pitches": [
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 92.85,
+          "observedN": 43,
+          "observedUsagePct": 74.14
+        },
+        {
+          "code": "CU",
+          "name": "Curva",
+          "meanMph": 80.92,
+          "observedN": 9,
+          "observedUsagePct": 15.52
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 82.32,
+          "observedN": 5,
+          "observedUsagePct": 8.62
+        }
+      ]
+    },
+    "pl_0dded1ecb15250d2698a": {
+      "playerName": "Luis García",
+      "teamId": "estrellas",
+      "sourcePlayerId": 472610,
+      "totalObserved": 183,
+      "pitches": [
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 93.52,
+          "observedN": 123,
+          "observedUsagePct": 67.21
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 83.67,
+          "observedN": 48,
+          "observedUsagePct": 26.23
+        },
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 94.53,
+          "observedN": 7,
+          "observedUsagePct": 3.83
+        }
+      ]
+    },
+    "pl_f0729dcc350d93c35bcc": {
+      "playerName": "Luis Moreno",
+      "teamId": "estrellas",
+      "sourcePlayerId": 691032,
+      "totalObserved": 219,
+      "pitches": [
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 92.38,
+          "observedN": 92,
+          "observedUsagePct": 42.01
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 82.32,
+          "observedN": 53,
+          "observedUsagePct": 24.2
+        },
+        {
+          "code": "CU",
+          "name": "Curva",
+          "meanMph": 78.99,
+          "observedN": 40,
+          "observedUsagePct": 18.26
+        },
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 86.89,
+          "observedN": 23,
+          "observedUsagePct": 10.5
+        },
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 92.56,
+          "observedN": 7,
+          "observedUsagePct": 3.2
+        }
+      ]
+    },
+    "pl_476a5df46c3048bca288": {
+      "playerName": "Melkis Hernández",
+      "teamId": "estrellas",
+      "sourcePlayerId": 800292,
+      "totalObserved": 48,
+      "pitches": [
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 83.45,
+          "observedN": 14,
+          "observedUsagePct": 29.17
+        },
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 92.74,
+          "observedN": 11,
+          "observedUsagePct": 22.92
+        },
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 87.76,
+          "observedN": 10,
+          "observedUsagePct": 20.83
+        },
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 90.83,
+          "observedN": 8,
+          "observedUsagePct": 16.67
+        },
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 92.68,
+          "observedN": 5,
+          "observedUsagePct": 10.42
+        }
+      ]
+    },
+    "pl_e21dbb5c2c2797ac7e7e": {
+      "playerName": "Oddy Nunez",
+      "teamId": "estrellas",
+      "sourcePlayerId": 664573,
+      "totalObserved": 81,
+      "pitches": [
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 92.23,
+          "observedN": 36,
+          "observedUsagePct": 44.44
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 82.23,
+          "observedN": 22,
+          "observedUsagePct": 27.16
+        },
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 84.66,
+          "observedN": 20,
+          "observedUsagePct": 24.69
+        }
+      ]
+    },
+    "pl_1e50f32476170d3d2994": {
+      "playerName": "Oscar De La Cruz",
+      "teamId": "estrellas",
+      "sourcePlayerId": 642601,
+      "totalObserved": 260,
+      "pitches": [
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 91.51,
+          "observedN": 137,
+          "observedUsagePct": 52.69
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 82.9,
+          "observedN": 30,
+          "observedUsagePct": 11.54
+        },
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 86.15,
+          "observedN": 26,
+          "observedUsagePct": 10
+        },
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 91.55,
+          "observedN": 24,
+          "observedUsagePct": 9.23
+        },
+        {
+          "code": "CU",
+          "name": "Curva",
+          "meanMph": 78.83,
+          "observedN": 23,
+          "observedUsagePct": 8.85
+        },
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 86.8,
+          "observedN": 20,
+          "observedUsagePct": 7.69
+        }
+      ]
+    },
+    "pl_d16c33f66ead0db59151": {
+      "playerName": "Patrick Weigel",
+      "teamId": "estrellas",
+      "sourcePlayerId": 622256,
+      "totalObserved": 142,
+      "pitches": [
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 83.36,
+          "observedN": 81,
+          "observedUsagePct": 57.04
+        },
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 92.6,
+          "observedN": 25,
+          "observedUsagePct": 17.61
+        },
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 88.79,
+          "observedN": 23,
+          "observedUsagePct": 16.2
+        },
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 83.98,
+          "observedN": 6,
+          "observedUsagePct": 4.23
+        }
+      ]
+    },
+    "pl_4cfaf25d932dcfea725b": {
+      "playerName": "Pedro Strop",
+      "teamId": "estrellas",
+      "sourcePlayerId": 467008,
+      "totalObserved": 48,
+      "pitches": [
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 82.19,
+          "observedN": 22,
+          "observedUsagePct": 45.83
+        },
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 90.84,
+          "observedN": 13,
+          "observedUsagePct": 27.08
+        },
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 91.41,
+          "observedN": 7,
+          "observedUsagePct": 14.58
+        }
+      ]
+    },
+    "pl_c590157f42b2e2467d9b": {
+      "playerName": "Raffi Vizcaíno",
+      "teamId": "estrellas",
+      "sourcePlayerId": 642563,
+      "totalObserved": 50,
+      "pitches": [
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 95.15,
+          "observedN": 22,
+          "observedUsagePct": 44
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 84.17,
+          "observedN": 16,
+          "observedUsagePct": 32
+        },
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 95.34,
+          "observedN": 5,
+          "observedUsagePct": 10
+        }
+      ]
+    },
+    "pl_04ced75fddb208be2014": {
+      "playerName": "Sammy Peralta",
+      "teamId": "estrellas",
+      "sourcePlayerId": 671111,
+      "totalObserved": 85,
+      "pitches": [
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 86.14,
+          "observedN": 50,
+          "observedUsagePct": 58.82
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 79.98,
+          "observedN": 31,
+          "observedUsagePct": 36.47
+        }
+      ]
+    },
+    "pl_6849867ad866f1389bce": {
+      "playerName": "Spencer Bivens",
+      "teamId": "estrellas",
+      "sourcePlayerId": 702352,
+      "totalObserved": 212,
+      "pitches": [
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 93.3,
+          "observedN": 98,
+          "observedUsagePct": 46.23
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 81.5,
+          "observedN": 88,
+          "observedUsagePct": 41.51
+        },
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 86.58,
+          "observedN": 17,
+          "observedUsagePct": 8.02
+        },
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 86.56,
+          "observedN": 5,
+          "observedUsagePct": 2.36
+        }
+      ]
+    },
+    "pl_80b09919134a95b0e8c5": {
+      "playerName": "Trevor Bauer",
+      "teamId": "estrellas",
+      "sourcePlayerId": 545333,
+      "totalObserved": 221,
+      "pitches": [
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 92.47,
+          "observedN": 74,
+          "observedUsagePct": 33.48
+        },
+        {
+          "code": "CU",
+          "name": "Curva",
+          "meanMph": 78.89,
+          "observedN": 40,
+          "observedUsagePct": 18.1
+        },
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 92.64,
+          "observedN": 34,
+          "observedUsagePct": 15.38
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 82.54,
+          "observedN": 34,
+          "observedUsagePct": 15.38
+        },
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 84.55,
+          "observedN": 20,
+          "observedUsagePct": 9.05
+        },
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 86.24,
+          "observedN": 19,
+          "observedUsagePct": 8.6
+        }
+      ]
+    },
+    "pl_8c25867a819791693715": {
+      "playerName": "Adam Seminaris",
+      "teamId": "gigantes",
+      "sourcePlayerId": 694372,
+      "totalObserved": 78,
+      "pitches": [
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 85.23,
+          "observedN": 40,
+          "observedUsagePct": 51.28
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 81.71,
+          "observedN": 26,
+          "observedUsagePct": 33.33
+        },
+        {
+          "code": "CU",
+          "name": "Curva",
+          "meanMph": 75.57,
+          "observedN": 12,
+          "observedUsagePct": 15.38
+        }
+      ]
+    },
+    "pl_d3c8f8dad4378466b0aa": {
+      "playerName": "Alex Young",
+      "teamId": "gigantes",
+      "sourcePlayerId": 622065,
+      "totalObserved": 95,
+      "pitches": [
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 83.01,
+          "observedN": 27,
+          "observedUsagePct": 28.42
+        },
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 88.66,
+          "observedN": 25,
+          "observedUsagePct": 26.32
+        },
+        {
+          "code": "CU",
+          "name": "Curva",
+          "meanMph": 79.32,
+          "observedN": 19,
+          "observedUsagePct": 20
+        },
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 81.96,
+          "observedN": 17,
+          "observedUsagePct": 17.89
+        },
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 88.48,
+          "observedN": 5,
+          "observedUsagePct": 5.26
+        }
+      ]
+    },
+    "pl_0782085dc958987607a4": {
+      "playerName": "Alimber Santa",
+      "teamId": "gigantes",
+      "sourcePlayerId": 695001,
+      "totalObserved": 46,
+      "pitches": [
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 87.49,
+          "observedN": 23,
+          "observedUsagePct": 50
+        },
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 95.29,
+          "observedN": 22,
+          "observedUsagePct": 47.83
+        }
+      ]
+    },
+    "pl_d3d0c482df7f1bcff28b": {
+      "playerName": "Anderson Pilar",
+      "teamId": "gigantes",
+      "sourcePlayerId": 666768,
+      "totalObserved": 86,
+      "pitches": [
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 88.48,
+          "observedN": 32,
+          "observedUsagePct": 37.21
+        },
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 93.68,
+          "observedN": 30,
+          "observedUsagePct": 34.88
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 84.4,
+          "observedN": 17,
+          "observedUsagePct": 19.77
+        },
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 93.79,
+          "observedN": 7,
+          "observedUsagePct": 8.14
+        }
+      ]
+    },
+    "pl_fda5d5e483f43b51cf5d": {
+      "playerName": "Antonio Santos",
+      "teamId": "gigantes",
+      "sourcePlayerId": 665733,
+      "totalObserved": 118,
+      "pitches": [
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 92.24,
+          "observedN": 50,
+          "observedUsagePct": 42.37
+        },
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 82.08,
+          "observedN": 26,
+          "observedUsagePct": 22.03
+        },
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 92.68,
+          "observedN": 13,
+          "observedUsagePct": 11.02
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 84.43,
+          "observedN": 12,
+          "observedUsagePct": 10.17
+        },
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 86.67,
+          "observedN": 11,
+          "observedUsagePct": 9.32
+        },
+        {
+          "code": "CU",
+          "name": "Curva",
+          "meanMph": 78.72,
+          "observedN": 6,
+          "observedUsagePct": 5.08
+        }
+      ]
+    },
+    "pl_0b774046976df12f748f": {
+      "playerName": "Brent Honeywell",
+      "teamId": "gigantes",
+      "sourcePlayerId": 641703,
+      "totalObserved": 108,
+      "pitches": [
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 91.84,
+          "observedN": 62,
+          "observedUsagePct": 57.41
+        },
+        {
+          "code": "ST",
+          "name": "Sweeper",
+          "meanMph": 82.71,
+          "observedN": 17,
+          "observedUsagePct": 15.74
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 83.85,
+          "observedN": 12,
+          "observedUsagePct": 11.11
+        },
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 81.16,
+          "observedN": 11,
+          "observedUsagePct": 10.19
+        }
+      ]
+    },
+    "pl_0a9f3b78bfbbd491934b": {
+      "playerName": "Bryan Rodriguez",
+      "teamId": "gigantes",
+      "sourcePlayerId": 594029,
+      "totalObserved": 154,
+      "pitches": [
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 91.52,
+          "observedN": 79,
+          "observedUsagePct": 51.3
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 83.29,
+          "observedN": 37,
+          "observedUsagePct": 24.03
+        },
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 83.5,
+          "observedN": 26,
+          "observedUsagePct": 16.88
+        },
+        {
+          "code": "CU",
+          "name": "Curva",
+          "meanMph": 79.68,
+          "observedN": 6,
+          "observedUsagePct": 3.9
+        },
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 90.58,
+          "observedN": 5,
+          "observedUsagePct": 3.25
+        }
+      ]
+    },
+    "pl_a3fbc274c9891c089cee": {
+      "playerName": "Cristopher Molina",
+      "teamId": "gigantes",
+      "sourcePlayerId": 650654,
+      "totalObserved": 236,
+      "pitches": [
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 83.32,
+          "observedN": 89,
+          "observedUsagePct": 37.71
+        },
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 93.61,
+          "observedN": 79,
+          "observedUsagePct": 33.47
+        },
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 89,
+          "observedN": 42,
+          "observedUsagePct": 17.8
+        },
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 93.72,
+          "observedN": 16,
+          "observedUsagePct": 6.78
+        },
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 88.37,
+          "observedN": 10,
+          "observedUsagePct": 4.24
+        }
+      ]
+    },
+    "pl_decd61ac43bdfd90aafd": {
+      "playerName": "Emiliano Teodo",
+      "teamId": "gigantes",
+      "sourcePlayerId": 693713,
+      "totalObserved": 94,
+      "pitches": [
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 96.26,
+          "observedN": 55,
+          "observedUsagePct": 58.51
+        },
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 88.8,
+          "observedN": 32,
+          "observedUsagePct": 34.04
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 89.33,
+          "observedN": 6,
+          "observedUsagePct": 6.38
+        }
+      ]
+    },
+    "pl_9a1846c4422c0d117062": {
+      "playerName": "Emilio Vargas",
+      "teamId": "gigantes",
+      "sourcePlayerId": 642496,
+      "totalObserved": 90,
+      "pitches": [
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 91.33,
+          "observedN": 36,
+          "observedUsagePct": 40
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 80.72,
+          "observedN": 30,
+          "observedUsagePct": 33.33
+        },
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 84.14,
+          "observedN": 12,
+          "observedUsagePct": 13.33
+        },
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 90.71,
+          "observedN": 10,
+          "observedUsagePct": 11.11
+        }
+      ]
+    },
+    "pl_7b88c65394857bc7dd20": {
+      "playerName": "Enmanuel Mejia",
+      "teamId": "gigantes",
+      "sourcePlayerId": 684871,
+      "totalObserved": 180,
+      "pitches": [
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 95.36,
+          "observedN": 92,
+          "observedUsagePct": 51.11
+        },
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 87.82,
+          "observedN": 64,
+          "observedUsagePct": 35.56
+        },
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 89.69,
+          "observedN": 15,
+          "observedUsagePct": 8.33
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 85.85,
+          "observedN": 6,
+          "observedUsagePct": 3.33
+        }
+      ]
+    },
+    "pl_f7096971d695520a1dcd": {
+      "playerName": "Enoli Paredes",
+      "teamId": "gigantes",
+      "sourcePlayerId": 660600,
+      "totalObserved": 106,
+      "pitches": [
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 87.99,
+          "observedN": 47,
+          "observedUsagePct": 44.34
+        },
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 93.15,
+          "observedN": 40,
+          "observedUsagePct": 37.74
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 84.7,
+          "observedN": 11,
+          "observedUsagePct": 10.38
+        },
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 91.27,
+          "observedN": 6,
+          "observedUsagePct": 5.66
+        }
+      ]
+    },
+    "pl_1af16ea5ba69f20c52db": {
+      "playerName": "Hansel Robles",
+      "teamId": "gigantes",
+      "sourcePlayerId": 570663,
+      "totalObserved": 159,
+      "pitches": [
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 92.03,
+          "observedN": 68,
+          "observedUsagePct": 42.77
+        },
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 93.7,
+          "observedN": 34,
+          "observedUsagePct": 21.38
+        },
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 86.8,
+          "observedN": 27,
+          "observedUsagePct": 16.98
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 85.51,
+          "observedN": 14,
+          "observedUsagePct": 8.81
+        },
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 88.21,
+          "observedN": 10,
+          "observedUsagePct": 6.29
+        },
+        {
+          "code": "FS",
+          "name": "Splitter",
+          "meanMph": 86.75,
+          "observedN": 6,
+          "observedUsagePct": 3.77
+        }
+      ]
+    },
+    "pl_bbf480a821200f1abb9c": {
+      "playerName": "Helcris Olivárez",
+      "teamId": "gigantes",
+      "sourcePlayerId": 672487,
+      "totalObserved": 52,
+      "pitches": [
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 97.9,
+          "observedN": 25,
+          "observedUsagePct": 48.08
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 84.28,
+          "observedN": 18,
+          "observedUsagePct": 34.62
+        },
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 97.79,
+          "observedN": 8,
+          "observedUsagePct": 15.38
+        }
+      ]
+    },
+    "pl_48de2950b1b2579401a3": {
+      "playerName": "Jackson Goddard",
+      "teamId": "gigantes",
+      "sourcePlayerId": 680725,
+      "totalObserved": 210,
+      "pitches": [
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 92.35,
+          "observedN": 133,
+          "observedUsagePct": 63.33
+        },
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 86.36,
+          "observedN": 31,
+          "observedUsagePct": 14.76
+        },
+        {
+          "code": "CU",
+          "name": "Curva",
+          "meanMph": 80.28,
+          "observedN": 23,
+          "observedUsagePct": 10.95
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 83.83,
+          "observedN": 18,
+          "observedUsagePct": 8.57
+        }
+      ]
+    },
+    "pl_e7e774bc5d2234e828c3": {
+      "playerName": "Jake Eder",
+      "teamId": "gigantes",
+      "sourcePlayerId": 671109,
+      "totalObserved": 266,
+      "pitches": [
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 92.4,
+          "observedN": 114,
+          "observedUsagePct": 42.86
+        },
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 82.85,
+          "observedN": 53,
+          "observedUsagePct": 19.92
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 82.14,
+          "observedN": 51,
+          "observedUsagePct": 19.17
+        },
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 91.87,
+          "observedN": 30,
+          "observedUsagePct": 11.28
+        },
+        {
+          "code": "CU",
+          "name": "Curva",
+          "meanMph": 75.97,
+          "observedN": 18,
+          "observedUsagePct": 6.77
+        }
+      ]
+    },
+    "pl_45796b04107d868f06e6": {
+      "playerName": "Jimmy Cordero",
+      "teamId": "gigantes",
+      "sourcePlayerId": 622772,
+      "totalObserved": 102,
+      "pitches": [
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 95.91,
+          "observedN": 52,
+          "observedUsagePct": 50.98
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 84.23,
+          "observedN": 22,
+          "observedUsagePct": 21.57
+        },
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 95.75,
+          "observedN": 19,
+          "observedUsagePct": 18.63
+        },
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 93.16,
+          "observedN": 5,
+          "observedUsagePct": 4.9
+        }
+      ]
+    },
+    "pl_8beec93c44bc97b88f8d": {
+      "playerName": "Joel Cesar",
+      "teamId": "gigantes",
+      "sourcePlayerId": 666802,
+      "totalObserved": 97,
+      "pitches": [
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 94.73,
+          "observedN": 53,
+          "observedUsagePct": 54.64
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 85.29,
+          "observedN": 31,
+          "observedUsagePct": 31.96
+        },
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 87.45,
+          "observedN": 6,
+          "observedUsagePct": 6.19
+        }
+      ]
+    },
+    "pl_a1eaba981f61b09cc42a": {
+      "playerName": "Jose Ledesma",
+      "teamId": "gigantes",
+      "sourcePlayerId": 702874,
+      "totalObserved": 55,
+      "pitches": [
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 93.98,
+          "observedN": 31,
+          "observedUsagePct": 56.36
+        },
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 85.8,
+          "observedN": 10,
+          "observedUsagePct": 18.18
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 83.11,
+          "observedN": 10,
+          "observedUsagePct": 18.18
+        }
+      ]
+    },
+    "pl_52e6e09e5bde8927808a": {
+      "playerName": "José Lopez",
+      "teamId": "gigantes",
+      "sourcePlayerId": 673111,
+      "totalObserved": 49,
+      "pitches": [
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 94.85,
+          "observedN": 21,
+          "observedUsagePct": 42.86
+        },
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 94.5,
+          "observedN": 11,
+          "observedUsagePct": 22.45
+        },
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 87.03,
+          "observedN": 9,
+          "observedUsagePct": 18.37
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 83.17,
+          "observedN": 8,
+          "observedUsagePct": 16.33
+        }
+      ]
+    },
+    "pl_25169c501088b0979c50": {
+      "playerName": "Luis Velasquez",
+      "teamId": "gigantes",
+      "sourcePlayerId": 686433,
+      "totalObserved": 44,
+      "pitches": [
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 94.17,
+          "observedN": 22,
+          "observedUsagePct": 50
+        },
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 96.28,
+          "observedN": 9,
+          "observedUsagePct": 20.45
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 84.29,
+          "observedN": 8,
+          "observedUsagePct": 18.18
+        },
+        {
+          "code": "CU",
+          "name": "Curva",
+          "meanMph": 82.94,
+          "observedN": 5,
+          "observedUsagePct": 11.36
+        }
+      ]
+    },
+    "pl_23fed52f18861d630547": {
+      "playerName": "Miguel Ullola",
+      "teamId": "gigantes",
+      "sourcePlayerId": 699044,
+      "totalObserved": 49,
+      "pitches": [
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 94.16,
+          "observedN": 25,
+          "observedUsagePct": 51.02
+        },
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 86.02,
+          "observedN": 18,
+          "observedUsagePct": 36.73
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 84.85,
+          "observedN": 6,
+          "observedUsagePct": 12.24
+        }
+      ]
+    },
+    "pl_e017081fc805150edb7c": {
+      "playerName": "Richard Guasch",
+      "teamId": "gigantes",
+      "sourcePlayerId": 683014,
+      "totalObserved": 103,
+      "pitches": [
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 84.75,
+          "observedN": 55,
+          "observedUsagePct": 53.4
+        },
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 94.04,
+          "observedN": 30,
+          "observedUsagePct": 29.13
+        },
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 91.12,
+          "observedN": 12,
+          "observedUsagePct": 11.65
+        }
+      ]
+    },
+    "pl_56b8cf5ff87711fdfb86": {
+      "playerName": "Richard Rodríguez",
+      "teamId": "gigantes",
+      "sourcePlayerId": 593144,
+      "totalObserved": 58,
+      "pitches": [
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 89.55,
+          "observedN": 28,
+          "observedUsagePct": 48.28
+        },
+        {
+          "code": "CU",
+          "name": "Curva",
+          "meanMph": 79.51,
+          "observedN": 17,
+          "observedUsagePct": 29.31
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 81.15,
+          "observedN": 12,
+          "observedUsagePct": 20.69
+        }
+      ]
+    },
+    "pl_2e5b213dfdba1ae77800": {
+      "playerName": "Tyler Thomas",
+      "teamId": "gigantes",
+      "sourcePlayerId": 668869,
+      "totalObserved": 53,
+      "pitches": [
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 84.43,
+          "observedN": 22,
+          "observedUsagePct": 41.51
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 77.58,
+          "observedN": 15,
+          "observedUsagePct": 28.3
+        },
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 89.19,
+          "observedN": 8,
+          "observedUsagePct": 15.09
+        }
+      ]
+    },
+    "pl_511ec235c24a821b0082": {
+      "playerName": "Wellington Diaz",
+      "teamId": "gigantes",
+      "sourcePlayerId": 670905,
+      "totalObserved": 30,
+      "pitches": [
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 94.05,
+          "observedN": 12,
+          "observedUsagePct": 40
+        },
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 89.61,
+          "observedN": 8,
+          "observedUsagePct": 26.67
+        },
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 93.48,
+          "observedN": 5,
+          "observedUsagePct": 16.67
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 84.74,
+          "observedN": 5,
+          "observedUsagePct": 16.67
+        }
+      ]
+    },
+    "pl_dd05151e29cc02cd9704": {
+      "playerName": "Wily Peralta",
+      "teamId": "gigantes",
+      "sourcePlayerId": 503449,
+      "totalObserved": 221,
+      "pitches": [
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 91.95,
+          "observedN": 94,
+          "observedUsagePct": 42.53
+        },
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 81.41,
+          "observedN": 65,
+          "observedUsagePct": 29.41
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 82.46,
+          "observedN": 54,
+          "observedUsagePct": 24.43
+        },
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 90.94,
+          "observedN": 7,
+          "observedUsagePct": 3.17
+        }
+      ]
+    },
+    "pl_97e1732b4b4eb5b6505d": {
+      "playerName": "Yerry Rodríguez",
+      "teamId": "gigantes",
+      "sourcePlayerId": 666720,
+      "totalObserved": 116,
+      "pitches": [
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 88.78,
+          "observedN": 45,
+          "observedUsagePct": 38.79
+        },
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 95.49,
+          "observedN": 44,
+          "observedUsagePct": 37.93
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 82.22,
+          "observedN": 19,
+          "observedUsagePct": 16.38
+        },
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 85.3,
+          "observedN": 6,
+          "observedUsagePct": 5.17
+        }
+      ]
+    },
+    "pl_d49f804f848f4f4f8612": {
+      "playerName": "Yovanny Cruz",
+      "teamId": "gigantes",
+      "sourcePlayerId": 672442,
+      "totalObserved": 37,
+      "pitches": [
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 90.08,
+          "observedN": 21,
+          "observedUsagePct": 56.76
+        },
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 98.72,
+          "observedN": 16,
+          "observedUsagePct": 43.24
+        }
+      ]
+    },
+    "pl_31b4ad2fcd0a24323682": {
+      "playerName": "Yunior Tur",
+      "teamId": "gigantes",
+      "sourcePlayerId": 814305,
+      "totalObserved": 125,
+      "pitches": [
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 90.51,
+          "observedN": 54,
+          "observedUsagePct": 43.2
+        },
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 94.09,
+          "observedN": 49,
+          "observedUsagePct": 39.2
+        },
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 86.41,
+          "observedN": 19,
+          "observedUsagePct": 15.2
+        }
+      ]
+    },
+    "pl_e45f15518ba9af0b3709": {
+      "playerName": "Aaron Brooks",
+      "teamId": "toros",
+      "sourcePlayerId": 605156,
+      "totalObserved": 228,
+      "pitches": [
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 92.55,
+          "observedN": 131,
+          "observedUsagePct": 57.46
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 82.89,
+          "observedN": 33,
+          "observedUsagePct": 14.47
+        },
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 87.19,
+          "observedN": 29,
+          "observedUsagePct": 12.72
+        },
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 83.97,
+          "observedN": 26,
+          "observedUsagePct": 11.4
+        },
+        {
+          "code": "CU",
+          "name": "Curva",
+          "meanMph": 79.84,
+          "observedN": 9,
+          "observedUsagePct": 3.95
+        }
+      ]
+    },
+    "pl_28b0ba4e68171600c9ef": {
+      "playerName": "Angel Felipe",
+      "teamId": "toros",
+      "sourcePlayerId": 665734,
+      "totalObserved": 194,
+      "pitches": [
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 95.25,
+          "observedN": 59,
+          "observedUsagePct": 30.41
+        },
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 94.89,
+          "observedN": 48,
+          "observedUsagePct": 24.74
+        },
+        {
+          "code": "CU",
+          "name": "Curva",
+          "meanMph": 81.4,
+          "observedN": 47,
+          "observedUsagePct": 24.23
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 82.85,
+          "observedN": 31,
+          "observedUsagePct": 15.98
+        },
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 82.5,
+          "observedN": 8,
+          "observedUsagePct": 4.12
+        }
+      ]
+    },
+    "pl_8b60a78fcdbdc6f9fad2": {
+      "playerName": "Bryce Conley",
+      "teamId": "toros",
+      "sourcePlayerId": 676785,
+      "totalObserved": 294,
+      "pitches": [
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 92.69,
+          "observedN": 90,
+          "observedUsagePct": 30.61
+        },
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 88.5,
+          "observedN": 68,
+          "observedUsagePct": 23.13
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 81.7,
+          "observedN": 61,
+          "observedUsagePct": 20.75
+        },
+        {
+          "code": "CU",
+          "name": "Curva",
+          "meanMph": 78.49,
+          "observedN": 40,
+          "observedUsagePct": 13.61
+        },
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 93.01,
+          "observedN": 32,
+          "observedUsagePct": 10.88
+        }
+      ]
+    },
+    "pl_ff5fa9f3f4f85896d787": {
+      "playerName": "Carlos Rodriguez",
+      "teamId": "toros",
+      "sourcePlayerId": 692230,
+      "totalObserved": 168,
+      "pitches": [
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 93,
+          "observedN": 53,
+          "observedUsagePct": 31.55
+        },
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 86.84,
+          "observedN": 43,
+          "observedUsagePct": 25.6
+        },
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 92.29,
+          "observedN": 28,
+          "observedUsagePct": 16.67
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 81.67,
+          "observedN": 24,
+          "observedUsagePct": 14.29
+        },
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 89.37,
+          "observedN": 13,
+          "observedUsagePct": 7.74
+        },
+        {
+          "code": "CU",
+          "name": "Curva",
+          "meanMph": 78.84,
+          "observedN": 7,
+          "observedUsagePct": 4.17
+        }
+      ]
+    },
+    "pl_70112130fc2a64b70ad1": {
+      "playerName": "Deyni Olivero",
+      "teamId": "toros",
+      "sourcePlayerId": 666007,
+      "totalObserved": 83,
+      "pitches": [
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 93.25,
+          "observedN": 44,
+          "observedUsagePct": 53.01
+        },
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 87.22,
+          "observedN": 19,
+          "observedUsagePct": 22.89
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 83.11,
+          "observedN": 13,
+          "observedUsagePct": 15.66
+        },
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 87.16,
+          "observedN": 5,
+          "observedUsagePct": 6.02
+        }
+      ]
+    },
+    "pl_b8ae738aef973fb803bd": {
+      "playerName": "Domingo Acevedo",
+      "teamId": "toros",
+      "sourcePlayerId": 642758,
+      "totalObserved": 91,
+      "pitches": [
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 89.82,
+          "observedN": 47,
+          "observedUsagePct": 51.65
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 84.13,
+          "observedN": 43,
+          "observedUsagePct": 47.25
+        }
+      ]
+    },
+    "pl_dc9f18becb2c33b15b6f": {
+      "playerName": "Emailin Montilla",
+      "teamId": "toros",
+      "sourcePlayerId": 692983,
+      "totalObserved": 152,
+      "pitches": [
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 95.57,
+          "observedN": 96,
+          "observedUsagePct": 63.16
+        },
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 93.92,
+          "observedN": 19,
+          "observedUsagePct": 12.5
+        },
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 87.54,
+          "observedN": 16,
+          "observedUsagePct": 10.53
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 86,
+          "observedN": 12,
+          "observedUsagePct": 7.89
+        },
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 92.23,
+          "observedN": 9,
+          "observedUsagePct": 5.92
+        }
+      ]
+    },
+    "pl_070442b52423a7512741": {
+      "playerName": "Evan Grills",
+      "teamId": "toros",
+      "sourcePlayerId": 592361,
+      "totalObserved": 317,
+      "pitches": [
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 84.56,
+          "observedN": 152,
+          "observedUsagePct": 47.95
+        },
+        {
+          "code": "CU",
+          "name": "Curva",
+          "meanMph": 71.94,
+          "observedN": 80,
+          "observedUsagePct": 25.24
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 77.29,
+          "observedN": 40,
+          "observedUsagePct": 12.62
+        },
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 88.07,
+          "observedN": 33,
+          "observedUsagePct": 10.41
+        },
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 88.64,
+          "observedN": 12,
+          "observedUsagePct": 3.79
+        }
+      ]
+    },
+    "pl_4ea48bef800f631b2ebf": {
+      "playerName": "Francys Peguero",
+      "teamId": "toros",
+      "sourcePlayerId": 644413,
+      "totalObserved": 44,
+      "pitches": [
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 93.18,
+          "observedN": 18,
+          "observedUsagePct": 40.91
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 84.66,
+          "observedN": 14,
+          "observedUsagePct": 31.82
+        },
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 94.42,
+          "observedN": 12,
+          "observedUsagePct": 27.27
+        }
+      ]
+    },
+    "pl_61db34e77343b970ea70": {
+      "playerName": "Gerson Moreno",
+      "teamId": "toros",
+      "sourcePlayerId": 642575,
+      "totalObserved": 64,
+      "pitches": [
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 91.5,
+          "observedN": 21,
+          "observedUsagePct": 32.81
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 82.52,
+          "observedN": 16,
+          "observedUsagePct": 25
+        },
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 85.11,
+          "observedN": 14,
+          "observedUsagePct": 21.88
+        },
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 90.92,
+          "observedN": 11,
+          "observedUsagePct": 17.19
+        }
+      ]
+    },
+    "pl_4407c05aa62e77b47206": {
+      "playerName": "Hector Yan",
+      "teamId": "toros",
+      "sourcePlayerId": 666668,
+      "totalObserved": 65,
+      "pitches": [
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 91.26,
+          "observedN": 25,
+          "observedUsagePct": 38.46
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 83.07,
+          "observedN": 23,
+          "observedUsagePct": 35.38
+        },
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 85.29,
+          "observedN": 14,
+          "observedUsagePct": 21.54
+        }
+      ]
+    },
+    "pl_8cae3cb1ade5403affd4": {
+      "playerName": "Janser Lara",
+      "teamId": "toros",
+      "sourcePlayerId": 665878,
+      "totalObserved": 35,
+      "pitches": [
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 87.17,
+          "observedN": 18,
+          "observedUsagePct": 51.43
+        },
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 94.05,
+          "observedN": 13,
+          "observedUsagePct": 37.14
+        }
+      ]
+    },
+    "pl_9f9ae2e581b9b5e92b3f": {
+      "playerName": "Jhony Brito",
+      "teamId": "toros",
+      "sourcePlayerId": 666745,
+      "totalObserved": 48,
+      "pitches": [
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 94.16,
+          "observedN": 31,
+          "observedUsagePct": 64.58
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 84.46,
+          "observedN": 8,
+          "observedUsagePct": 16.67
+        },
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 89.15,
+          "observedN": 6,
+          "observedUsagePct": 12.5
+        }
+      ]
+    },
+    "pl_5e49f0779348d3ab57fd": {
+      "playerName": "Joe Corbett",
+      "teamId": "toros",
+      "sourcePlayerId": 663782,
+      "totalObserved": 43,
+      "pitches": [
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 82.2,
+          "observedN": 16,
+          "observedUsagePct": 37.21
+        },
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 90.45,
+          "observedN": 15,
+          "observedUsagePct": 34.88
+        },
+        {
+          "code": "CU",
+          "name": "Curva",
+          "meanMph": 79.26,
+          "observedN": 5,
+          "observedUsagePct": 11.63
+        },
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 89.04,
+          "observedN": 5,
+          "observedUsagePct": 11.63
+        }
+      ]
+    },
+    "pl_3169215bc29bce74eb8b": {
+      "playerName": "Joe Record",
+      "teamId": "toros",
+      "sourcePlayerId": 682489,
+      "totalObserved": 175,
+      "pitches": [
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 93.51,
+          "observedN": 61,
+          "observedUsagePct": 34.86
+        },
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 91.89,
+          "observedN": 35,
+          "observedUsagePct": 20
+        },
+        {
+          "code": "CU",
+          "name": "Curva",
+          "meanMph": 82.97,
+          "observedN": 33,
+          "observedUsagePct": 18.86
+        },
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 93.08,
+          "observedN": 28,
+          "observedUsagePct": 16
+        },
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 86.1,
+          "observedN": 10,
+          "observedUsagePct": 5.71
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 87.28,
+          "observedN": 8,
+          "observedUsagePct": 4.57
+        }
+      ]
+    },
+    "pl_e456386a8a3f042e360a": {
+      "playerName": "Johan Simon",
+      "teamId": "toros",
+      "sourcePlayerId": 696059,
+      "totalObserved": 91,
+      "pitches": [
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 95.12,
+          "observedN": 23,
+          "observedUsagePct": 25.27
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 84.74,
+          "observedN": 22,
+          "observedUsagePct": 24.18
+        },
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 94.09,
+          "observedN": 20,
+          "observedUsagePct": 21.98
+        },
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 94.87,
+          "observedN": 19,
+          "observedUsagePct": 20.88
+        }
+      ]
+    },
+    "pl_54cb9d1b333974ba0ded": {
+      "playerName": "Jose Adames",
+      "teamId": "toros",
+      "sourcePlayerId": 600853,
+      "totalObserved": 98,
+      "pitches": [
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 96.34,
+          "observedN": 47,
+          "observedUsagePct": 47.96
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 82.35,
+          "observedN": 28,
+          "observedUsagePct": 28.57
+        },
+        {
+          "code": "CU",
+          "name": "Curva",
+          "meanMph": 81.39,
+          "observedN": 13,
+          "observedUsagePct": 13.27
+        },
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 87.24,
+          "observedN": 5,
+          "observedUsagePct": 5.1
+        }
+      ]
+    },
+    "pl_25f260bd77cd8279c95d": {
+      "playerName": "José Manuel Fernández",
+      "teamId": "toros",
+      "sourcePlayerId": 622774,
+      "totalObserved": 56,
+      "pitches": [
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 78.86,
+          "observedN": 26,
+          "observedUsagePct": 46.43
+        },
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 88.93,
+          "observedN": 22,
+          "observedUsagePct": 39.29
+        }
+      ]
+    },
+    "pl_8fdacb773970bfb4a527": {
+      "playerName": "Julian Fernández",
+      "teamId": "toros",
+      "sourcePlayerId": 642759,
+      "totalObserved": 161,
+      "pitches": [
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 94.96,
+          "observedN": 108,
+          "observedUsagePct": 67.08
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 84.05,
+          "observedN": 32,
+          "observedUsagePct": 19.88
+        },
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 87.11,
+          "observedN": 16,
+          "observedUsagePct": 9.94
+        },
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 85.7,
+          "observedN": 5,
+          "observedUsagePct": 3.11
+        }
+      ]
+    },
+    "pl_d9495841ca2a1d0190fe": {
+      "playerName": "Lucas Sims",
+      "teamId": "toros",
+      "sourcePlayerId": 608371,
+      "totalObserved": 134,
+      "pitches": [
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 93.38,
+          "observedN": 61,
+          "observedUsagePct": 45.52
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 85.9,
+          "observedN": 40,
+          "observedUsagePct": 29.85
+        },
+        {
+          "code": "CU",
+          "name": "Curva",
+          "meanMph": 81.8,
+          "observedN": 29,
+          "observedUsagePct": 21.64
+        }
+      ]
+    },
+    "pl_57aadb5fcc24c9347656": {
+      "playerName": "Luis Rodriguez",
+      "teamId": "toros",
+      "sourcePlayerId": 845212,
+      "totalObserved": 36,
+      "pitches": [
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 83.95,
+          "observedN": 14,
+          "observedUsagePct": 38.89
+        },
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 84.46,
+          "observedN": 11,
+          "observedUsagePct": 30.56
+        },
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 93.27,
+          "observedN": 6,
+          "observedUsagePct": 16.67
+        }
+      ]
+    },
+    "pl_d1d91a23546525bd0a30": {
+      "playerName": "Phillips Valdez",
+      "teamId": "toros",
+      "sourcePlayerId": 570488,
+      "totalObserved": 253,
+      "pitches": [
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 94.35,
+          "observedN": 150,
+          "observedUsagePct": 59.29
+        },
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 86.47,
+          "observedN": 40,
+          "observedUsagePct": 15.81
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 84.79,
+          "observedN": 34,
+          "observedUsagePct": 13.44
+        },
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 86.71,
+          "observedN": 28,
+          "observedUsagePct": 11.07
+        }
+      ]
+    },
+    "pl_a5823fe2eb6bc135937f": {
+      "playerName": "Reymin Guduan",
+      "teamId": "toros",
+      "sourcePlayerId": 594056,
+      "totalObserved": 127,
+      "pitches": [
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 94.52,
+          "observedN": 63,
+          "observedUsagePct": 49.61
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 81.84,
+          "observedN": 57,
+          "observedUsagePct": 44.88
+        }
+      ]
+    },
+    "pl_c661f0ad587fe0aae054": {
+      "playerName": "Rodolfo Martinez",
+      "teamId": "toros",
+      "sourcePlayerId": 650869,
+      "totalObserved": 33,
+      "pitches": [
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 97.29,
+          "observedN": 24,
+          "observedUsagePct": 72.73
+        },
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 97.67,
+          "observedN": 7,
+          "observedUsagePct": 21.21
+        }
+      ]
+    },
+    "pl_29ee59ef50911c4e1753": {
+      "playerName": "Ronaldo Alesandro",
+      "teamId": "toros",
+      "sourcePlayerId": 682551,
+      "totalObserved": 130,
+      "pitches": [
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 93.74,
+          "observedN": 68,
+          "observedUsagePct": 52.31
+        },
+        {
+          "code": "CU",
+          "name": "Curva",
+          "meanMph": 79,
+          "observedN": 49,
+          "observedUsagePct": 37.69
+        },
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 94.22,
+          "observedN": 6,
+          "observedUsagePct": 4.62
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 81.18,
+          "observedN": 5,
+          "observedUsagePct": 3.85
+        }
+      ]
+    },
+    "pl_8685f688e5640fc5c720": {
+      "playerName": "Spencer Turnbull",
+      "teamId": "toros",
+      "sourcePlayerId": 605513,
+      "totalObserved": 155,
+      "pitches": [
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 82.62,
+          "observedN": 54,
+          "observedUsagePct": 34.84
+        },
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 91.88,
+          "observedN": 47,
+          "observedUsagePct": 30.32
+        },
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 90.88,
+          "observedN": 39,
+          "observedUsagePct": 25.16
+        },
+        {
+          "code": "CH",
+          "name": "Cambio de velocidad",
+          "meanMph": 83.76,
+          "observedN": 8,
+          "observedUsagePct": 5.16
+        },
+        {
+          "code": "CU",
+          "name": "Curva",
+          "meanMph": 75.87,
+          "observedN": 7,
+          "observedUsagePct": 4.52
+        }
+      ]
+    },
+    "pl_1efe1f1356cf3e269a97": {
+      "playerName": "Taylor Lehman",
+      "teamId": "toros",
+      "sourcePlayerId": 656647,
+      "totalObserved": 64,
+      "pitches": [
+        {
+          "code": "SL",
+          "name": "Slider",
+          "meanMph": 83.29,
+          "observedN": 35,
+          "observedUsagePct": 54.69
+        },
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 89.93,
+          "observedN": 20,
+          "observedUsagePct": 31.25
+        },
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 93.68,
+          "observedN": 5,
+          "observedUsagePct": 7.81
+        }
+      ]
+    },
+    "pl_93cd569a292924559168": {
+      "playerName": "Wilian Bormie",
+      "teamId": "toros",
+      "sourcePlayerId": 693781,
+      "totalObserved": 116,
+      "pitches": [
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 88.88,
+          "observedN": 48,
+          "observedUsagePct": 41.38
+        },
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 97.37,
+          "observedN": 34,
+          "observedUsagePct": 29.31
+        },
+        {
+          "code": "SI",
+          "name": "Sinker",
+          "meanMph": 97.57,
+          "observedN": 30,
+          "observedUsagePct": 25.86
+        }
+      ]
+    },
+    "pl_4d67a723f85333080052": {
+      "playerName": "Yaramil Hiraldo",
+      "teamId": "toros",
+      "sourcePlayerId": 682274,
+      "totalObserved": 44,
+      "pitches": [
+        {
+          "code": "FF",
+          "name": "Recta de cuatro costuras",
+          "meanMph": 93.09,
+          "observedN": 28,
+          "observedUsagePct": 63.64
+        },
+        {
+          "code": "FC",
+          "name": "Cutter",
+          "meanMph": 86.64,
+          "observedN": 10,
+          "observedUsagePct": 22.73
+        }
+      ]
+    }
+  }
+}

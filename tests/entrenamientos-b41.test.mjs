@@ -1,0 +1,62 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createCareer} from '../js/core/game-state.js';
+import {advanceCalendarSeason,careerForCalendarSeason} from '../js/league/calendar-seasons.js';
+import {editTrainingDay,trainingDays} from '../js/league/training-plan.js';
+import {validateState} from '../js/storage/validation.js';
+import {renderTraining} from '../js/ui/training-screen.js';
+
+const read=path=>JSON.parse(readFileSync(new URL('../data/'+path,import.meta.url),'utf8'));
+const catalog=read('catalogo_v6_base.json'),decisions=read('approved/decisiones_protegidas.json');
+const fresh=()=>createCareer({catalog,decisions,teamId:'licey',managerName:'Prueba de entrenamientos'});
+const team=career=>career.teams.team_licey;
+const validate=career=>validateState(career,{catalog,decisions});
+const activity=(career,date,value)=>editTrainingDay(career,date,{field:'activity',value});
+const intensity=(career,date,value)=>editTrainingDay(career,date,{field:'intensity',value});
+
+test('B4.1 incluye fechas de juego y de descanso con actividades independientes',()=>{
+  const base=fresh();
+  const days=trainingDays(base.universe.rosterCalendar,'team_licey');
+  assert.equal(days.filter(day=>day.game).length,50);
+  const [first]=days,off=days.find(day=>!day.game);
+  assert.equal(off.date,'2026-10-22');
+  let career=activity(base,off.date,'pitching');
+  assert.deepEqual(team(career).trainingPlan[off.date],{activity:'pitching',intensity:'moderate'});
+  career=intensity(career,off.date,'light');
+  career=activity(career,first.date,'rest');
+  assert.deepEqual(team(career).trainingPlan[first.date],{activity:'rest',intensity:null});
+  assert.throws(()=>intensity(career,first.date,'high'),/intensidad/);
+  assert.throws(()=>activity(career,'2026-10-19','batting'),/temporada actual/);
+  assert.throws(()=>activity(career,first.date,'other'),/actividad/);
+  assert.equal(activity(career,first.date,'rest'),career);
+  assert.ok(validate(career).ok);
+  const replaced=activity(career,first.date,'batting');
+  assert.equal(team(replaced).trainingPlan[first.date].intensity,'moderate');
+  const removed=activity(career,first.date,'');
+  assert.equal(team(removed).trainingPlan[first.date],undefined);
+  assert.equal(team(removed).trainingPlan[off.date].intensity,'light');
+  assert.deepEqual(career.players,base.players);
+  assert.equal(team(base).trainingPlan,undefined);
+});
+
+test('B4.1 abre guardados anteriores y conserva el plan archivado',()=>{
+  const base=fresh();
+  assert.ok(validate(base).ok);
+  const off='2026-10-22';
+  const planned=intensity(activity(base,off,'conditioning'),off,'high');
+  const restored=JSON.parse(JSON.stringify(planned));
+  assert.ok(validate(restored).ok);
+  const advanced=advanceCalendarSeason(restored,catalog.teams);
+  assert.equal(team(advanced).trainingPlan,undefined);
+  assert.ok(validate(advanced).ok);
+  const archive=careerForCalendarSeason(advanced,'2026–27');
+  assert.deepEqual(team(archive).trainingPlan,team(planned).trainingPlan);
+  const html=renderTraining({career:archive,viewedSeason:'2026–27'},String);
+  assert.match(html,/SOLO CONSULTA/);
+  assert.match(html,/training-intensity-2026-10-22[^>]+disabled/);
+  assert.doesNotMatch(html,/Guardar plan/);
+  const invalid=structuredClone(advanced);
+  invalid.universe.calendarArchive[0].teamTrainingPlans.team_licey[off].intensity='desconocida';
+  assert.ok(validate(invalid).errors.some(issue=>issue.code==='TRAINING_SESSION'));
+});

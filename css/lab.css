@@ -1,0 +1,31 @@
+.lab-hero{margin-bottom:18px}.lab-scoreboard{margin:16px 0 18px;background:linear-gradient(130deg,#122841,#16213a)}.lab-score-header{margin-bottom:12px}.lab-result{display:grid;grid-template-columns:minmax(0,1fr) 55px 22px 55px minmax(0,1fr);gap:8px;align-items:center;text-align:center;margin:15px 0 22px}.lab-result>div:first-child{text-align:left}.lab-result .lab-home{text-align:right}.lab-result strong{font-size:17px}.lab-result .lab-runs{font-size:40px;font-weight:900;color:#f4f8ff}.lab-vs{color:#6f88a6;font-size:23px}.lab-innings .table{min-width:620px}.lab-innings th,.lab-innings td{text-align:center!important;padding:8px}.lab-innings th:first-child,.lab-innings td:first-child{text-align:left!important}.lab-grid{grid-template-columns:1fr 1.2fr}.lab-diamond{width:250px;height:188px;position:relative;margin:8px auto 13px}.lab-diamond::before{content:'';position:absolute;width:116px;height:116px;border:2px solid #446b78;background:#1f6e4d20;top:33px;left:67px;transform:rotate(45deg)}.lab-base{position:absolute;z-index:1;width:87px;min-height:46px;background:#27334a;border:1px solid #55708d;display:flex;align-items:center;flex-direction:column;justify-content:center;font-size:12px;border-radius:8px;gap:2px}.lab-base small{font-size:8px;color:#d9fff0}.lab-base.occupied{background:#17604c;border-color:#60d5a7}.lab-base-second{left:82px;top:0}.lab-base-first{right:0;top:87px}.lab-base-third{left:0;top:87px}.lab-homeplate{position:absolute;top:171px;left:102px;font-size:10px;color:#98adca;font-weight:900}.lab-counts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.lab-counts>div{background:#1c2c43;border:1px solid #314760;border-radius:9px;text-align:center;padding:12px}.lab-counts strong{display:block;font-size:23px;margin-top:3px}.lab-buttons{gap:8px}.lab-buttons .button{font-size:12px;padding:10px 12px}.lab-bottom{margin-top:18px}.lab-event-list{max-height:370px;overflow:auto}.lab-event{padding:10px 1px;border-bottom:1px solid #2b415e;display:flex;gap:12px;align-items:flex-start;font-size:12px}.lab-event .micro{min-width:66px}.lab-event:last-child{border:0}@media(max-width:1100px){.lab-grid{grid-template-columns:1fr}}@media(max-width:650px){.lab-result{grid-template-columns:minmax(0,1fr) 32px 12px 32px minmax(0,1fr);gap:4px}.lab-result strong{font-size:12px}.lab-result .lab-runs{font-size:29px}.lab-scoreboard{padding:12px}.lab-diamond{max-width:100%}.lab-counts>div{padding:9px}}
+
+.lab-box-score{margin-top:18px}.lab-box-totals{margin:12px 0}.lab-stat-table{min-width:650px}.lab-stat-table th,.lab-stat-table td{white-space:nowrap;font-variant-numeric:tabular-nums;padding:8px 10px}.lab-stat-table th:first-child,.lab-stat-table td:first-child{text-align:left}.lab-subtitle{font-size:14px;margin:19px 0 10px}.lab-score-meta{padding:12px;background:#172941;border:1px solid #2b415e;border-radius:8px;font-size:12px;margin:14px 0}.lab-issues{font-size:13px;padding:8px 0}.lab-issues summary{cursor:pointer}.lab-season-demo{padding:14px 0 0;border-top:1px solid #2b415e;margin-top:16px}
+
+/* B2.5.3 — métricas visibles desde el principio y acceso directo al batazo demo. */
+.lab-batted-summary{margin:14px 0}.lab-batted-highlights{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:10px 0}.lab-batted-metric{background:rgba(12,25,45,.65);border:1px solid rgba(255,255,255,.12);border-radius:9px;padding:14px}.lab-batted-metric strong{display:block;font-size:clamp(24px,4vw,34px);line-height:1.3;margin-top:8px;font-variant-numeric:tabular-nums}.lab-batted-metric small{font-size:14px;color:var(--muted,#b5c5d9);font-weight:500}.lab-auto-contact{margin:10px 0;padding:12px;border:1px solid #526f93;border-radius:9px;background:rgba(19,39,69,.45)}.lab-auto-contact .button{width:100%;white-space:normal;text-align:center}
+
+/* B2.5.11 — gestión experimental del bullpen, controles distinguibles. */
+.lab-bullpen-panel{margin:14px 0;padding:14px;border:1px solid #446d8d;border-radius:10px;background:rgba(19,39,69,.4)}
+.lab-bullpen-panel .lab-subtitle{margin:2px 0 10px}.lab-bullpen-options{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.lab-bullpen-options .button{font-size:12px;white-space:normal;text-align:left}.lab-bullpen-toggle{display:flex;gap:10px;align-items:flex-start;line-height:1.5;font-size:13px;font-weight:650;margin:12px 0}.lab-bullpen-toggle input{margin-top:3px;width:16px;height:16px;accent-color:#60d5a7}
+
+/* B2.5.16 — Box score: orden inicial completo y cambios debajo de cada cupo. */
+.lab-box-score .lab-lineup-player{min-width:248px;display:flex;align-items:flex-start;gap:10px}
+.lab-lineup-slot{min-width:22px;color:#9db4d2;font-size:12px;font-weight:700;text-align:right;line-height:1.55}
+.lab-lineup-identity{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 9px;min-width:0;line-height:1.45}
+.lab-lineup-starter .lab-lineup-identity strong{font-weight:800;color:#f3f6ff}
+.lab-lineup-sub{font-size:0.96em;color:#d9e4f1}
+.lab-lineup-sub .lab-lineup-identity{padding-left:12px}
+.lab-lineup-labels{display:inline-flex;gap:5px;align-items:center;flex-wrap:wrap}
+.lab-lineup-mark{font-size:0.89em;line-height:1.35;padding:2px 6px;border-radius:4px;font-weight:650;white-space:nowrap}
+.lab-lineup-mark.out{color:#efb9b9;background:rgba(148,63,68,0.18)}
+.lab-lineup-mark.in{color:#a5ebd2;background:rgba(39,119,89,0.22)}
+.lab-lineup-sub td{background:rgba(25,53,72,0.25)}
+@media(max-width:650px){.lab-box-score .lab-lineup-player{min-width:215px;gap:7px}.lab-lineup-sub .lab-lineup-identity{padding-left:8px}}
+
+/* B2.5.16 — identificación visible y a prueba de confusión de caché. */
+.lab-box-verify{padding:11px 13px;margin:12px 0;background:rgba(17,66,76,.45);border:1px solid #4e9ea5;border-radius:8px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;color:#d8f7f7}
+.lab-box-verify strong{font-size:13px;letter-spacing:.02em}
+.lab-box-verify span{font-size:12px;color:#bcd6df}
+.lab-box-score .lab-box-position{width:1%;text-align:center}
+.lab-box-position abbr{color:#b7cbe4;font-size:12px;font-weight:750}

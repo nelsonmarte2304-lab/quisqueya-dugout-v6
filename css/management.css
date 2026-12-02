@@ -1,0 +1,27 @@
+.management-heading h2 { margin-bottom: 8px; }
+.management-season { margin: 0 0 16px; color: var(--muted); }
+.management-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(185px, 100%), 1fr));
+  gap: 10px;
+  margin: 0 0 15px;
+}
+.management-summary > div {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface2);
+}
+.management-summary dt { color: var(--muted); font-size: .87rem; }
+.management-summary dd {
+  margin: 4px 0 0;
+  overflow-wrap: anywhere;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+.management-summary dd:first-of-type { font-size: 1.15rem; }
+.management-summary .management-detail { font-size: .84rem; color: var(--muted); font-weight: 500; }
+.management-navigation { display: flex; flex-wrap: wrap; gap: 8px; }
+.management-navigation .button { text-align: left; }
+.management-heading .button-row { margin-top: 15px; }
+

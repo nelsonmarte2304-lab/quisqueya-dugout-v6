@@ -1,0 +1,34 @@
+.franchise-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 16px;
+}
+.franchise-card, .venue-heading { min-width: 0; }
+.franchise-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 0;
+}
+.franchise-card .section-title { margin-bottom: 5px; }
+.franchise-city { color: var(--muted); margin: 0; }
+.franchise-stadium { flex: 1; margin-block: 12px 16px; }
+.venue-heading, .franchise-staff { margin-block: 12px; }
+.venue-heading h2 { margin-bottom: 8px; }
+.venue-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr));
+  gap: 12px;
+  margin-block: 16px 4px;
+}
+.venue-details div {
+  padding: 10px 12px;
+  background: var(--surface2);
+  border-radius: 8px;
+}
+.venue-details dt { color: var(--muted); font-size: .86rem; }
+.venue-details dd { margin: 4px 0 0; font-weight: 700; overflow-wrap: anywhere; }
+.venue-details .stadium-link { color: var(--text); }
+.stadium-link { text-align: left; text-decoration: underline; text-underline-offset: .18em; }
+.stadium-shared { margin-top: 14px; }
+

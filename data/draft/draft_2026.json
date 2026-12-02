@@ -1,0 +1,1108 @@
+{
+  "year": 2026,
+  "rounds": 9,
+  "order": [
+    "licey",
+    "estrellas",
+    "escogido",
+    "gigantes",
+    "toros",
+    "aguilas"
+  ],
+  "transferredPicks": [
+    {
+      "round": 4,
+      "from": "gigantes",
+      "to": "escogido"
+    },
+    {
+      "round": 6,
+      "from": "toros",
+      "to": "aguilas"
+    },
+    {
+      "round": 9,
+      "from": "escogido",
+      "to": "aguilas"
+    }
+  ],
+  "sources": {
+    "rules": "https://lidom.com/sorteo-de-novatos/lidom-celebra-este-miercoles-el-draft-de-novatos-2026-94569.html",
+    "rounds": "https://lidom.com/sorteo-de-novatos/licey-buscara-su-tercer-primer-pick-del-sorteo-94645.html",
+    "officialTracker": "https://lidom.com/draft-tracker/",
+    "pool": "https://www.bengaleses.com/draft_lista.html"
+  },
+  "prospects": [
+    {
+      "id": 1,
+      "name": "Dailoui Abad",
+      "organization": "Dodgers",
+      "level": "LOW-A",
+      "position": "RHP",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 2,
+      "name": "Starlin Aguilar",
+      "organization": "Seattle",
+      "level": "LOW-A",
+      "position": "2B",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 3,
+      "name": "Luis Almeyda",
+      "organization": "Orioles",
+      "level": "LOW-A",
+      "position": "SS",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 4,
+      "name": "Erick Manuel Almonte",
+      "organization": "Frontier",
+      "level": "A+",
+      "position": "IF/OF",
+      "bateo": "Z",
+      "lanzamiento": "D",
+      "posicionesSecundarias": [
+        "SS",
+        "3B",
+        "1B",
+        "LF",
+        "CF",
+        "RF"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Hayden Álvarez",
+      "organization": "Angels",
+      "level": "A+",
+      "position": "OF",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": [
+        "CF",
+        "RF"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Edwin Amparo",
+      "organization": "Orioles",
+      "level": "A+",
+      "position": "SS",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 7,
+      "name": "César Aquino",
+      "organization": "Piratas",
+      "level": "A+",
+      "position": "RHP",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 8,
+      "name": "Nicandro Aybar",
+      "organization": "Tampa",
+      "level": "A+",
+      "position": "3B",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 9,
+      "name": "Eduardo Beltré",
+      "organization": "Twins",
+      "level": "LOW-A",
+      "position": "OF",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": [
+        "CF",
+        "RF"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Aiven Cabral",
+      "organization": "Atlanta",
+      "level": "A+",
+      "position": "RHP",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 11,
+      "name": "Heriberto Caraballo",
+      "organization": "Cardinals",
+      "level": "LOW-A",
+      "position": "C",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 12,
+      "name": "Carlos Caro",
+      "organization": "Piratas",
+      "level": "A+",
+      "position": "IF",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": [
+        "SS",
+        "3B",
+        "1B"
+      ]
+    },
+    {
+      "id": 13,
+      "name": "Samuel Carpio",
+      "organization": "Marlins",
+      "level": "LOW-A",
+      "position": "RHP",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 14,
+      "name": "Dereck Cerda",
+      "organization": "W. Sox",
+      "level": "A+",
+      "position": "OF",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": [
+        "CF",
+        "RF"
+      ]
+    },
+    {
+      "id": 15,
+      "name": "Junior Cerda",
+      "organization": "Frontier",
+      "level": "A+",
+      "position": "RHP",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 16,
+      "name": "Junior Ciprián",
+      "organization": "Arizona",
+      "level": "A+",
+      "position": "RHP",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 17,
+      "name": "Bawin David Colón",
+      "organization": "Verano Cibao",
+      "level": "23+",
+      "position": "RHP",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 18,
+      "name": "Félix Cotes",
+      "organization": "Tampa",
+      "level": "A+",
+      "position": "IF",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": [
+        "SS",
+        "3B",
+        "1B"
+      ]
+    },
+    {
+      "id": 19,
+      "name": "Anthony Cruz",
+      "organization": "Houston",
+      "level": "A+",
+      "position": "RHP",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 20,
+      "name": "Ronny Cruz",
+      "organization": "Washington",
+      "level": "A+",
+      "position": "SS",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 21,
+      "name": "César de Jesús",
+      "organization": "Tampa",
+      "level": "LOW-A",
+      "position": "LHP",
+      "bateo": "Z",
+      "lanzamiento": "Z",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 22,
+      "name": "Abdías de la Cruz",
+      "organization": "Arizona",
+      "level": "A+",
+      "position": "SS",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 23,
+      "name": "Juan de la Cruz",
+      "organization": "Marlins",
+      "level": "A+",
+      "position": "RHP",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 24,
+      "name": "Luis Reyson de la Cruz",
+      "organization": "Guardians",
+      "level": "A+",
+      "position": "IF",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": [
+        "SS",
+        "3B",
+        "1B"
+      ]
+    },
+    {
+      "id": 25,
+      "name": "Nicolás de la Cruz",
+      "organization": "Boston",
+      "level": "LOW-A",
+      "position": "LHP",
+      "bateo": "Z",
+      "lanzamiento": "Z",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 26,
+      "name": "Samil de la Rosa",
+      "organization": "Frontier",
+      "level": "A+",
+      "position": "IF",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": [
+        "SS",
+        "3B",
+        "1B"
+      ]
+    },
+    {
+      "id": 27,
+      "name": "Víctor Díaz",
+      "organization": "Frontier",
+      "level": "A+",
+      "position": "C/1B",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": [
+        "1B"
+      ]
+    },
+    {
+      "id": 28,
+      "name": "Romeli Espinosa",
+      "organization": "Phillies",
+      "level": "A+",
+      "position": "IF",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": [
+        "SS",
+        "3B",
+        "1B"
+      ]
+    },
+    {
+      "id": 29,
+      "name": "Geury Estévez",
+      "organization": "Verano Cibao",
+      "level": "23+",
+      "position": "IF",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": [
+        "SS",
+        "3B",
+        "1B"
+      ]
+    },
+    {
+      "id": 30,
+      "name": "Mauricio Estrella",
+      "organization": "Giants",
+      "level": "A+",
+      "position": "RHP",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 31,
+      "name": "Francisco Fajardo",
+      "organization": "Liga Verano",
+      "level": null,
+      "position": "IF",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": [
+        "SS",
+        "3B",
+        "1B"
+      ]
+    },
+    {
+      "id": 32,
+      "name": "Dauri Fernández",
+      "organization": "Guardians",
+      "level": "A+",
+      "position": "IF",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": [
+        "SS",
+        "3B",
+        "1B"
+      ]
+    },
+    {
+      "id": 33,
+      "name": "Eminen Flores",
+      "organization": "Toronto",
+      "level": "A+",
+      "position": "RHP",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 34,
+      "name": "Yonawill Florimón",
+      "organization": "Japón",
+      "level": "A+",
+      "position": "RHP",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 35,
+      "name": "Francisco Frías",
+      "organization": "Houston",
+      "level": "A+",
+      "position": "RHP",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 36,
+      "name": "Claudio Enrique Galvá",
+      "organization": "Frontier",
+      "level": "A+",
+      "position": "LHP",
+      "bateo": "Z",
+      "lanzamiento": "Z",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 37,
+      "name": "Jean Luis García",
+      "organization": "Verano Cibao",
+      "level": "23+",
+      "position": "RHP",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 38,
+      "name": "Pedro Luis García",
+      "organization": "Detroit",
+      "level": "LOW-A",
+      "position": "RHP",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 39,
+      "name": "Yendt Gómez",
+      "organization": "Detroit",
+      "level": "LOW-A",
+      "position": "RHP",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 40,
+      "name": "Jorge Luis González",
+      "organization": "Liga Japón",
+      "level": null,
+      "position": "RHP",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 41,
+      "name": "Luis Alberto Hernandez Jaquez",
+      "organization": "Liga Verano",
+      "level": null,
+      "position": "P",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 42,
+      "name": "Bernard José",
+      "organization": "San Diego",
+      "level": "A+",
+      "position": "RHP",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 43,
+      "name": "Jean Joseph",
+      "organization": "Toronto",
+      "level": "A+",
+      "position": "CF",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 44,
+      "name": "Gabriel Lara",
+      "organization": "Yankees",
+      "level": "A+",
+      "position": "OF",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": [
+        "CF",
+        "RF"
+      ]
+    },
+    {
+      "id": 45,
+      "name": "José Ledesma",
+      "organization": "Yankees",
+      "level": "A+",
+      "position": "LHP",
+      "bateo": "Z",
+      "lanzamiento": "Z",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 46,
+      "name": "Aneury Lora",
+      "organization": "Seattle",
+      "level": "LOW-A",
+      "position": "RHP",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 47,
+      "name": "Geuri Lubo",
+      "organization": "Cubs",
+      "level": "A+",
+      "position": "IF",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": [
+        "SS",
+        "3B",
+        "1B"
+      ]
+    },
+    {
+      "id": 48,
+      "name": "Waner Luciano",
+      "organization": "Houston",
+      "level": "LOW-A",
+      "position": "SS",
+      "bateo": "Z",
+      "lanzamiento": "D",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 49,
+      "name": "Juan Mateo",
+      "organization": "Atlanta",
+      "level": "LOW-A",
+      "position": "SS",
+      "bateo": "Z",
+      "lanzamiento": "D",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 50,
+      "name": "Aneudis Mejía",
+      "organization": "Texas",
+      "level": "LOW-A",
+      "position": "RHP",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 51,
+      "name": "José Mejía",
+      "organization": "Arizona",
+      "level": "A+",
+      "position": "2B",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 52,
+      "name": "Edwardo Melendez",
+      "organization": "Cubs",
+      "level": "A+",
+      "position": "RHP",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 53,
+      "name": "Teófilo Méndez",
+      "organization": "Arizona",
+      "level": "LOW-A",
+      "position": "RHP",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 54,
+      "name": "Jordarlin Mendoza",
+      "organization": "Yankees",
+      "level": "LOW-A",
+      "position": "RHP",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 55,
+      "name": "Jeffrey Mercedes",
+      "organization": "Guardians",
+      "level": "A+",
+      "position": "SS",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 56,
+      "name": "Julián Minaya",
+      "organization": "Atlantic Lea",
+      "level": "A+",
+      "position": "RHP",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 57,
+      "name": "Neurelin Montero",
+      "organization": "Texas",
+      "level": "A+",
+      "position": "C",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 58,
+      "name": "Eliseo Mota",
+      "organization": "Detroit",
+      "level": "A+",
+      "position": "RHP",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 59,
+      "name": "Luimy Muñóz",
+      "organization": "Texas",
+      "level": "A+",
+      "position": "RHP",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 60,
+      "name": "Jormy Nivar",
+      "organization": "Texas",
+      "level": "LOW-A",
+      "position": "RHP",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 61,
+      "name": "Fraynel Nova",
+      "organization": "Frontier",
+      "level": "A+",
+      "position": "RHP",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 62,
+      "name": "Abraham Junior Núñez",
+      "organization": "White Sox",
+      "level": "LOW-A",
+      "position": "OF",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": [
+        "CF",
+        "RF"
+      ]
+    },
+    {
+      "id": 63,
+      "name": "Emilio Obispo",
+      "organization": "Mets",
+      "level": "A+",
+      "position": "RHP",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 64,
+      "name": "Ronny Oliver",
+      "organization": "Japón",
+      "level": "A+",
+      "position": "RHP",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 65,
+      "name": "Estalin Ortiz",
+      "organization": "Lmb",
+      "level": "A+",
+      "position": "LHP",
+      "bateo": "Z",
+      "lanzamiento": "Z",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 66,
+      "name": "Yairo Padilla",
+      "organization": "Cardinals",
+      "level": "A+",
+      "position": "SS",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 67,
+      "name": "Elián Peña",
+      "organization": "Mets",
+      "level": "A+",
+      "position": "SS",
+      "bateo": "Z",
+      "lanzamiento": "D",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 68,
+      "name": "Yordalin Peña",
+      "organization": "Cardinals",
+      "level": "A+",
+      "position": "OF",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": [
+        "CF",
+        "RF"
+      ]
+    },
+    {
+      "id": 69,
+      "name": "Luis Peña Mamut",
+      "organization": "Verano Cibao",
+      "level": "23+",
+      "position": "RHP",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 70,
+      "name": "Darlin Pinales",
+      "organization": "Atletics",
+      "level": "A+",
+      "position": "RHP",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 71,
+      "name": "Christopher Pujols",
+      "organization": "Verano Cibao",
+      "level": "23+",
+      "position": "3B",
+      "bateo": "Z",
+      "lanzamiento": "D",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 72,
+      "name": "Germán Ramírez",
+      "organization": "Houston",
+      "level": "LOW-A",
+      "position": "SS",
+      "bateo": "Z",
+      "lanzamiento": "D",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 73,
+      "name": "Moisés Ramírez",
+      "organization": "Japón",
+      "level": "A+",
+      "position": "IF",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": [
+        "SS",
+        "3B",
+        "1B"
+      ]
+    },
+    {
+      "id": 74,
+      "name": "Dariel Ramón",
+      "organization": "Toronto",
+      "level": "A+",
+      "position": "IF",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": [
+        "SS",
+        "3B",
+        "1B"
+      ]
+    },
+    {
+      "id": 75,
+      "name": "Henry Ramos",
+      "organization": "Kansas City",
+      "level": "LOW-A",
+      "position": "OF",
+      "bateo": "Z",
+      "lanzamiento": "D",
+      "posicionesSecundarias": [
+        "CF",
+        "RF"
+      ]
+    },
+    {
+      "id": 76,
+      "name": "Luis Albert Reyes",
+      "organization": "Cubs",
+      "level": "LOW-A",
+      "position": "RHP",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 77,
+      "name": "Erick Reynoso",
+      "organization": "Arizona",
+      "level": "LOW-A",
+      "position": "RHP",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 78,
+      "name": "Kendy Richard",
+      "organization": "Atlanta",
+      "level": "LOW-A",
+      "position": "RHP",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 79,
+      "name": "Hansel Rincón",
+      "organization": "Yankees",
+      "level": "A+",
+      "position": "RHP",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 80,
+      "name": "Francis Rivera",
+      "organization": "Colorado",
+      "level": "A+",
+      "position": "RHP",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 81,
+      "name": "Jeremy Rodríguez",
+      "organization": "Mets",
+      "level": "LOW-A",
+      "position": "SS",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 82,
+      "name": "José M. Rodríguez",
+      "organization": "Yankees",
+      "level": "A+",
+      "position": "RHP",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 83,
+      "name": "Tyler Rodríguez",
+      "organization": "Milwaukee",
+      "level": "A+",
+      "position": "SS",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 84,
+      "name": "Mike Rosario",
+      "organization": "Atlantic Lea",
+      "level": "A+",
+      "position": "OF",
+      "bateo": "Z",
+      "lanzamiento": "Z",
+      "posicionesSecundarias": [
+        "CF",
+        "RF"
+      ]
+    },
+    {
+      "id": 85,
+      "name": "Wanner Rosario",
+      "organization": "Verano Cibao",
+      "level": "23+",
+      "position": "RHP",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 86,
+      "name": "Johan Sala",
+      "organization": "Verano Cibao",
+      "level": "23+",
+      "position": "CF",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 87,
+      "name": "Braulio Salas",
+      "organization": "Marlins",
+      "level": "A+",
+      "position": "RHP",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 88,
+      "name": "Michael Saturria",
+      "organization": "Frontier",
+      "level": "LOW-A",
+      "position": "RHP",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 89,
+      "name": "Miguel Ángel Simé Jr.",
+      "organization": "Washington",
+      "level": "A+",
+      "position": "RHP",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 90,
+      "name": "Ricardo Smith",
+      "organization": "Verano Cibao",
+      "level": "23+",
+      "position": "RHP",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 91,
+      "name": "Julián Tima",
+      "organization": "Japón",
+      "level": "A+",
+      "position": "IF",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": [
+        "SS",
+        "3B",
+        "1B"
+      ]
+    },
+    {
+      "id": 92,
+      "name": "Alexis Torres",
+      "organization": "Piratas",
+      "level": "A+",
+      "position": "RHP",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 93,
+      "name": "Sharlin Torres",
+      "organization": "Cincinnati",
+      "level": "A+",
+      "position": "RHP",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 94,
+      "name": "Franly Ureña",
+      "organization": "Toronto",
+      "level": "A+",
+      "position": "RHP",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 95,
+      "name": "Isaías Uribe",
+      "organization": "Piratas",
+      "level": "A+",
+      "position": "LHP",
+      "bateo": "Z",
+      "lanzamiento": "Z",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 96,
+      "name": "Anderson Vargas",
+      "organization": "Verano Cibao",
+      "level": "23+",
+      "position": "LHP",
+      "bateo": "Z",
+      "lanzamiento": "Z",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 97,
+      "name": "Fernando Vásquez",
+      "organization": "Giants",
+      "level": "LOW-A",
+      "position": "RHP",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 98,
+      "name": "Deivi Villafaña",
+      "organization": "Cincinnati",
+      "level": "A+",
+      "position": "RHP",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": []
+    },
+    {
+      "id": 99,
+      "name": "Wily Villar",
+      "organization": "Texas",
+      "level": "A+",
+      "position": "RHP",
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": []
+    }
+  ]
+}

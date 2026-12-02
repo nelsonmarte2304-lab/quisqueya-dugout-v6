@@ -1,0 +1,94 @@
+[
+  {
+    "name": "Estalin Ortiz",
+    "team": "licey",
+    "position": "P",
+    "id": 679215,
+    "links": [
+      "https://www.licey.com/conoce-a-estalin-ortiz-segundo-pick-del-licey-en-draft-de-novatos/",
+      "https://www.milb.com/player/estalin-ortiz-679215"
+    ]
+  },
+  {
+    "name": "Fernando Vasquez",
+    "team": "aguilas",
+    "position": "P",
+    "id": 694029,
+    "links": [
+      "https://aguilas.com.do/aguilas-cibaenas-seleccionan-7-lanzadores-y-4-jugadores-de-posicion-en-draft-2026/",
+      "https://www.milb.com/player/fernando-vasquez-694029"
+    ]
+  },
+  {
+    "name": "Kevin Valdez",
+    "team": "aguilas",
+    "position": "P",
+    "id": 703936,
+    "links": [
+      "https://aguilas.com.do/aguilas-cibaenas-firman-al-lanzador-kevin-valdez/",
+      "https://www.milb.com/player/kevin-valdez-703936"
+    ],
+    "pitches": [
+      "FF",
+      "SI",
+      "SL",
+      "CH",
+      "CU"
+    ]
+  },
+  {
+    "name": "Marino Santy",
+    "team": "aguilas",
+    "position": "P",
+    "id": 696091,
+    "links": [
+      "https://aguilas.com.do/aguilas-cibaenas-fortalecen-su-bullpen-con-el-zurdo-marino-santy/amp/",
+      "https://www.milb.com/player/marino-santy-696091"
+    ],
+    "pitches": [
+      "SL",
+      "CH",
+      "CU"
+    ],
+    "reportedMaxMph": 98
+  },
+  {
+    "name": "Engelth Urena",
+    "team": "gigantes",
+    "position": "C",
+    "id": 800246,
+    "links": [
+      "https://lidom.com/sorteo-de-novatos/gigantes-fortalecen-su-futuro-con-16-selecciones-71407.html",
+      "https://www.milb.com/player/engelth-urena-800246"
+    ]
+  },
+  {
+    "name": "Alex Ramírez",
+    "team": "estrellas",
+    "position": "OF",
+    "id": 691267,
+    "links": [
+      "https://www.milb.com/player/alex-ramirez-691267"
+    ]
+  },
+  {
+    "name": "Guillermo Rosario",
+    "team": "escogido",
+    "position": "C",
+    "id": 806518,
+    "links": [
+      "https://www.escogido.com/escogido-resalta-potencial-de-sus-jugadores-drafteados/",
+      "https://www.milb.com/player/guillermo-rosario-806518"
+    ]
+  },
+  {
+    "name": "Eduardo Rivera",
+    "team": "escogido",
+    "position": "P",
+    "id": 602993,
+    "links": [
+      "https://www.diablos.com.mx/jugador/eduardo-rivera-602993",
+      "https://www.escogido.com/wp-content/uploads/2024/12/BOLETIN-31-Escogido-BBC-SR-2024-25.pdf"
+    ]
+  }
+]

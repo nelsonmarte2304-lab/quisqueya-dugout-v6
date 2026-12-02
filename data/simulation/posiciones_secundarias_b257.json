@@ -1,0 +1,279 @@
+{
+  "schemaVersion": 1,
+  "kind": "B257_SIMULATION_ONLY_POSITION_REFERENCES",
+  "gameplayEnabled": false,
+  "source": {
+    "file": "data/legacy/rosters_iniciales_3_3.json",
+    "sha256": "b9678db07bf13cd5b23780e5c78a374a0cf79d009778450684bb6ce8c8ebea39",
+    "method": "Nombre normalizado y equipo idéntico, asociación única; secundaria índice 5 de la fila de bateador; sin revisión externa"
+  },
+  "knownLimits": [
+    "NO SON POSICIONES OFICIALES VERIFICADAS",
+    "SOLO SE USAN EN EXHIBICIONES NUEVAS",
+    "SIN CAMBIOS EN EL CATALOGO APROBADO"
+  ],
+  "linkedPlayers": 29,
+  "players": {
+    "pl_1d51c1393a89b44e135d": {
+      "name": "Emilio Bonifácio",
+      "teamId": "licey",
+      "secondaryPositions": [
+        "LF"
+      ],
+      "sourceClass": "V33_LEGACY_SECONDARY_UNVERIFIED",
+      "verified": false
+    },
+    "pl_ab816e627973bfcfe944": {
+      "name": "Francisco Mejía",
+      "teamId": "licey",
+      "secondaryPositions": [
+        "DH"
+      ],
+      "sourceClass": "V33_LEGACY_SECONDARY_UNVERIFIED",
+      "verified": false
+    },
+    "pl_3dd0439ed4eb5b69d2fe": {
+      "name": "Luis Barrera",
+      "teamId": "licey",
+      "secondaryPositions": [
+        "CF"
+      ],
+      "sourceClass": "V33_LEGACY_SECONDARY_UNVERIFIED",
+      "verified": false
+    },
+    "pl_6997b12d825ce64eb29e": {
+      "name": "Mel Rojas Jr.",
+      "teamId": "licey",
+      "secondaryPositions": [
+        "LF"
+      ],
+      "sourceClass": "V33_LEGACY_SECONDARY_UNVERIFIED",
+      "verified": false
+    },
+    "pl_16d29e5e8f11858c58b2": {
+      "name": "Miguel Andujar",
+      "teamId": "licey",
+      "secondaryPositions": [
+        "DH"
+      ],
+      "sourceClass": "V33_LEGACY_SECONDARY_UNVERIFIED",
+      "verified": false
+    },
+    "pl_37c32fffe863c659bfc0": {
+      "name": "Ramon Hernandez",
+      "teamId": "licey",
+      "secondaryPositions": [
+        "DH"
+      ],
+      "sourceClass": "V33_LEGACY_SECONDARY_UNVERIFIED",
+      "verified": false
+    },
+    "pl_9fb81e2ed4e46f1fcbab": {
+      "name": "Ronny Mauricio",
+      "teamId": "licey",
+      "secondaryPositions": [
+        "3B"
+      ],
+      "sourceClass": "V33_LEGACY_SECONDARY_UNVERIFIED",
+      "verified": false
+    },
+    "pl_a506e43518b7fe832133": {
+      "name": "Sergio Alcántara",
+      "teamId": "licey",
+      "secondaryPositions": [
+        "2B"
+      ],
+      "sourceClass": "V33_LEGACY_SECONDARY_UNVERIFIED",
+      "verified": false
+    },
+    "pl_3a53b7fd108c736fb8b4": {
+      "name": "Aderlin Rodríguez",
+      "teamId": "aguilas",
+      "secondaryPositions": [
+        "DH"
+      ],
+      "sourceClass": "V33_LEGACY_SECONDARY_UNVERIFIED",
+      "verified": false
+    },
+    "pl_cf16c0a52355a5e67677": {
+      "name": "Erik González",
+      "teamId": "escogido",
+      "secondaryPositions": [
+        "3B"
+      ],
+      "sourceClass": "V33_LEGACY_SECONDARY_UNVERIFIED",
+      "verified": false
+    },
+    "pl_5ef787b10b3c9995ace1": {
+      "name": "Franchy Cordero",
+      "teamId": "escogido",
+      "secondaryPositions": [
+        "1B"
+      ],
+      "sourceClass": "V33_LEGACY_SECONDARY_UNVERIFIED",
+      "verified": false
+    },
+    "pl_3b06059467a0a242622f": {
+      "name": "Junior Lake",
+      "teamId": "escogido",
+      "secondaryPositions": [
+        "LF"
+      ],
+      "sourceClass": "V33_LEGACY_SECONDARY_UNVERIFIED",
+      "verified": false
+    },
+    "pl_9e7f1b52b0df2d36d4ab": {
+      "name": "Sócrates Brito",
+      "teamId": "escogido",
+      "secondaryPositions": [
+        "RF"
+      ],
+      "sourceClass": "V33_LEGACY_SECONDARY_UNVERIFIED",
+      "verified": false
+    },
+    "pl_a4ec8f707c9fd6008eec": {
+      "name": "Yamaico Navarro",
+      "teamId": "escogido",
+      "secondaryPositions": [
+        "3B"
+      ],
+      "sourceClass": "V33_LEGACY_SECONDARY_UNVERIFIED",
+      "verified": false
+    },
+    "pl_6bbb4b9f322ba74dbe9c": {
+      "name": "Dairon Blanco",
+      "teamId": "estrellas",
+      "secondaryPositions": [
+        "LF"
+      ],
+      "sourceClass": "V33_LEGACY_SECONDARY_UNVERIFIED",
+      "verified": false
+    },
+    "pl_c77ac8a5a44c6af2833f": {
+      "name": "Euribiel Angeles",
+      "teamId": "estrellas",
+      "secondaryPositions": [
+        "2B"
+      ],
+      "sourceClass": "V33_LEGACY_SECONDARY_UNVERIFIED",
+      "verified": false
+    },
+    "pl_bc0dd24f9ea3449a992d": {
+      "name": "Magneuris Sierra",
+      "teamId": "estrellas",
+      "secondaryPositions": [
+        "LF"
+      ],
+      "sourceClass": "V33_LEGACY_SECONDARY_UNVERIFIED",
+      "verified": false
+    },
+    "pl_ae322ff1091a1e364383": {
+      "name": "Raimel Tapia",
+      "teamId": "estrellas",
+      "secondaryPositions": [
+        "CF"
+      ],
+      "sourceClass": "V33_LEGACY_SECONDARY_UNVERIFIED",
+      "verified": false
+    },
+    "pl_d70c26e5f1da1bcef3fc": {
+      "name": "Carlos Peguero",
+      "teamId": "gigantes",
+      "secondaryPositions": [
+        "DH"
+      ],
+      "sourceClass": "V33_LEGACY_SECONDARY_UNVERIFIED",
+      "verified": false
+    },
+    "pl_884593acf7485e129f39": {
+      "name": "Kelvin Gutiérrez",
+      "teamId": "gigantes",
+      "secondaryPositions": [
+        "1B"
+      ],
+      "sourceClass": "V33_LEGACY_SECONDARY_UNVERIFIED",
+      "verified": false
+    },
+    "pl_db8c0b26edb13e9142a7": {
+      "name": "Marcell Ozuna",
+      "teamId": "gigantes",
+      "secondaryPositions": [
+        "LF"
+      ],
+      "sourceClass": "V33_LEGACY_SECONDARY_UNVERIFIED",
+      "verified": false
+    },
+    "pl_3eb3201581337d89d98e": {
+      "name": "Noelvi Marte",
+      "teamId": "gigantes",
+      "secondaryPositions": [
+        "3B"
+      ],
+      "sourceClass": "V33_LEGACY_SECONDARY_UNVERIFIED",
+      "verified": false
+    },
+    "pl_c1bf2ff7bfa599aa44f3": {
+      "name": "Jesús Sánchez",
+      "teamId": "toros",
+      "secondaryPositions": [
+        "DH"
+      ],
+      "sourceClass": "V33_LEGACY_SECONDARY_UNVERIFIED",
+      "verified": false
+    },
+    "pl_88aa200a377499c02bca": {
+      "name": "Ronny Simon",
+      "teamId": "toros",
+      "secondaryPositions": [
+        "2B"
+      ],
+      "sourceClass": "V33_LEGACY_SECONDARY_UNVERIFIED",
+      "verified": false
+    },
+    "pl_cf2bce6b835f7a83445b": {
+      "name": "Yairo Muñoz",
+      "teamId": "toros",
+      "secondaryPositions": [
+        "2B"
+      ],
+      "sourceClass": "V33_LEGACY_SECONDARY_UNVERIFIED",
+      "verified": false
+    },
+    "pl_32aec73284d658ae3e50": {
+      "name": "Héctor Rodríguez",
+      "teamId": "escogido",
+      "secondaryPositions": [
+        "CF"
+      ],
+      "sourceClass": "V33_LEGACY_SECONDARY_UNVERIFIED",
+      "verified": false
+    },
+    "pl_b9f86865bf38599ad924": {
+      "name": "Robinson Canó",
+      "teamId": "estrellas",
+      "secondaryPositions": [
+        "DH"
+      ],
+      "sourceClass": "V33_LEGACY_SECONDARY_UNVERIFIED",
+      "verified": false
+    },
+    "pl_baf68900a574a9e50a06": {
+      "name": "Jose Siri",
+      "teamId": "gigantes",
+      "secondaryPositions": [
+        "RF"
+      ],
+      "sourceClass": "V33_LEGACY_SECONDARY_UNVERIFIED",
+      "verified": false
+    },
+    "pl_e563dcf26766a7f445ce": {
+      "name": "Jeimer Candelario",
+      "teamId": "toros",
+      "secondaryPositions": [
+        "1B"
+      ],
+      "sourceClass": "V33_LEGACY_SECONDARY_UNVERIFIED",
+      "verified": false
+    }
+  }
+}

@@ -1,0 +1,67 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createCareer} from '../js/core/game-state.js';
+import {completeCareerRosters} from '../js/league/automatic-rosters.js';
+import {advanceCalendarSeason,careerForCalendarSeason} from '../js/league/calendar-seasons.js';
+import {checkGamePreparation} from '../js/league/game-preparation.js';
+import {editInjuryPeriod,injuryForDay} from '../js/league/injuries.js';
+import {editDatedRoster,rosterForRound} from '../js/league/roster-planning.js';
+import {editCareerRoster} from '../js/league/rosters.js';
+import {editStartingPitcher} from '../js/league/starting-rotation.js';
+import {validateState} from '../js/storage/validation.js';
+import {renderRosters} from '../js/ui/roster-screen.js';
+
+const read=file=>JSON.parse(readFileSync(new URL('../data/'+file,import.meta.url),'utf8'));
+const catalog=read('catalogo_v6_base.json'),decisions=read('approved/decisiones_protegidas.json');
+const fresh=()=>createCareer({catalog,decisions,teamId:'licey',managerName:'Prueba de bajas'});
+const club=career=>career.teams[career.manager.currentTeamUid];
+const uid=player=>catalog.players.find(row=>row.name===player).playerUid;
+const valid=career=>validateState(career,{catalog,decisions});
+const include=(career,date,playerUid,list)=>editDatedRoster(career,[],date,{playerUid,list,included:true});
+
+test('B4.9 aplica la baja hasta el regreso y conserva una propuesta previa para corregirla',()=>{
+  let career=fresh();
+  const [start,returnGame]=career.universe.rosterCalendar;
+  const player=uid('Albert Abreu');
+  career=include(include(career,start.date,player,'weekly'),start.date,player,'daily');
+  career=editInjuryPeriod(career,player,start.date,returnGame.date);
+  const restored=JSON.parse(JSON.stringify(career));
+  assert.ok(valid(restored).ok);
+  assert.equal(injuryForDay(club(restored),player,start.date).returnDate,returnGame.date);
+  assert.equal(injuryForDay(club(restored),player,returnGame.date),undefined);
+  assert.ok(rosterForRound(club(restored),start).dailyRosterUids.includes(player));
+  assert.ok(checkGamePreparation(club(restored),restored.players,start).pending.some(issue=>issue.code==='DAILY_INJURED'));
+  assert.throws(()=>editStartingPitcher(restored,start.date,player),/de baja/);
+  const html=renderRosters({career:restored,rosterDate:start.date,store:true},String);
+  assert.match(html,/Quitar baja de Albert Abreu/);
+  assert.match(html,/Albert Abreu<\/button> <span class="tag warn">De baja/);
+  const removed=editDatedRoster(restored,[],start.date,{playerUid:player,list:'daily',included:false});
+  assert.throws(()=>include(removed,start.date,player,'daily'),/de baja/);
+  assert.ok(!rosterForRound(club(completeCareerRosters(removed,{date:start.date}).career),start).dailyRosterUids.includes(player));
+  const returned=include(include(removed,returnGame.date,player,'weekly'),returnGame.date,player,'daily');
+  assert.ok(rosterForRound(club(returned),returnGame).dailyRosterUids.includes(player));
+  assert.ok(!injuryForDay(club(editInjuryPeriod(restored,player,start.date,null)),player,start.date));
+});
+
+test('B4.9 filtra bajas al copiar, rechaza solapes y conserva las fechas al archivar',()=>{
+  let career=fresh();
+  const [start,second]=career.universe.rosterCalendar;
+  const player=uid('Albert Abreu');
+  const following=advanceCalendarSeason(career,catalog.teams).universe.rosterCalendar[0].date;
+  assert.throws(()=>editInjuryPeriod(career,player,start.date,'2026-11-31'),/regreso/);
+  career=editInjuryPeriod(career,player,start.date,following);
+  assert.throws(()=>editInjuryPeriod(career,player,second.date,following),/Ya hay/);
+  for(const list of ['weekly','daily'])career=editCareerRoster(career,{list,playerUid:player,included:true});
+  const copied=rosterForRound(club(editDatedRoster(career,[],start.date,null)),start);
+  assert.ok(copied.weeklyRosterUids.includes(player));
+  assert.ok(!copied.dailyRosterUids.includes(player));
+  const next=advanceCalendarSeason(career,catalog.teams);
+  assert.ok(valid(next).ok);
+  assert.ok(!injuryForDay(club(next),player,following));
+  const archived=careerForCalendarSeason(next,career.universe.seasonLabel);
+  assert.ok(injuryForDay(club(archived),player,start.date));
+  const tampered=structuredClone(next);
+  club(tampered).injuryPeriods.push({...club(tampered).injuryPeriods[0]});
+  assert.ok(valid(tampered).errors.some(issue=>issue.code==='INJURY_PERIODS'));
+});
