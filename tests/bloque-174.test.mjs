@@ -25,6 +25,7 @@ import { playerAgeInSeason } from '../js/league/player-ages.js';
 import { positionFamiliarity } from '../js/league/player-bt-positions.js';
 import { readTeamLogos, teamLogo, lidomLogo } from '../js/ui/team-logos.js';
 import { readMediaAvatars, renderMediaAvatar } from '../js/ui/media-avatar.js';
+import { readPlayerPhotos, renderPlayerAvatar } from '../js/ui/player-avatar.js';
 
 const read = p => JSON.parse(readFileSync(new URL('../data/' + p, import.meta.url), 'utf8'));
 const catalog = read('catalogo_v6_base.json');
@@ -162,4 +163,16 @@ test('B17.4 (6): Logos de equipos, LIDOM, medios y perfiles de X vienen precarga
     assert.ok(readFileSync(new URL('../' + rel, import.meta.url)).length > 0, `Archivo faltante: ${rel}`);
   }
   assert.match(renderMediaAvatar('x_licey', avatars, s => s, { teamLogos: logos }), /<img src="\.\/assets\/logos\/team_licey\.jpg"/);
+});
+
+test('B17.4 (7): Fotos reales de jugadores precargadas desde ESPN con respaldo SVG', () => {
+  const photos = readPlayerPhotos();
+  const keys = Object.keys(photos);
+  assert.ok(keys.length >= 200, `Se esperaban >=200 fotos de jugadores, hay ${keys.length}`);
+  const sample = catalog.players.find(p => photos[p.playerUid]);
+  assert.ok(sample);
+  const rel = photos[sample.playerUid].replace('./', '');
+  assert.ok(readFileSync(new URL('../' + rel, import.meta.url)).length > 3000);
+  const html = renderPlayerAvatar({ player: sample, photos });
+  assert.match(html, /class="player-avatar-img"/);
 });

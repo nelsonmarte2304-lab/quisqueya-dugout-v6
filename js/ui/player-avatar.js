@@ -1,6 +1,8 @@
+import {DEFAULT_PLAYER_PHOTOS} from './player-photos-data.js';
+
 const storageKey = 'quisqueya.player-photos.v1';
 const imageTypes = ['image/png', 'image/jpeg', 'image/webp'];
-const photoDataPattern = /^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+/]+={0,2}$/;
+const photoDataPattern = /^(?:data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+/]+={0,2}|\.\/assets\/players\/[a-z0-9_.-]+\.(png|jpg|jpeg|webp))$/;
 
 const TEAM_COLORS = Object.freeze({
   team_licey: { primary: '#1d4ed8', cap: '#0f2f7f', trim: '#93c5fd', short: 'L' },
@@ -29,7 +31,7 @@ function hashSeed(text){
   return (h >>> 0) || 1;
 }
 
-export function readPlayerPhotos(){
+function readStoredPlayerPhotos(){
   try{
     const data = JSON.parse(globalThis.window?.localStorage.getItem(storageKey) ?? '{}');
     return Object.fromEntries(Object.entries(data).filter(([key, value]) =>
@@ -38,6 +40,10 @@ export function readPlayerPhotos(){
   }catch{
     return {};
   }
+}
+
+export function readPlayerPhotos(){
+  return { ...DEFAULT_PLAYER_PHOTOS, ...readStoredPlayerPhotos() };
 }
 
 export async function loadPlayerPhoto(file){
@@ -60,7 +66,7 @@ export async function loadPlayerPhoto(file){
 }
 
 export function setPlayerPhoto(playerUid, data){
-  const photos = readPlayerPhotos();
+  const photos = readStoredPlayerPhotos();
   if(data === null) delete photos[playerUid];
   else photos[playerUid] = data;
   try{
@@ -68,7 +74,7 @@ export function setPlayerPhoto(playerUid, data){
   }catch{
     throw Error('Espacio de almacenamiento del navegador lleno. Elimina alguna foto anterior antes de subir una nueva.');
   }
-  return photos;
+  return { ...DEFAULT_PLAYER_PHOTOS, ...photos };
 }
 
 export function extractMlbId(player){
@@ -125,7 +131,7 @@ export function generatePlayerSvgAvatar(player, teamUid = '', { extraClass = '' 
 export function renderPlayerAvatar({ player, teamUid = '', photos = {}, size = 'md', extraSvgClass = '' } = {}, esc = x => String(x ?? '')){
   const uid = player?.playerUid ?? '';
   const name = player?.name ?? 'Pelotero';
-  const customUrl = photos?.[uid] ?? (typeof player?.customPhotoUrl === 'string' ? player.customPhotoUrl : '');
+  const customUrl = photos?.[uid] ?? DEFAULT_PLAYER_PHOTOS[uid] ?? (typeof player?.customPhotoUrl === 'string' ? player.customPhotoUrl : '');
 
   if(customUrl){
     return `<div class="player-avatar size-${size}" data-avatar-tier="custom">
