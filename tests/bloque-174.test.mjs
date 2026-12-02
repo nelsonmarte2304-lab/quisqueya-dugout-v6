@@ -23,6 +23,8 @@ import { renderFmMonthCalendar } from '../js/ui/fm-calendar-bar.js';
 import { renderPlayerSettings } from '../js/ui/player-settings-screen.js';
 import { playerAgeInSeason } from '../js/league/player-ages.js';
 import { positionFamiliarity } from '../js/league/player-bt-positions.js';
+import { readTeamLogos, teamLogo, lidomLogo } from '../js/ui/team-logos.js';
+import { readMediaAvatars, renderMediaAvatar } from '../js/ui/media-avatar.js';
 
 const read = p => JSON.parse(readFileSync(new URL('../data/' + p, import.meta.url), 'utf8'));
 const catalog = read('catalogo_v6_base.json');
@@ -141,4 +143,23 @@ test('B17.4 (5): Todos los jugadores de posición están cubiertos en PLAYER_BT_
   assert.equal(positionFamiliarity('pl_5416880c721a62bbcdaa', 'C').tier, 'PRIMARY');
   assert.equal(positionFamiliarity('pl_9de89e145a6e55498269', '3B').tier, 'SECONDARY');
   assert.equal(positionFamiliarity('pl_32aec73284d658ae3e50', 'RF').tier, 'PRIMARY');
+});
+
+test('B17.4 (6): Logos de equipos, LIDOM, medios y perfiles de X vienen precargados en assets', () => {
+  const logos = readTeamLogos();
+  for(const key of ['team_licey','team_aguilas','team_escogido','team_estrellas','team_gigantes','team_toros','lidom_logo']){
+    assert.ok(logos[key], `Falta logo predeterminado: ${key}`);
+    const rel = logos[key].replace('./', '');
+    assert.ok(readFileSync(new URL('../' + rel, import.meta.url)).length > 0, `Archivo faltante: ${rel}`);
+  }
+  assert.match(teamLogo(logos, 'team_licey'), /<img class="team-logo" src="\.\/assets\/logos\/team_licey\.jpg"/);
+  assert.match(lidomLogo(logos), /<img class="lidom-logo/);
+
+  const avatars = readMediaAvatars();
+  for(const key of ['cdn_deportes','listin_diario','luichy_sanchez','enrique_rojas','winter_ball_data']){
+    assert.ok(avatars[key], `Falta avatar predeterminado: ${key}`);
+    const rel = avatars[key].replace('./', '');
+    assert.ok(readFileSync(new URL('../' + rel, import.meta.url)).length > 0, `Archivo faltante: ${rel}`);
+  }
+  assert.match(renderMediaAvatar('x_licey', avatars, s => s, { teamLogos: logos }), /<img src="\.\/assets\/logos\/team_licey\.jpg"/);
 });

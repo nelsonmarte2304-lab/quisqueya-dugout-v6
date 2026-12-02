@@ -2,9 +2,33 @@ import {DOMINICAN_MEDIA_OUTLETS,LIDOM_X_PROFILES,mediaOutletById,mediaOutletByNa
 
 const STORAGE_KEY = 'quisqueya.media-avatars.v1';
 const IMAGE_TYPES = ['image/png', 'image/jpeg', 'image/webp'];
-const DATA_URL_RE = /^data:image\/(webp|png);base64,[A-Za-z0-9+/]+={0,2}$/;
+const DATA_URL_RE = /^(?:data:image\/(webp|png);base64,[A-Za-z0-9+/]+={0,2}|\.\/assets\/(?:logos|media)\/[a-z0-9_.-]+\.(png|jpg|jpeg|webp))$/;
 
-export function readMediaAvatars(){
+const DEFAULT_MEDIA_AVATARS = Object.freeze({
+  cdn_deportes: './assets/media/cdn_deportes.png',
+  diario_libre: './assets/media/diario_libre.png',
+  el_nuevo_diario: './assets/media/el_nuevo_diario.jpg',
+  espn_deportes: './assets/media/espn_deportes.png',
+  listin_diario: './assets/media/listin_diario.jpg',
+  periodico_hoy: './assets/media/periodico_hoy.jpg',
+  pio_deportes: './assets/media/pio_deportes.png',
+  z101_digital: './assets/media/z101_digital.jpg',
+  antonio_puesan: './assets/media/antonio_puesan.jpg',
+  el_fanatico_rd: './assets/media/el_fanatico_rd.jpg',
+  enrique_rojas: './assets/media/enrique_rojas.jpg',
+  junior_matrille: './assets/media/junior_matrille.jpg',
+  luichy_sanchez: './assets/media/luichy_sanchez.jpeg',
+  mike_deportes: './assets/media/mike_deportes.jpg',
+  orlando_mendez: './assets/media/orlando_mendez.jpg',
+  sussy_jimenez: './assets/media/sussy_jimenez.jpg',
+  tenchy_rod: './assets/media/tenchy_rod.jpg',
+  vian_araujo: './assets/media/vian_araujo.jpg',
+  vic_baez: './assets/media/vic_baez.jpg',
+  william_aish: './assets/media/william_aish.jpg',
+  winter_ball_data: './assets/media/winter_ball_data.jpg'
+});
+
+function readStoredMediaAvatars(){
   try{
     const raw = JSON.parse(globalThis.window?.localStorage?.getItem(STORAGE_KEY) ?? '{}');
     if(!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
@@ -16,8 +40,12 @@ export function readMediaAvatars(){
   }
 }
 
+export function readMediaAvatars(){
+  return { ...DEFAULT_MEDIA_AVATARS, ...readStoredMediaAvatars() };
+}
+
 export function setMediaAvatar(entityId, dataUrl){
-  const avatars = readMediaAvatars();
+  const avatars = readStoredMediaAvatars();
   if(dataUrl === null) delete avatars[entityId];
   else avatars[entityId] = dataUrl;
   try{
@@ -25,7 +53,7 @@ export function setMediaAvatar(entityId, dataUrl){
   }catch{
     throw Error('Espacio de almacenamiento del navegador lleno. Elimina alguna imagen o avatar anterior antes de subir uno nuevo.');
   }
-  return avatars;
+  return { ...DEFAULT_MEDIA_AVATARS, ...avatars };
 }
 
 export async function loadMediaAvatar(file){

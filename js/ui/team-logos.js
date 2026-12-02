@@ -1,6 +1,16 @@
 const storageKey='quisqueya.team-logos.v1';
 const imageTypes=['image/png','image/jpeg','image/webp'];
-const logoUrl=/^data:image\/(webp|png);base64,[A-Za-z0-9+/]+={0,2}$/;
+const logoUrl=/^(?:data:image\/(webp|png);base64,[A-Za-z0-9+/]+={0,2}|\.\/assets\/logos\/[a-z0-9_.-]+\.(png|jpg|jpeg|webp))$/;
+
+const DEFAULT_TEAM_LOGOS=Object.freeze({
+  team_aguilas:'./assets/logos/team_aguilas.png',
+  team_escogido:'./assets/logos/team_escogido.png',
+  team_estrellas:'./assets/logos/team_estrellas.png',
+  team_gigantes:'./assets/logos/team_gigantes.png',
+  team_licey:'./assets/logos/team_licey.jpg',
+  team_toros:'./assets/logos/team_toros.png',
+  lidom_logo:'./assets/logos/lidom_logo.jpg'
+});
 
 const TEAM_CRESTS={
   team_licey:{id:'licey',short:'LIC'},
@@ -11,12 +21,16 @@ const TEAM_CRESTS={
   team_toros:{id:'toros',short:'TOR'}
 };
 
-export function readTeamLogos(){
+function readStoredTeamLogos(){
   try{
     const data=JSON.parse(globalThis.window?.localStorage.getItem(storageKey)??'{}');
     return Object.fromEntries(Object.entries(data).filter(([key,value])=>
       /^(team_[a-z]+|lidom_logo)$/.test(key)&&typeof value==='string'&&logoUrl.test(value)));
   }catch{return {};}
+}
+
+export function readTeamLogos(){
+  return {...DEFAULT_TEAM_LOGOS,...readStoredTeamLogos()};
 }
 
 export async function loadTeamLogo(file){
@@ -36,7 +50,7 @@ export async function loadTeamLogo(file){
 }
 
 export function setTeamLogo(teamUid,data){
-  const logos=readTeamLogos();
+  const logos=readStoredTeamLogos();
   if(data===null)delete logos[teamUid];
   else logos[teamUid]=data;
   try{
@@ -44,7 +58,7 @@ export function setTeamLogo(teamUid,data){
   }catch{
     throw Error('Espacio de almacenamiento del navegador lleno. Elimina algún logo anterior antes de subir uno nuevo.');
   }
-  return logos;
+  return {...DEFAULT_TEAM_LOGOS,...logos};
 }
 
 export function teamLogo(logos,teamUid){
