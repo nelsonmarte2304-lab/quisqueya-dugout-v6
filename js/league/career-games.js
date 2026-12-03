@@ -21,7 +21,8 @@ import {inheritDailyRosterForDate} from './daily-roster-sticky.js';
 import {checkGamePreparation} from './game-preparation.js';
 import {suggestStartingPitcher} from './starter-proposal.js';
 import {careerPitcherRole} from './career-pitcher-roles.js';
-import {editStartingPitcher} from './starting-rotation.js';
+import {editStartingPitcher,hasShortStarterRest,starterRest} from './starting-rotation.js';
+import {HIGH_FATIGUE,careerPitchingStamina,careerPitchingWorkload,pitchingFatigue} from './pitching-workload.js';
 import {editDatedRoster,rosterForRound} from './roster-planning.js';
 import {careerStealDecisions,careerStealOptions,chooseCareerSteal,validCareerBaserunning} from './career-baserunning.js';
 import {careerPitcherCondition,careerPitchingStaff,careerReliefOptions,careerThreeBatterStatus,changeCareerPitcher,openCareerBullpens,selectBullpenRelieverByRole,validCareerPitching} from './career-bullpen.js';
@@ -31,7 +32,7 @@ import {teamForRosterDate,usesReentryRoster} from './reentry-membership.js';
 import {buildMatchMoraleMap} from './player-morale.js';
 import {playerMedicalStatus} from './medical-engine.js';
 import {injuryForDay} from './injuries.js';
-import {advanceRotationAfterGame,getStartingRotation} from './pitching-manager.js';
+import {advanceRotationAfterGame,getStartingRotation,pitcherRealtimeStamina} from './pitching-manager.js';
 import {syncPitcherEnergyState} from './pitcher-energy.js';
 import {readTacticalInstructionsForDate} from './bench-coach.js';
 import {umpireCrewForMatch} from './umpires.js';
@@ -110,18 +111,46 @@ function prepareTeam(career,teamUid,fixture,reviewByUid,alreadyPlayed){
       candidatePlayerUids:before.candidatePlayerUids.filter(uid=>!alreadyPlayed.has(uid))}}};
   }
   const assigned=plan.teams[teamUid].rosterPlan?.startingPitchers?.[date];
-  if(teamUid!==career.manager.currentTeamUid&&careerPitcherRole(assigned)==='CP')
-    plan=editStartingPitcher(plan,date,null);
+  if(teamUid!==career.manager.currentTeamUid&&assigned){
+    const aiTeam=plan.teams[teamUid];
+    const aiStamina=pitcherRealtimeStamina(plan,aiTeam,assigned,date);
+    const aiWorkload=careerPitchingWorkload(plan,aiTeam,date);
+    const aiArrival=pitchingFatigue(aiWorkload,date,assigned,day=>careerPitchingStamina(plan,plan.players[assigned],day)).arrival;
+    const shortRest=hasShortStarterRest(starterRest(aiTeam.rosterPlan?.startingPitchers??{},date,assigned));
+    if(careerPitcherRole(assigned)==='CP'||aiArrival>=HIGH_FATIGUE||(aiStamina?.pct??100)<72||shortRest){
+      plan=editStartingPitcher(plan,date,null);
+    }
+  }
   const before=plan.teams[teamUid];
   const automatic=!checkGamePreparation(before,plan.players,fixture,reviewByUid,plan).ready;
   if(automatic){
-    // Si la franquicia definió su diario o tiene uno previo, heredamos quirúrgicamente sin borrar bateadores.
+    // Si la franquicia definió su diario o tiene uno previo, heredamos quirúrgicamente y limpiamos lesionados.
     if(!Object.hasOwn(before.rosterPlan?.daily??{},date)){
       if(teamUid===career.manager.currentTeamUid){
         plan=inheritDailyRosterForDate(plan,date,{teamUid,reviewByUid}).career;
       }else{
         plan=completeCareerRosters(plan,{date,reviewByUid}).career;
       }
+    }
+    const curCheck=plan.teams[teamUid];
+    const curDaily=curCheck.rosterPlan?.daily?.[date]??[];
+    const cleanDaily=curDaily.filter(uid=>!injuryForDay(curCheck,uid,date,plan));
+    if(cleanDaily.length!==curDaily.length){
+      const curSp=curCheck.rosterPlan?.startingPitchers?.[date];
+      const nextSps={...(curCheck.rosterPlan?.startingPitchers??{})};
+      if(curSp&&injuryForDay(curCheck,curSp,date,plan))delete nextSps[date];
+      const curLu=curCheck.rosterPlan?.battingLineups?.[date];
+      const nextLus={...(curCheck.rosterPlan?.battingLineups??{})};
+      if(Array.isArray(curLu)){
+        nextLus[date]=curLu.map(s=>s?.playerUid&&injuryForDay(curCheck,s.playerUid,date,plan)?{...s,playerUid:null}:s);
+      }
+      plan={...plan,teams:{...plan.teams,[teamUid]:{...curCheck,rosterPlan:{
+        ...curCheck.rosterPlan,
+        daily:{...(curCheck.rosterPlan?.daily??{}),[date]:cleanDaily},
+        startingPitchers:nextSps,
+        battingLineups:nextLus
+      }}}};
+      plan=completeCareerRosters(plan,{date,reviewByUid}).career;
     }
     if(teamUid===career.manager.currentTeamUid&&Array.isArray(plan.teams[teamUid].generalLineup)&&plan.teams[teamUid].generalLineup.length===9
       &&battingLineupForDate(plan.teams[teamUid],date).every(s=>!s.playerUid)){
@@ -137,10 +166,19 @@ function prepareTeam(career,teamUid,fixture,reviewByUid,alreadyPlayed){
       }
     }
     plan=editBattingLineup(plan,date,{type:'fill',useCareerRatings:true});
-    const rotFirst=plan.teams[teamUid].startingRotationUids?.[0]??getStartingRotation(plan,teamUid,date).rotationUids[0];
-    const dailySet=new Set(plan.teams[teamUid].rosterPlan?.daily?.[date]??[]);
-    const rotEligible=rotFirst&&dailySet.has(rotFirst)&&!injuryForDay(plan.teams[teamUid],rotFirst,date,plan);
-    const suggestion=rotEligible?{playerUid:rotFirst}:suggestStartingPitcher(plan,date);
+    const curAiTeam=plan.teams[teamUid];
+    const rotList=getStartingRotation(plan,teamUid,date).rotationUids;
+    const dailySet=new Set(curAiTeam.rosterPlan?.daily?.[date]??[]);
+    const aiWorkload=careerPitchingWorkload(plan,curAiTeam,date);
+    const startersMap=curAiTeam.rosterPlan?.startingPitchers??{};
+    const restedRotStarter=rotList.find(spUid=>{
+      if(!spUid||!dailySet.has(spUid)||injuryForDay(curAiTeam,spUid,date,plan))return false;
+      if(hasShortStarterRest(starterRest(startersMap,date,spUid)))return false;
+      const arr=pitchingFatigue(aiWorkload,date,spUid,day=>careerPitchingStamina(plan,plan.players[spUid],day)).arrival;
+      const pct=pitcherRealtimeStamina(plan,curAiTeam,spUid,date)?.pct??100;
+      return arr<HIGH_FATIGUE&&pct>=72;
+    });
+    const suggestion=restedRotStarter?{playerUid:restedRotStarter}:suggestStartingPitcher(plan,date);
     if(suggestion)plan=editStartingPitcher(plan,date,suggestion.playerUid);
   }
   const team=teamForRosterDate(plan,plan.teams[teamUid],fixture);
@@ -542,9 +580,15 @@ export function createCareerGameSession(career,{fixture,clubs,resumeState=null})
       else if(type==='pitch-around'&&ownInField())
         return this.advance('turn',{careerDefense:'PITCH_AROUND',manageOwnBullpen:false});
       else if(type==='steal'&&ownAtBat()){
+        const {half:preHalf,inning:preInning}=state;
         const outcome=chooseCareerSteal(state,value,((Math.imul(manualRunnerSeed,1664525)+1013904223)>>>0)/4294967296);
         state=applyMatchAction(state,{type:'RUNNER_EVENT',outcome,careerDecision:'MANUAL'});
         manualRunnerSeed=(Math.imul(manualRunnerSeed,1664525)+1013904223)>>>0;
+        if(state.status==='IN_PROGRESS'&&state.half===preHalf&&state.inning===preInning){
+          state=autoStepB2510(state,{manageManager:false});
+          const addedAbs=state.events.slice(beforeLen).findLast(ev=>ev.type==='ABS_CHALLENGE_RESOLVED');
+          if(addedAbs)lastAbsAnimation=addedAbs;
+        }
       }else if(type==='defensive-swap'&&ownSide){
         const next=state.status==='PRE_GAME'?applyMatchAction(state,{type:'START_MATCH'}):state;
         const {roleA,roleB}=value??{};
@@ -566,7 +610,7 @@ export function createCareerGameSession(career,{fixture,clubs,resumeState=null})
     advance(scope,{approach,target,pitchType='AUTO',manageOwnBullpen=true,manageOwnSteals=true,careerCall,careerDefense}={}){
       if(!['pitch','play','turn','half','inning','finish'].includes(scope))throw Error('Selecciona cómo avanzar el partido.');
       const {half,inning}=state;
-      if(scope!=='finish')lastAbsAnimation=null;
+      lastAbsAnimation=null;
       if(scope==='pitch'&&pitchType!=='AUTO'&&(!ownInField()||!pitches().includes(pitchType)))
         throw Error('Ese lanzamiento no está disponible.');
       while(!result){
@@ -586,8 +630,17 @@ export function createCareerGameSession(career,{fixture,clubs,resumeState=null})
             careerCall,careerDefense,
             ...(currentWarmupEffect?{warmupEffect:currentWarmupEffect}:{})
           };
-          state=outcome?applyMatchAction(state,{type:'RUNNER_EVENT',outcome}):autoStepB2510(state,stepOpts);
-          const addedAbs=state.events.slice(stepStartLen).findLast(ev=>ev.type==='ABS_CHALLENGE_RESOLVED');
+          if(outcome){
+            const {half:preHalf,inning:preInning}=state;
+            state=applyMatchAction(state,{type:'RUNNER_EVENT',outcome});
+            if(state.status==='IN_PROGRESS'&&state.half===preHalf&&state.inning===preInning
+              &&(outcome.startsWith('STEAL_')||outcome.startsWith('CAUGHT_STEALING_'))){
+              state=autoStepB2510(state,{manageManager:false});
+            }
+          }else{
+            state=autoStepB2510(state,stepOpts);
+          }
+          const addedAbs=scope!=='finish'?state.events.slice(stepStartLen).findLast(ev=>ev.type==='ABS_CHALLENGE_RESOLVED'):null;
           if(addedAbs)lastAbsAnimation=addedAbs;
         }
         syncWarmupEvents(stepStartLen);

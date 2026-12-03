@@ -11,14 +11,57 @@ import {
   teamRecentStreak
 } from './player-morale.js';
 import {readPressState} from './press-center.js';
+import {POSTGAME_QUESTION_BANK, formatBankQuestion} from './postgame-question-bank.js';
 import {generateSocialPostsForEvent} from './social-feed.js';
 import {tradePlayerOvr} from './trade-evaluation.js';
 
 export const POSTGAME_REPORTER_IDS = Object.freeze([
   'luichy_sanchez',
   'william_aish',
-  'sussy_jimenez'
+  'sussy_jimenez',
+  'enrique_rojas',
+  'tenchy_rod',
+  'antonio_puesan',
+  'vian_araujo',
+  'junior_matrille',
+  'orlando_mendez'
 ]);
+
+function pressHash(str){
+  let h = 2166136261;
+  const s = String(str ?? '');
+  for(let i = 0; i < s.length; i++){
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+function detectKeyInning(match, userSide){
+  let ownInn = [];
+  let oppInn = [];
+  const oppSide = userSide === 'home' ? 'away' : 'home';
+  try{
+    const box = buildBoxScore(match);
+    ownInn = box.innings?.[userSide] ?? [];
+    oppInn = box.innings?.[oppSide] ?? [];
+  }catch{
+    const total = Math.max(9, match.inning ?? 9);
+    ownInn = Array(total).fill(0);
+    oppInn = Array(total).fill(0);
+  }
+  let bestInning = 7;
+  let bestRuns = 0;
+  const len = Math.max(ownInn.length, oppInn.length, 9);
+  for(let i = 0; i < len; i++){
+    const r = Math.max(ownInn[i] ?? 0, oppInn[i] ?? 0);
+    if(r > bestRuns){
+      bestRuns = r;
+      bestInning = i + 1;
+    }
+  }
+  return { inning: bestInning, runs: bestRuns };
+}
 
 function clampPulse(val){
   return Math.max(0, Math.min(100, Math.round(val)));
@@ -324,14 +367,41 @@ export function detectPostGamePressTrigger(career, completedGame, { stage = 'reg
   const benchedStar = detectBenchedHealthyStar(career, match, userSide, gameDate);
   const streak = teamRecentStreak(career, ownUid);
   const rivalry = rivalryLabel(ownUid, oppUid);
+  const keyInn = detectKeyInning(match, userSide);
   const isFinal = stage === 'final-series-title' || stage === 'final' || String(completedGame.gameId ?? '').startsWith('serie-final-');
+  const seed = pressHash(`${career.careerUid ?? ''}:${completedGame.gameId ?? ''}:${gameDate}:${ownRuns}:${oppRuns}`);
+
+  const ctx = {
+    managerName,
+    ownName: ownTeam?.name ?? ownUid,
+    ownShort: ownTeam?.short ?? ownUid,
+    oppName: oppTeam?.name ?? oppUid,
+    oppShort: oppTeam?.short ?? oppUid,
+    ownRuns,
+    oppRuns,
+    won,
+    keyInningLabel: keyInn.inning,
+    keyInningRuns: Math.max(1, keyInn.runs),
+    streakCount: Math.max(2, streak.count || 2),
+    mentionedPlayerName: null,
+    mentionedPlayerUid: null,
+    triggerKind: 'routine'
+  };
 
   let triggerKind = null;
   let triggerLabel = '';
-  let reporterId = 'luichy_sanchez';
+  let reporterId = POSTGAME_REPORTER_IDS[seed % POSTGAME_REPORTER_IDS.length];
   let question = '';
+  let primaryOptions = null;
   let mentionedPlayerUid = null;
   let mentionedPlayerName = null;
+
+  const pickFromBank = (category, offset = 0) => {
+    const pool = POSTGAME_QUESTION_BANK.filter(q => q.category === category);
+    if(!pool.length) return null;
+    const entry = pool[(seed + offset) % pool.length];
+    return formatBankQuestion(entry, ctx);
+  };
 
   if(comeback){
     triggerKind = 'comeback_9th';
@@ -347,18 +417,6 @@ export function detectPostGamePressTrigger(career, completedGame, { stage = 'reg
     mentionedPlayerUid = tiredPitcher.playerUid;
     mentionedPlayerName = tiredPitcher.name;
     question = `Dirigente ${managerName}, vimos a ${tiredPitcher.name} llegar a ${tiredPitcher.pitches} lanzamientos con ${tiredPitcher.er} carreras limpias permitidas antes del relevo. ¿Por qué decidió dejarlo en el montículo?`;
-  }else if(benchedStar){
-    triggerKind = 'benched_star';
-    triggerLabel = 'Estrella sentada en la banca';
-    reporterId = 'william_aish';
-    mentionedPlayerUid = benchedStar.playerUid;
-    mentionedPlayerName = benchedStar.name;
-    question = `Dirigente, llamó mucho la atención en el clubhouse y en las gradas que ${benchedStar.name} no viera acción hoy ante ${oppTeam?.short}. ¿Se debe a descanso programado o a una decisión táctica?`;
-  }else if(streak.type === 'L' && streak.count >= 3){
-    triggerKind = 'losing_streak_3';
-    triggerLabel = `Racha de ${streak.count} derrotas seguidas`;
-    reporterId = 'sussy_jimenez';
-    question = `Dirigente ${managerName}, ya son ${streak.count} derrotas al hilo para ${ownTeam?.name} tras caer ${ownRuns}–${oppRuns} ante ${oppTeam?.short}. ¿Cómo evita que cunda el desespero en el vestuario?`;
   }else if(rivalry || isFinal){
     triggerKind = 'rivalry_classic';
     triggerLabel = rivalry || 'Duelo de Serie Final LIDOM';
@@ -366,12 +424,80 @@ export function detectPostGamePressTrigger(career, completedGame, { stage = 'reg
     question = won
       ? `Dirigente ${managerName}, victoria de alto voltaje ${ownRuns}–${oppRuns} frente a ${oppTeam?.name} en ${triggerLabel}. ¿Qué mensaje manda este triunfo al resto de la liga?`
       : `Dirigente ${managerName}, caer ${ownRuns}–${oppRuns} ante ${oppTeam?.name} en ${triggerLabel} siempre pesa doble en la fanaticada. ¿Cómo responde el equipo mañana?`;
+  }else if(streak.type === 'L' && streak.count >= 3){
+    triggerKind = 'losing_streak_3';
+    triggerLabel = `Racha de ${streak.count} derrotas seguidas`;
+    reporterId = 'sussy_jimenez';
+    const picked = pickFromBank('bad_streak', 1);
+    question = picked?.question ?? `Dirigente ${managerName}, ya son ${streak.count} derrotas al hilo para ${ownTeam?.name}. ¿Cómo evita que cunda el desespero en el vestuario?`;
+    primaryOptions = picked?.options ?? null;
+  }else if(benchedStar && (seed % 3 === 0 || keyInn.runs < 3)){
+    triggerKind = 'benched_star';
+    triggerLabel = 'Estrella sentada en la banca';
+    reporterId = 'william_aish';
+    mentionedPlayerUid = benchedStar.playerUid;
+    mentionedPlayerName = benchedStar.name;
+    ctx.mentionedPlayerName = benchedStar.name;
+    ctx.mentionedPlayerUid = benchedStar.playerUid;
+    ctx.triggerKind = triggerKind;
+    const picked = pickFromBank('benched_star', 2);
+    question = picked?.question ?? `Dirigente, llamó mucho la atención que ${benchedStar.name} no viera acción hoy ante ${oppTeam?.short}. ¿Se debe a descanso o decisión táctica?`;
+    primaryOptions = null;
   }else{
-    return null;
+    const primaryCat = keyInn.runs >= 3
+      ? 'inning_key'
+      : streak.type === 'W' && streak.count >= 2
+        ? 'good_streak'
+        : streak.type === 'L' && streak.count >= 2
+          ? 'bad_streak'
+          : won
+            ? (seed % 2 === 0 ? 'win_feeling' : 'inning_key')
+            : (seed % 2 === 0 ? 'loss_reaction' : 'inning_key');
+    const picked = pickFromBank(primaryCat, 0);
+    triggerKind = primaryCat;
+    triggerLabel = picked?.triggerLabel ?? (won ? 'Balance tras la victoria' : 'Balance tras el partido');
+    question = picked?.question ?? `Dirigente ${managerName}, ¿qué lectura deja este ${ownRuns}–${oppRuns} frente a ${oppTeam?.short}?`;
+    primaryOptions = picked?.options ?? null;
   }
+
+  ctx.triggerKind = triggerKind;
+  ctx.mentionedPlayerName = mentionedPlayerName;
+  ctx.mentionedPlayerUid = mentionedPlayerUid;
 
   const reporterProfile = xProfileById(reporterId);
   const eventId = `pgp_${completedGame.gameId || gameDate || 'game'}_${triggerKind}`;
+
+  // Construir 1 o 2 preguntas adicionales (total 2-3) con distintos cronistas y categorías variadas
+  const totalQuestions = 2 + (seed % 2); // 2 o 3 preguntas por rueda de prensa
+  const otherReporters = POSTGAME_REPORTER_IDS.filter(id => id !== reporterId);
+  const followUpCategories = [
+    keyInn.runs >= 2 && triggerKind !== 'inning_key' ? 'inning_key' : (won ? 'win_feeling' : 'loss_reaction'),
+    streak.type === 'W' && streak.count >= 2 ? 'good_streak' : (streak.type === 'L' && streak.count >= 2 ? 'bad_streak' : 'team_mood'),
+    'jocosa',
+    'seria_tactica',
+    'team_mood'
+  ].filter((cat, idx, arr) => cat !== triggerKind && arr.indexOf(cat) === idx);
+
+  const followUps = [];
+  for(let i = 0; i < totalQuestions - 1; i++){
+    const cat = followUpCategories[(seed + i) % followUpCategories.length];
+    const qData = pickFromBank(cat, i + 3);
+    if(!qData) continue;
+    const fReporterId = otherReporters[(seed + i * 3) % otherReporters.length] || 'enrique_rojas';
+    const fProfile = xProfileById(fReporterId);
+    followUps.push({
+      triggerKind: cat,
+      triggerLabel: qData.triggerLabel,
+      question: qData.question,
+      options: qData.options,
+      reporter: {
+        profileId: fProfile.id,
+        name: fProfile.name,
+        handle: fProfile.handle,
+        role: fProfile.role
+      }
+    });
+  }
 
   return {
     id: eventId,
@@ -390,6 +516,9 @@ export function detectPostGamePressTrigger(career, completedGame, { stage = 'reg
     score: { own: ownRuns, opponent: oppRuns },
     mentionedPlayerUid,
     mentionedPlayerName,
+    questionIndex: 1,
+    totalQuestions: 1 + followUps.length,
+    followUps,
     reporter: {
       profileId: reporterProfile.id,
       name: reporterProfile.name,
@@ -397,7 +526,7 @@ export function detectPostGamePressTrigger(career, completedGame, { stage = 'reg
       role: reporterProfile.role
     },
     question,
-    options: buildOptionsForTrigger({
+    options: primaryOptions ?? buildOptionsForTrigger({
       triggerKind,
       ownTeam,
       oppTeam,
@@ -509,6 +638,22 @@ export function resolvePostGamePressConference(career, optionId, { event = null 
     mentionedPlayerUid: activeEvent.mentionedPlayerUid ?? null
   };
 
+  const remainingFollowUps = Array.isArray(activeEvent.followUps) ? activeEvent.followUps : [];
+  const nextFollowUp = remainingFollowUps[0] ?? null;
+  const nextPending = nextFollowUp
+    ? {
+        ...activeEvent,
+        triggerKind: nextFollowUp.triggerKind,
+        triggerLabel: nextFollowUp.triggerLabel,
+        reporter: nextFollowUp.reporter,
+        question: nextFollowUp.question,
+        options: nextFollowUp.options,
+        questionIndex: (activeEvent.questionIndex ?? 1) + 1,
+        totalQuestions: activeEvent.totalQuestions ?? (1 + remainingFollowUps.length),
+        followUps: remainingFollowUps.slice(1)
+      }
+    : null;
+
   next = {
     ...next,
     universe: {
@@ -519,9 +664,11 @@ export function resolvePostGamePressConference(career, optionId, { event = null 
         conferences: [...pressState.conferences, conferenceEntry].slice(-24)
       },
       postGamePress: {
-        pending: null,
+        pending: nextPending,
         history: [historyItem, ...state.history].slice(0, 24),
-        resolvedIds: [...new Set([...state.resolvedIds, activeEvent.id])].slice(-80)
+        resolvedIds: nextPending
+          ? state.resolvedIds
+          : [...new Set([...state.resolvedIds, activeEvent.id])].slice(-80)
       }
     }
   };
@@ -555,6 +702,8 @@ export function resolvePostGamePressConference(career, optionId, { event = null 
     career: next,
     event: activeEvent,
     option,
+    hasMoreQuestions: Boolean(nextPending),
+    nextQuestionIndex: nextPending?.questionIndex ?? null,
     deltas: {
       board: boardRes.delta,
       requestedBoard: eff.boardDelta,

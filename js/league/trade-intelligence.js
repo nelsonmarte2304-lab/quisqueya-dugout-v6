@@ -2,6 +2,7 @@ import {hasMlbStatus} from '../core/manager-profile.js';
 import {careerStandings} from './career-games.js';
 import {careerPitcherRole} from './career-pitcher-roles.js';
 import {careerSeasonStats} from './career-season-stats.js';
+import {playerMlbPermissionUsage} from './mlb-permissions.js';
 import {playerAgeInSeason} from './player-ages.js';
 import {isImportPlayer} from './rosters.js';
 import {tradePlayerOvr} from './trade-evaluation.js';
@@ -328,4 +329,53 @@ export function computeTeamNeeds(career, teamUid){
     surplus: surplusList.slice(0, 3),
     allGroupScores
   };
+}
+
+export function tradeContextMultiplier(career, playerUid, receivingTeamUid = null){
+  const p = career?.players?.[playerUid];
+  if(!p) return 1;
+  const ovr = tradePlayerOvr(playerUid, career) ?? 60;
+  const age = playerAgeInSeason(p, career) ?? 26;
+  let mult = 1;
+
+  if(receivingTeamUid && career?.teams?.[receivingTeamUid]){
+    const needs = computeTeamNeeds(career, receivingTeamUid);
+    if(needs.isOutOfContention){
+      if(age <= 23) mult += 0.22;
+      else if(age >= 32) mult -= 0.18;
+    }else if(needs.isContender){
+      if(ovr >= 75 && age >= 24) mult += 0.14;
+      else if(age <= 21 && ovr < 68) mult -= 0.1;
+    }
+    const groups = playerNeedGroups(p, ovr);
+    if(needs.surplus.some(s => groups.includes(s.group))){
+      mult -= 0.1;
+    }
+  }
+
+  const perm = playerMlbPermissionUsage(career, playerUid, career?.universe?.currentDate ?? '');
+  if(perm?.shutdown) mult -= 0.25;
+  else if(perm?.warning) mult -= 0.12;
+
+  return Math.max(0.55, Math.min(1.4, Math.round(mult * 100) / 100));
+}
+
+export function isCoherentAiTrade(career, teamA, teamB, giveA = [], giveB = []){
+  const needsA = computeTeamNeeds(career, teamA.teamUid);
+  const needsB = computeTeamNeeds(career, teamB.teamUid);
+
+  const checkSeller = (sellerNeeds, outgoingUids, incomingUids) => {
+    if(!sellerNeeds.isOutOfContention) return true;
+    const losingTopProspect = outgoingUids.some(u => {
+      const p = career.players?.[u];
+      return p && (playerAgeInSeason(p, career) ?? 26) <= 23 && (tradePlayerOvr(u, career) ?? 0) >= 68;
+    });
+    const gettingOldVet = incomingUids.every(u => {
+      const p = career.players?.[u];
+      return p && (playerAgeInSeason(p, career) ?? 26) >= 32;
+    });
+    return !(losingTopProspect && gettingOldVet);
+  };
+
+  return checkSeller(needsA, giveA, giveB) && checkSeller(needsB, giveB, giveA);
 }

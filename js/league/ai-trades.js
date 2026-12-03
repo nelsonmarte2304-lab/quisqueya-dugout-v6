@@ -19,6 +19,7 @@ import {
   activeInjuredPlayerUids,
   classifyTradePlayerTier,
   computeTeamNeeds,
+  isCoherentAiTrade,
   playerNeedGroups,
   TEAM_NEED_META
 } from './trade-intelligence.js';
@@ -365,10 +366,86 @@ export function findAiTradeCandidates(career, { limit = 14 } = {}){
       const picksB = clubPicks.get(teamB.teamUid) ?? [];
       let pairCount = 0;
 
-      // 1) Cambios de rol / profundidad (nunca 1-por-1 con Estrellas o Aces)
-      const rolePoolA = poolA.filter(p => !p.isStarOrAce && p.ovr >= 63).slice(0, 20);
-      const rolePoolB = poolB.filter(p => !p.isStarOrAce && p.ovr >= 63).slice(0, 20);
+      // 1) Cambios estilo LIDOM: paquetes de rol/profundidad (2x1, 2x2 o jugador+pick) y 1x1 solo excepcional
+      const rolePoolA = poolA.filter(p => !p.isStarOrAce && p.ovr >= 63 && p.ovr <= 78).slice(0, 20);
+      const rolePoolB = poolB.filter(p => !p.isStarOrAce && p.ovr >= 63 && p.ovr <= 78).slice(0, 20);
+      const depthPoolA = poolA.filter(p => !p.isStarOrAce && p.ovr >= 62 && p.ovr <= 71).slice(0, 12);
+      const depthPoolB = poolB.filter(p => !p.isStarOrAce && p.ovr >= 62 && p.ovr <= 71).slice(0, 12);
 
+      // 1A) Paquetes variados LIDOM: 2x1, 1x2, 2x2 y 3x2 (con picks cuando aplica, sin repetir la misma pareja)
+      let rolePkgCount = 0;
+      const seenArchetypes = new Set();
+      for(const a1 of rolePoolA.filter(p => p.ovr >= 69).slice(0, 8)){
+        const a2 = depthPoolA.find(x => x.uid !== a1.uid && x.group !== a1.group) ?? depthPoolA.find(x => x.uid !== a1.uid);
+        const a3 = depthPoolA.find(x => x.uid !== a1.uid && x.uid !== a2?.uid);
+        for(const b1 of rolePoolB.filter(p => p.ovr >= 69).slice(0, 8)){
+          const b2 = depthPoolB.find(x => x.uid !== b1.uid && x.group !== b1.group) ?? depthPoolB.find(x => x.uid !== b1.uid);
+          const pairs = [];
+          if(a2 && b2 && Math.abs((a1.ovr + a2.ovr) - (b1.ovr + b2.ovr)) <= 5 && !seenArchetypes.has('2x2')){
+            pairs.push({ kind: '2x2', off: [a1, a2], req: [b1, b2], bonus: 11 });
+          }
+          if(a2 && b1.ovr >= a1.ovr + 1 && b1.ovr <= a1.ovr + 6 && !seenArchetypes.has('2x1')){
+            pairs.push({ kind: '2x1', off: [a1, a2], req: [b1], bonus: 11 });
+          }
+          if(b2 && a1.ovr >= b1.ovr + 1 && a1.ovr <= b1.ovr + 6 && !seenArchetypes.has('1x2')){
+            pairs.push({ kind: '1x2', off: [a1], req: [b1, b2], bonus: 11 });
+          }
+          if(a2 && a3 && b2 && a1.ovr <= 75 && b1.ovr >= 72 && !seenArchetypes.has('3x2')){
+            pairs.push({ kind: '3x2', off: [a1, a2, a3], req: [b1, b2], bonus: 10 });
+          }
+          for(const pkg of pairs){
+            const offUids = pkg.off.map(x => x.uid);
+            const reqUids = pkg.req.map(x => x.uid);
+            const afterA = [...teamA.candidatePlayerUids.filter(u => !offUids.includes(u)), ...reqUids];
+            const afterB = [...teamB.candidatePlayerUids.filter(u => !reqUids.includes(u)), ...offUids];
+            if(!hasSafePostTradeDepth(teamA.candidatePlayerUids, afterA, career.players)) continue;
+            if(!hasSafePostTradeDepth(teamB.candidatePlayerUids, afterB, career.players)) continue;
+            if(!isCoherentAiTrade(career, teamA, teamB, offUids, reqUids)) continue;
+            if(!clubPayrollFits(career, teamA, teamB, offUids, reqUids)) continue;
+
+            const aCoversB = pkg.off.some(x => x.needGroups.some(g => needSetB.has(g)));
+            const bCoversA = pkg.req.some(x => x.needGroups.some(g => needSetA.has(g)));
+            if(!aCoversB && !bCoversA) continue;
+
+            const offPick = (pkg.off.length < pkg.req.length || (pkg.kind === '2x2' && a1.ovr + a2.ovr + 1 <= b1.ovr + b2.ovr))
+              ? picksA.find(pk => pk.round >= 3 && pk.round <= 6)
+              : null;
+            const reqPick = (!offPick && (pkg.req.length < pkg.off.length || (pkg.kind === '2x2' && b1.ovr + b2.ovr + 1 <= a1.ovr + a2.ovr)))
+              ? picksB.find(pk => pk.round >= 3 && pk.round <= 6)
+              : null;
+            const jitter = (hashSeed(`${baseSeed}:pkg:${pkg.kind}:${offUids.join('+')}:${reqUids.join('+')}`) % 100) / 100;
+            const fitScore = pkg.bonus
+              + (aCoversB ? 4 : 0) + (bCoversA ? 4 : 0)
+              + (offPick || reqPick ? 2 : 0)
+              + pkg.off.reduce((s, x) => s + Math.max(0, x.surplus), 0)
+              + pkg.req.reduce((s, x) => s + Math.max(0, x.surplus), 0)
+              + jitter * 4;
+            proposals.push({
+              id: `${teamA.teamUid}:${teamB.teamUid}:${offUids.join('+')}:${reqUids.join('+')}`,
+              teamUid: teamA.teamUid,
+              rivalUid: teamB.teamUid,
+              offeredUids: offUids,
+              requestedUids: reqUids,
+              offeredPickIds: offPick ? [offPick.pickId] : [],
+              requestedPickIds: reqPick ? [reqPick.pickId] : [],
+              offeredScore: pkg.off.reduce((s, x) => s + x.ovr, 0),
+              requestedScore: pkg.req.reduce((s, x) => s + x.ovr, 0),
+              multiPlayer: true,
+              fitScore,
+              rankA: rankByTeam.get(teamA.teamUid) ?? null,
+              rankB: rankByTeam.get(teamB.teamUid) ?? null,
+              rationale: `Paquete LIDOM (${pkg.kind}): ${teamA.short} y ${teamB.short} intercambian piezas de rotación, profundidad${offPick || reqPick ? ' y selección de Draft' : ''} según sus necesidades.`
+            });
+            seenArchetypes.add(pkg.kind);
+            rolePkgCount++;
+            if(rolePkgCount >= 3) break;
+          }
+          if(rolePkgCount >= 3) break;
+        }
+        if(rolePkgCount >= 3) break;
+      }
+
+      // 1B) 1-por-1 (solo excepcionalmente, máximo 1 por pareja y con prioridad reducida si no incluye pick)
       for(const a of rolePoolA){
         for(const b of rolePoolB){
           const diff = Math.abs(a.ovr - b.ovr);
@@ -381,11 +458,11 @@ export function findAiTradeCandidates(career, { limit = 14 } = {}){
 
           const offeredPickIds = [];
           const requestedPickIds = [];
-          if(a.ovr + 2 <= b.ovr){
+          if(a.ovr + 1 <= b.ovr){
             const sweetPick = picksA.find(pk => pk.round >= 3 && pk.round <= 6);
             if(sweetPick) offeredPickIds.push(sweetPick.pickId);
             else if(diff > 2) continue;
-          }else if(b.ovr + 2 <= a.ovr){
+          }else if(b.ovr + 1 <= a.ovr){
             const sweetPick = picksB.find(pk => pk.round >= 3 && pk.round <= 6);
             if(sweetPick) requestedPickIds.push(sweetPick.pickId);
             else if(diff > 2) continue;
@@ -397,15 +474,17 @@ export function findAiTradeCandidates(career, { limit = 14 } = {}){
           const afterB = [...teamB.candidatePlayerUids.filter(u => u !== b.uid), a.uid];
           if(!hasSafePostTradeDepth(teamA.candidatePlayerUids, afterA, career.players)) continue;
           if(!hasSafePostTradeDepth(teamB.candidatePlayerUids, afterB, career.players)) continue;
+          if(!isCoherentAiTrade(career, teamA, teamB, [a.uid], [b.uid])) continue;
           if(!clubPayrollFits(career, teamA, teamB, [a.uid], [b.uid])) continue;
 
+          const hasPick = offeredPickIds.length > 0 || requestedPickIds.length > 0;
           const jitter = (hashSeed(`${baseSeed}:${a.uid}:${b.uid}`) % 100) / 100;
-          const fitScore = (complementary ? 14 : 7)
-            + (aCoversB ? 3 : 0) + (bCoversA ? 3 : 0)
+          const fitScore = (complementary ? 8 : 3)
+            + (hasPick ? 4 : -4)
+            + (aCoversB ? 2 : 0) + (bCoversA ? 2 : 0)
             + Math.max(0, a.surplus) + Math.max(0, b.surplus)
             - diff * 1.8
-            + (a.ovr + b.ovr - 120) * 0.16
-            + jitter * 4;
+            + jitter * 3;
           const needLabelA = (needsA?.needs ?? []).find(n => b.needGroups.includes(n.group))?.shortLabel;
           const needLabelB = (needsB?.needs ?? []).find(n => a.needGroups.includes(n.group))?.shortLabel;
           proposals.push({
@@ -418,7 +497,7 @@ export function findAiTradeCandidates(career, { limit = 14 } = {}){
             requestedPickIds,
             offeredScore: a.ovr,
             requestedScore: b.ovr,
-            multiPlayer: offeredPickIds.length > 0 || requestedPickIds.length > 0,
+            multiPlayer: hasPick,
             fitScore,
             rankA: rankByTeam.get(teamA.teamUid) ?? null,
             rankB: rankByTeam.get(teamB.teamUid) ?? null,
@@ -427,13 +506,14 @@ export function findAiTradeCandidates(career, { limit = 14 } = {}){
               : rationaleForSwap(a.group, b.group)
           });
           pairCount++;
-          if(pairCount >= 4) break;
+          if(pairCount >= 1) break;
         }
-        if(pairCount >= 4) break;
+        if(pairCount >= 1) break;
       }
 
-      // 2) Paquetes multi-jugador + pick por jugador de alto impacto o Estrella/Ace (solo si vendedor cede por reconstrucción o paquete masivo)
-      const sellerRebuilding = Boolean(needsB?.isOutOfContention || (needsB?.rank ?? 0) >= 4 || (needsB?.needs ?? []).some(n => n.group === 'REBUILD'));
+      // 2) Paquetes multi-jugador + pick por jugador de alto impacto o Estrella/Ace (solo tras 12+ juegos y si vendedor cede por reconstrucción)
+      const regGamesCount = (career.universe?.games ?? []).filter(g => g.season === career.universe?.seasonLabel).length;
+      const sellerRebuilding = regGamesCount >= 12 && Boolean(needsB?.isOutOfContention || (needsB?.rank ?? 0) >= 5 || (needsB?.needs ?? []).some(n => n.group === 'REBUILD'));
       const starsB = poolB
         .filter(p => p.ovr >= 75 && (!p.isStarOrAce || sellerRebuilding))
         .slice(0, 4);
@@ -467,6 +547,7 @@ export function findAiTradeCandidates(career, { limit = 14 } = {}){
           const afterB = [...teamB.candidatePlayerUids.filter(u => !requested.includes(u)), ...offered];
           if(!hasSafePostTradeDepth(teamA.candidatePlayerUids, afterA, career.players)) continue;
           if(!hasSafePostTradeDepth(teamB.candidatePlayerUids, afterB, career.players)) continue;
+          if(!isCoherentAiTrade(career, teamA, teamB, offered, requested)) continue;
           if(!clubPayrollFits(career, teamA, teamB, offered, requested)) continue;
 
           const jitter = (hashSeed(`${baseSeed}:pack:${p1.uid}:${p2.uid}:${star.uid}`) % 100) / 100;

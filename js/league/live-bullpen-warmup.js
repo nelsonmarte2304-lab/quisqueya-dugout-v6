@@ -35,8 +35,8 @@ export function createBullpenWarmupController(staff=[],starterUid='',options={})
   const warmupSpeedMultiplier=Number.isFinite(options?.warmupSpeedMultiplier)&&options.warmupSpeedMultiplier>0
     ?options.warmupSpeedMultiplier
     :1;
-  const pitchWarmupStep=warmupSpeedMultiplier===1?8:Math.round(8*warmupSpeedMultiplier*10)/10;
-  const halfWarmupStep=warmupSpeedMultiplier===1?22:Math.round(22*warmupSpeedMultiplier*10)/10;
+  const pitchWarmupStep=warmupSpeedMultiplier===1?2.4:Math.round(2.4*warmupSpeedMultiplier*10)/10;
+  const halfWarmupStep=warmupSpeedMultiplier===1?12:Math.round(12*warmupSpeedMultiplier*10)/10;
   const stateByUid=new Map();
   for(const entry of staff){
     if(!entry?.playerUid||entry.playerUid===starterUid)continue;
@@ -110,21 +110,23 @@ export function createBullpenWarmupController(staff=[],starterUid='',options={})
           for(const entry of stateByUid.values()){
             if(entry.warming){
               entry.pitchesWarming++;
-              entry.temperature=Math.min(140,entry.temperature+pitchWarmupStep);
+              const step=entry.temperature>=WARMUP_THRESHOLDS.HOT_MIN?pitchWarmupStep*0.5:pitchWarmupStep;
+              entry.temperature=Math.min(140,Math.round((entry.temperature+step)*10)/10);
               if(entry.temperature>WARMUP_THRESHOLDS.HOT_MAX||entry.halfInningsWarming>1.5){
-                entry.staminaPenalty=Math.min(60,entry.staminaPenalty+3);
+                entry.staminaPenalty=Math.min(60,entry.staminaPenalty+2);
               }
             }else if(entry.temperature>0){
-              entry.temperature=Math.max(0,entry.temperature-3);
+              entry.temperature=Math.max(0,Math.round((entry.temperature-2.5)*10)/10);
             }
           }
         }else if(ev?.type==='HALF_FINISHED'){
           for(const entry of stateByUid.values()){
             if(entry.warming){
               entry.halfInningsWarming=Math.round((entry.halfInningsWarming+0.5)*10)/10;
-              entry.temperature=Math.min(140,entry.temperature+halfWarmupStep);
+              const step=entry.temperature>=WARMUP_THRESHOLDS.HOT_MIN?halfWarmupStep*0.5:halfWarmupStep;
+              entry.temperature=Math.min(140,Math.round((entry.temperature+step)*10)/10);
               if(entry.temperature>WARMUP_THRESHOLDS.HOT_MAX||entry.halfInningsWarming>1.5){
-                entry.staminaPenalty=Math.min(60,entry.staminaPenalty+12);
+                entry.staminaPenalty=Math.min(60,entry.staminaPenalty+10);
               }
             }
           }

@@ -330,6 +330,26 @@ function renderFiringEventAction(msg, { saving, canMutate, logos }, esc){
   </section>`;
 }
 
+const CATEGORY_META = Object.freeze({
+  trade_offer: { icon: '⇄', accent: 'trade', label: 'Oferta de cambio' },
+  trade_negotiation: { icon: '⇄', accent: 'trade', label: 'Negociación' },
+  medical: { icon: '✚', accent: 'medical', label: 'Cuerpo médico' },
+  staff: { icon: '⚑', accent: 'staff', label: 'Coaching staff' },
+  scouting: { icon: '◎', accent: 'scouting', label: 'Coach / Scouting' },
+  rumors: { icon: '◉', accent: 'rumor', label: 'Rumores' },
+  player: { icon: '★', accent: 'club', label: 'Clubhouse' },
+  board: { icon: '♛', accent: 'board', label: 'Directiva' },
+  awards: { icon: '🏆', accent: 'board', label: 'Premios LIDOM' }
+});
+
+function hasPendingAction(msg){
+  return msg?.tradeOffer?.status === 'pending'
+    || msg?.playerMeeting?.status === 'pending'
+    || (msg?.firingEvent && msg.firingEvent.status !== 'accepted' && msg.firingEvent.status !== 'ended')
+    || msg?.indisciplineEvent?.status === 'pending'
+    || Boolean(msg?.mondayRosterDate);
+}
+
 export function renderInboxScreen({ career, selectedId = '', filter = 'all', saving = false, canMutate = false, logos = {} }, esc){
   if(!career){
     return `<section class="card"><p>Abre o crea una carrera para recibir mensajes del despacho, reportes médicos y ofertas de cambio.</p>
@@ -338,69 +358,108 @@ export function renderInboxScreen({ career, selectedId = '', filter = 'all', sav
 
   const inbox = readInboxState(career);
   const unread = unreadInboxCount(career);
+  const urgentCount = inbox.messages.filter(m => m.priority === 'urgent' && !m.read).length;
   const chemistry = clubhouseChemistry(career);
   const filtered = inbox.messages.filter(m => matchesFilter(m, filter));
   const selected = filtered.find(m => m.id === selectedId) ?? filtered[0] ?? null;
+  const selectedMeta = selected ? (CATEGORY_META[selected.category] ?? { icon: '✉', accent: 'club', label: CATEGORY_LABELS[selected.category] ?? 'Despacho' }) : null;
 
-  return `<div class="stack">
-    <section class="card club-hero inbox-hero" aria-labelledby="inbox-hero-title">
-      <div class="row-head">
-        <div>
-          <p class="dugout-eyebrow">Despacho del Dirigente · Estilo Football Manager</p>
-          <h2 class="section-title" id="inbox-hero-title">Bandeja de entrada (${unread} sin leer)</h2>
+  return `<div class="stack fm-inbox-wrap">
+    <section class="card fm-inbox-topbar" aria-labelledby="inbox-hero-title">
+      <div class="fm-inbox-topbar-row">
+        <div class="fm-inbox-title-group">
+          <span class="fm-inbox-eyebrow">Despacho · Estilo Football Manager</span>
+          <div class="fm-inbox-title-line">
+            <h2 class="section-title" id="inbox-hero-title">Bandeja de entrada</h2>
+            <span class="pill ${unread > 0 ? 'warn' : ''}">${unread} sin leer</span>
+            ${urgentCount > 0 ? `<span class="tag warn">${urgentCount} urgente${urgentCount > 1 ? 's' : ''}</span>` : ''}
+          </div>
         </div>
-        <div class="chemistry-badge morale-${chemistry.tier.code}">
-          <span>Química Clubhouse</span>
-          <strong>${esc(chemistry.tier.label)} · ${chemistry.average}/100</strong>
+        <div class="fm-inbox-actions">
+          <div class="chemistry-badge fm-chem-compact morale-${chemistry.tier.code}">
+            <span>Química Clubhouse</span>
+            <strong>${esc(chemistry.tier.label)} · ${chemistry.average}/100</strong>
+          </div>
+          <button type="button" class="button small-btn" data-act="inbox-mark-all-read" ${unread === 0 || saving || !canMutate ? 'disabled' : ''}>Marcar todo leído</button>
+          <button type="button" class="button ghost small-btn" data-act="nav" data-id="rosters">Rosters</button>
+          <button type="button" class="button ghost small-btn" data-act="nav" data-id="market">Mercado</button>
         </div>
       </div>
-      <div class="button-row" style="margin-top:10px">
-        <button type="button" class="button" data-act="inbox-mark-all-read" ${unread === 0 || saving || !canMutate ? 'disabled' : ''}>Marcar todos como leídos</button>
-        <button type="button" class="button ghost" data-act="nav" data-id="rosters">Ir a Rosters</button>
-        <button type="button" class="button ghost" data-act="nav" data-id="market">Ir al Mercado</button>
-      </div>
-      <div class="inbox-filters" role="tablist" aria-label="Filtrar mensajes">
-        ${FILTER_TABS.map(([id, label]) => `<button type="button" class="button ${filter === id ? 'selected-setting' : 'ghost'}"
-          data-act="inbox-filter" data-id="${id}" aria-pressed="${filter === id}">${label}</button>`).join('')}
+      <div class="inbox-filters fm-inbox-tabs" role="tablist" aria-label="Filtrar mensajes">
+        ${FILTER_TABS.map(([id, label]) => {
+          const count = id === 'all'
+            ? inbox.messages.length
+            : inbox.messages.filter(m => matchesFilter(m, id) && (id === 'unread' || !m.read)).length;
+          return `<button type="button" class="fm-filter-tab ${filter === id ? 'selected-setting active' : ''}"
+            data-act="inbox-filter" data-id="${id}" aria-pressed="${filter === id}">
+            <span>${label}</span>
+            ${count > 0 ? `<span class="fm-tab-count">${count}</span>` : ''}
+          </button>`;
+        }).join('')}
       </div>
     </section>
 
-    <div class="inbox-layout">
-      <section class="card inbox-list-panel" aria-label="Lista de mensajes">
-        ${filtered.length ? `<ul class="inbox-list">${filtered.map(msg => {
+    <div class="inbox-layout fm-inbox-shell">
+      <section class="inbox-list-panel fm-mail-pane" aria-label="Lista de mensajes">
+        <div class="fm-pane-subhead">
+          <span>Mensajes (${filtered.length})</span>
+          <span>Más recientes primero</span>
+        </div>
+        ${filtered.length ? `<ul class="inbox-list fm-mail-list">${filtered.map(msg => {
           const isSelected = selected?.id === msg.id;
-          const catLabel = CATEGORY_LABELS[msg.category] ?? 'Despacho';
+          const meta = CATEGORY_META[msg.category] ?? { icon: '✉', accent: 'club', label: CATEGORY_LABELS[msg.category] ?? 'Despacho' };
+          const actionNeeded = hasPendingAction(msg);
+          const preview = String(msg.body ?? '').replace(/\s+/g, ' ').trim().slice(0, 74);
           return `<li>
-            <button type="button" class="inbox-item ${isSelected ? 'selected' : ''} ${msg.read ? 'read' : 'unread'}"
+            <button type="button" class="inbox-item fm-mail-row accent-${meta.accent} ${isSelected ? 'selected' : ''} ${msg.read ? 'read' : 'unread'}"
               data-act="inbox-select" data-id="${esc(msg.id)}" aria-current="${isSelected ? 'true' : 'false'}">
-              <div class="inbox-item-top">
-                <span class="tag ${msg.priority === 'urgent' ? 'warn' : ''}">${msg.priority === 'urgent' ? 'Urgente · ' : ''}${esc(catLabel)}</span>
-                <time datetime="${esc(msg.date)}">${esc(scheduleDateLabel(msg.date) || msg.date)}</time>
+              <div class="fm-mail-avatar" aria-hidden="true">
+                ${msg.tradeOffer?.rivalTeamUid ? teamLogo(logos, msg.tradeOffer.rivalTeamUid) : `<span>${meta.icon}</span>`}
               </div>
-              <strong class="inbox-item-subject">${!msg.read ? '<span class="inbox-unread-dot" aria-label="Sin leer"></span>' : ''}${esc(msg.subject)}</strong>
-              <span class="inbox-item-sender">${esc(msg.sender)}</span>
+              <div class="fm-mail-content">
+                <div class="inbox-item-top">
+                  <span class="inbox-item-sender">${!msg.read ? '<span class="inbox-unread-dot" aria-label="Sin leer"></span>' : ''}${esc(msg.sender)}</span>
+                  <time datetime="${esc(msg.date)}">${esc(scheduleDateLabel(msg.date) || msg.date)}</time>
+                </div>
+                <strong class="inbox-item-subject">${esc(msg.subject)}</strong>
+                <div class="fm-mail-bottom">
+                  <span class="fm-mail-snippet">${esc(preview)}${preview.length >= 74 ? '…' : ''}</span>
+                  ${actionNeeded ? '<span class="fm-action-pill">Responder</span>' : `<span class="fm-cat-pill">${esc(meta.label)}</span>`}
+                </div>
+              </div>
             </button>
           </li>`;
-        }).join('')}</ul>` : '<p class="empty">No hay mensajes en esta categoría.</p>'}
+        }).join('')}</ul>` : '<p class="empty" style="padding:18px">No hay mensajes en esta categoría.</p>'}
       </section>
 
-      <section class="card inbox-reader" aria-label="Contenido del mensaje">
+      <section class="inbox-reader fm-reading-pane" aria-label="Contenido del mensaje">
         ${selected ? `
-          <header class="inbox-reader-head">
-            <div class="row-head">
-              <span class="tag ${selected.priority === 'urgent' ? 'warn' : ''}">${esc(CATEGORY_LABELS[selected.category] ?? 'Despacho')}</span>
-              <time class="small" datetime="${esc(selected.date)}">${esc(scheduleDateLabel(selected.date) || selected.date)}</time>
+          <header class="inbox-reader-head fm-reader-banner">
+            <div class="fm-reader-top">
+              <div class="fm-reader-sender">
+                <div class="fm-reader-avatar accent-${selectedMeta.accent}" aria-hidden="true">
+                  ${selected.tradeOffer?.rivalTeamUid ? teamLogo(logos, selected.tradeOffer.rivalTeamUid) : `<span>${selectedMeta.icon}</span>`}
+                </div>
+                <div>
+                  <div class="fm-reader-badges">
+                    <span class="tag ${selected.priority === 'urgent' ? 'warn' : ''}">${selected.priority === 'urgent' ? 'Urgente · ' : ''}${esc(selectedMeta.label)}</span>
+                    ${hasPendingAction(selected) ? '<span class="fm-action-pill">Acción requerida</span>' : ''}
+                  </div>
+                  <h2>${esc(selected.subject)}</h2>
+                  <p class="small">De: <strong>${esc(selected.sender)}</strong></p>
+                </div>
+              </div>
+              <time class="fm-reader-date" datetime="${esc(selected.date)}">${esc(scheduleDateLabel(selected.date) || selected.date)}</time>
             </div>
-            <h2>${esc(selected.subject)}</h2>
-            <p class="small">De: <strong>${esc(selected.sender)}</strong></p>
           </header>
+          <div class="fm-reader-scroll">
           ${selected.coachReport
             ? renderCoachReport(selected, { career, saving, canMutate }, esc)
-            : `<div class="inbox-reader-body">
+            : `<div class="inbox-reader-body fm-reader-prose">
             ${String(selected.body ?? '').split('\n').map(line => `<p>${esc(line)}</p>`).join('')}
           </div>`}
           ${selected.category === 'trade_offer' ? renderTradeOfferAction(career, selected, { saving, canMutate, logos }, esc) : ''}
-          ${selected.category === 'trade_negotiation' && selected.negotiationId ? `<div class="button-row" style="margin-top:10px"><button type="button" class="button primary" data-act="neg-open-inbox" data-id="${esc(selected.negotiationId)}">Ir a Negociaciones Activas →</button></div>` : ''}
+          ${selected.category === 'trade_negotiation' && selected.negotiationId ? `<div class="button-row" style="margin-top:12px"><button type="button" class="button primary" data-act="neg-open-inbox" data-id="${esc(selected.negotiationId)}">Ir a Negociaciones Activas →</button></div>` : ''}
           ${selected.category === 'player' ? renderPlayerMeetingAction(career, selected, { saving, canMutate }, esc) : ''}
           ${selected.firingEvent ? renderFiringEventAction(selected, { saving, canMutate, logos }, esc) : ''}
           ${selected.indisciplineEvent ? renderIndisciplineAction(selected, { saving, canMutate }, esc) : ''}
@@ -419,7 +478,8 @@ export function renderInboxScreen({ career, selectedId = '', filter = 'all', sav
           ${selected.category === 'staff' ? `<div class="button-row" style="margin-top:12px">
             <button type="button" class="button ghost" data-act="nav" data-id="pitching">Revisar rotación y bullpen</button>
           </div>` : ''}
-        ` : '<p class="empty">Selecciona un mensaje de la lista para leerlo.</p>'}
+          </div>
+        ` : '<p class="empty" style="padding:24px">Selecciona un mensaje de la lista para leerlo.</p>'}
       </section>
     </div>
   </div>`;

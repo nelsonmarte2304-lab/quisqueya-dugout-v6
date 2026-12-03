@@ -364,6 +364,8 @@ export function buildSettledRadarState(match,nameFn,{bullpenWarmup=null,stadiumI
       outfieldStands:stadiumHasOutfieldStands(stadiumId),
       dimensions:stadium?.dimensions??{leftField:335,centerField:411,rightField:335}
     },
+    attendancePct:Math.max(15,Math.min(100,Number(match.careerBoxOffice?.occupancyPct??68))),
+    crowdPalette:homePalette,
     inning:match.inning,
     half:match.half,
     outs:match.outs,
@@ -1025,7 +1027,13 @@ export function buildRadarAnimationScript(beforeSnapshot,afterMatch,nameFn,optio
   const isWalkOff=finishEv?.reason==='WALK_OFF';
   const gameFinished=Boolean(finishEv)||afterMatch.status==='FINISHED';
   let basesBefore=structuredClone(beforeSnapshot.bases);
-  for(let i=0;i<decIdx;i++)basesBefore=applyEventToBases(basesBefore,newEvents[i]);
+  const isWalkLike=decisive.type==='CAREER_INTENTIONAL_WALK'
+    ||(decisive.type==='PLATE_APPEARANCE_ENDED'&&(decisive.result==='WALK'||decisive.result==='HBP'));
+  for(let i=0;i<decIdx;i++){
+    const ev=newEvents[i];
+    if(isWalkLike&&ev.type==='BATTER_AWARDED_FIRST'&&(!decisive.batterUid||ev.batterUid===decisive.batterUid))continue;
+    basesBefore=applyEventToBases(basesBefore,ev);
+  }
 
   const playHalf=decisive.half??beforeSnapshot.half;
   const battingSide=playHalf==='TOP'?'away':'home';
@@ -1523,60 +1531,110 @@ export function evaluateRadarFrame(script,rawT){
   };
 }
 
-function drawStadiumStands(ctx,w,h,stadiumId){
+function drawCrowdDot(ctx,x,y,idx,occupancyPct,palette){
+  // Distribución determinista: primeros asientos cerca del terreno/home y luego se llenan gradas altas
+  const threshold=((idx*37)%100);
+  if(threshold>=occupancyPct)return;
+  const pick=idx%5;
+  ctx.fillStyle=pick===0?(palette?.primary??'#3b82f6')
+    :pick===1?(palette?.secondary??'#fbbf24')
+    :pick===2?'rgba(241,245,249,0.78)'
+    :pick===3?(palette?.primary??'#60a5fa')
+    :'rgba(203,213,225,0.62)';
+  // Respaldo del asiento + silueta sutil del aficionado
+  ctx.fillRect(x-2.2,y-1.6,4.4,3.2);
+  ctx.beginPath();
+  ctx.arc(x,y-1.4,1.75,0,Math.PI*2);
+  ctx.fill();
+}
+
+function drawStadiumStands(ctx,w,h,stadiumId,occupancyPct=68,crowdPalette=null){
   ctx.save();
-  // Main grandstand behind home plate & along 1B/3B foul lines
-  ctx.fillStyle='rgba(15,23,42,0.88)';
-  ctx.strokeStyle='rgba(148,163,184,0.22)';
+  // Main grandstand behind home plate & along lower 1B/3B foul lines (sin cubrir los bullpens)
+  ctx.fillStyle='rgba(15,23,42,0.9)';
+  ctx.strokeStyle='rgba(148,163,184,0.24)';
   ctx.lineWidth=1.5;
   ctx.beginPath();
-  ctx.moveTo(46,232);
+  ctx.moveTo(156,356);
   ctx.lineTo(356,574);
   ctx.quadraticCurveTo(400,596,444,574);
-  ctx.lineTo(754,232);
-  ctx.lineTo(792,262);
-  ctx.lineTo(468,596);
-  ctx.lineTo(332,596);
-  ctx.lineTo(8,262);
+  ctx.lineTo(644,356);
+  ctx.lineTo(682,386);
+  ctx.lineTo(468,598);
+  ctx.lineTo(332,598);
+  ctx.lineTo(118,386);
   ctx.closePath();
   ctx.fill();
   ctx.stroke();
 
-  // Tier lines in main stands
-  ctx.strokeStyle='rgba(100,116,139,0.22)';
-  ctx.lineWidth=1;
-  for(const offset of [10,20,30]){
+  // Tier lines, section aisles & fan attendance dots in main grandstand (4 gradas)
+  let seatIdx=0;
+  for(const [ti,offset] of [7,15,23,31].entries()){
+    ctx.strokeStyle='rgba(100,116,139,0.24)';
+    ctx.lineWidth=1;
     ctx.beginPath();
-    ctx.moveTo(26+offset*0.4,248+offset*0.4);
+    ctx.moveTo(148-offset*0.45,364+offset*0.45);
     ctx.lineTo(348+offset*0.2,584-offset*0.2);
     ctx.quadraticCurveTo(400,602-offset*0.25,452-offset*0.2,584-offset*0.2);
-    ctx.lineTo(774-offset*0.4,248+offset*0.4);
+    ctx.lineTo(652+offset*0.45,364+offset*0.45);
     ctx.stroke();
+
+    ctx.save();
+    ctx.globalAlpha=0.52;
+    const xL0=150-offset*0.45,yL0=364+offset*0.45,xL1=346+offset*0.2,yL1=582-offset*0.2;
+    const xR0=454-offset*0.2,yR0=582-offset*0.2,xR1=650+offset*0.45,yR1=364+offset*0.45;
+    for(let s=0;s<28;s++){
+      if(s%7===0)continue; // pasillo entre secciones
+      const t=(s+0.5)/28;
+      drawCrowdDot(ctx,xL0+(xL1-xL0)*t,yL0+(yL1-yL0)*t,seatIdx+ti*7,occupancyPct,crowdPalette);
+      drawCrowdDot(ctx,xR0+(xR1-xR0)*t,yR0+(yR1-yR0)*t,seatIdx+ti*11+3,occupancyPct,crowdPalette);
+      seatIdx++;
+    }
+    for(let s=0;s<12;s++){
+      const t=(s+0.5)/12;
+      const hx=xL1+(xR0-xL1)*t;
+      const hy=yL1+Math.sin(t*Math.PI)*9;
+      drawCrowdDot(ctx,hx,hy,seatIdx+ti*5+1,occupancyPct,crowdPalette);
+      seatIdx++;
+    }
+    ctx.restore();
   }
 
-  // Outfield bleachers: ONLY Estadio Cibao has outfield stands
+  // Outfield bleachers: ONLY Estadio Cibao has outfield stands (4 hileras detalladas)
   if(stadiumHasOutfieldStands(stadiumId)){
     ctx.beginPath();
     ctx.moveTo(68,186);
     ctx.quadraticCurveTo(400,-72,732,186);
-    ctx.lineTo(754,158);
-    ctx.quadraticCurveTo(400,-108,46,158);
+    ctx.lineTo(754,154);
+    ctx.quadraticCurveTo(400,-112,46,154);
     ctx.closePath();
-    ctx.fillStyle='rgba(15,23,42,0.92)';
+    ctx.fillStyle='rgba(15,23,42,0.94)';
     ctx.fill();
-    ctx.strokeStyle='rgba(245,158,11,0.35)';
+    ctx.strokeStyle='rgba(245,158,11,0.38)';
     ctx.lineWidth=1.5;
     ctx.stroke();
 
-    ctx.strokeStyle='rgba(148,163,184,0.2)';
-    ctx.lineWidth=1;
-    for(const dy of [-10,-20,-30]){
+    for(const [bi,dy] of [-8,-16,-24,-32].entries()){
+      ctx.strokeStyle='rgba(148,163,184,0.22)';
+      ctx.lineWidth=1;
       ctx.beginPath();
       ctx.moveTo(60,174+dy*0.45);
       ctx.quadraticCurveTo(400,-84+dy*0.8,740,174+dy*0.45);
       ctx.stroke();
+
+      ctx.save();
+      ctx.globalAlpha=0.52;
+      const yEdge=174+dy*0.45,yCtrl=-84+dy*0.8;
+      for(let s=0;s<52;s++){
+        if(s%13===0)continue; // pasillos verticales
+        const t=(s+0.5)/52;
+        const bx=(1-t)*(1-t)*60+2*(1-t)*t*400+t*t*740;
+        const by=(1-t)*(1-t)*yEdge+2*(1-t)*t*yCtrl+t*t*yEdge;
+        drawCrowdDot(ctx,bx,by,seatIdx+bi*13+s,occupancyPct,crowdPalette);
+      }
+      ctx.restore();
     }
-    ctx.fillStyle='rgba(251,191,36,0.52)';
+    ctx.fillStyle='rgba(251,191,36,0.58)';
     ctx.font='700 9px "Segoe UI", system-ui, sans-serif';
     ctx.textAlign='center';
     ctx.fillText('GRADAS JARDINES · ESTADIO CIBAO',400,20);
@@ -1584,7 +1642,7 @@ function drawStadiumStands(ctx,w,h,stadiumId){
   ctx.restore();
 }
 
-export function drawStadiumField(ctx,w=RADAR_WIDTH,h=RADAR_HEIGHT,occupiedBases=new Set(),activeBatHand=null,stadiumId='quisqueya'){
+export function drawStadiumField(ctx,w=RADAR_WIDTH,h=RADAR_HEIGHT,occupiedBases=new Set(),activeBatHand=null,stadiumId='quisqueya',occupancyPct=68,crowdPalette=null){
   // 1. Night stadium backdrop
   const bg=ctx.createLinearGradient(0,0,0,h);
   bg.addColorStop(0,'#060d1a');
@@ -1603,7 +1661,7 @@ export function drawStadiumField(ctx,w=RADAR_WIDTH,h=RADAR_HEIGHT,occupiedBases=
   }
 
   // Stadium stands (OF bleachers exclusively for Estadio Cibao)
-  drawStadiumStands(ctx,w,h,stadiumId);
+  drawStadiumStands(ctx,w,h,stadiumId,occupancyPct,crowdPalette);
 
   // 2. Fair territory clip path (home -> left pole -> fence arc -> right pole)
   ctx.save();
@@ -2087,7 +2145,7 @@ function drawBullpenMounds(ctx,settled,pulsePhase=0){
 
 function renderSettledFrame(ctx,settled){
   const occupied=new Set((settled.runners??[]).map(r=>r.base));
-  drawStadiumField(ctx,RADAR_WIDTH,RADAR_HEIGHT,occupied,settled.batter?.battingHand??null,settled.stadiumId??'quisqueya');
+  drawStadiumField(ctx,RADAR_WIDTH,RADAR_HEIGHT,occupied,settled.batter?.battingHand??null,settled.stadiumId??'quisqueya',settled.attendancePct??68,settled.crowdPalette??null);
   drawDugouts(ctx,settled);
   drawBullpenMounds(ctx,settled,0.25);
   for(const def of settled.defenders??[]){
@@ -2111,7 +2169,7 @@ function renderSettledFrame(ctx,settled){
 
 function renderAnimatedFrame(ctx,script,t){
   const frame=evaluateRadarFrame(script,t);
-  drawStadiumField(ctx,RADAR_WIDTH,RADAR_HEIGHT,new Set(),script.batter?.battingHand??null,activeSettled?.stadiumId??script.settledAfter?.stadiumId??'quisqueya');
+  drawStadiumField(ctx,RADAR_WIDTH,RADAR_HEIGHT,new Set(),script.batter?.battingHand??null,activeSettled?.stadiumId??script.settledAfter?.stadiumId??'quisqueya',activeSettled?.attendancePct??script.settledAfter?.attendancePct??68,activeSettled?.crowdPalette??script.settledAfter?.crowdPalette??null);
   drawDugouts(ctx,script.settledAfter??activeSettled);
   drawBullpenMounds(ctx,script.settledAfter??activeSettled,t*2);
   for(const def of frame.defenders){

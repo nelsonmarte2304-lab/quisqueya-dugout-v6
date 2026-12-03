@@ -13,27 +13,46 @@ import {computeBoardBreakdown,readBoardState} from '../league/board-expectations
 import {FRANCHISE_ECONOMICS,franchiseEconomics,readTeamSponsors,renderSponsorBadge,sponsorRevenueForTeam} from '../league/sponsors.js';
 import {THEME_NIGHTS,TICKET_PRICE_TIERS,calculateGameBoxOffice,readTeamBoxOffice} from '../league/box-office.js';
 import {INFRASTRUCTURE_FACILITIES,teamInfrastructure} from '../league/club-infrastructure.js';
+import {COACHING_ROLES,coachBonusLabel,coachingPoolForCareer,teamCoachingStaff} from '../league/coaching-staff.js';
+import {ROLE_PROMISE_TYPES,teamClubhouseChemistry} from '../league/clubhouse-chemistry.js';
 import {resolveCurrentCareerDate} from '../league/fm-calendar.js';
 import {teamMlbPermissionSummary} from '../league/mlb-permissions.js';
 
 const money=new Intl.NumberFormat('es-DO',{style:'currency',currency:'DOP',maximumFractionDigits:0});
 const salary=value=>money.format(value);
 
-function renderOfferResponse(offer,saving){
+function renderOfferResponse(offer,saving,escape=x=>String(x??'')){
   const {assessment}=offer;
-  const {responseTerms,counter,blockedYear,usedNeutral}=assessment;
-  return `<section id="roster-offer-response" tabindex="-1" class="alert ${blockedYear===null&&!counter?'good':'warn'}" aria-label="Respuesta a la oferta">
-    <strong>${counter?'Contraoferta del jugador':'Oferta aceptada por el jugador'}</strong>
-    <p>${responseTerms.seasonCount} ${responseTerms.seasonCount===1?'temporada':'temporadas'}
-      desde ${seasonLabelForYear(responseTerms.startYear)} por ${salary(responseTerms.perSeasonPesos)} por temporada.</p>
+  const {responseTerms,counter,walkedAway,blockedYear,usedNeutral,fmBreakdown}=assessment;
+  const moodMap={
+    satisfecho:{label:'Agente satisfecho',cls:'good'},
+    negociable:{label:'En negociación',cls:'warn'},
+    exigente:{label:'Agente exigente',cls:'warn'},
+    molesto:{label:'Ruptura de mesa',cls:'bad'}
+  };
+  const mood=moodMap[fmBreakdown?.agentMood]??moodMap.negociable;
+  return `<section id="roster-offer-response" tabindex="-1" class="alert ${walkedAway?'error':blockedYear===null&&!counter?'good':'warn'}" aria-label="Respuesta a la oferta">
+    <div class="row-head">
+      <strong>${walkedAway?'El agente se levantó de la mesa':counter?'Contraoferta del agente':'Oferta aceptada por el jugador'}</strong>
+      <span class="tag ${mood.cls}">${mood.label}</span>
+    </div>
+    ${walkedAway
+      ?`<p style="margin-top:6px">La propuesta está demasiado lejos de sus pretensiones (${salary(fmBreakdown?.finalAsk??responseTerms.perSeasonPesos)}) o el rol prometido (${escape(fmBreakdown?.roleLabel??'')}) resulta insuficiente. Ajusta salario, rol o incentivos antes de volver a intentar.</p>`
+      :`<p style="margin-top:6px">${responseTerms.seasonCount} ${responseTerms.seasonCount===1?'temporada':'temporadas'}
+        desde ${seasonLabelForYear(responseTerms.startYear)} por <strong>${salary(responseTerms.perSeasonPesos)}</strong> por temporada.</p>`}
+    ${fmBreakdown?`<p class="small" style="margin-top:4px">
+      Rol (${escape(fmBreakdown.roleLabel)}): <strong>${fmBreakdown.roleImpactPct>0?`+${fmBreakdown.roleImpactPct}%`:`${fmBreakdown.roleImpactPct}%`}</strong> ·
+      Incentivos: <strong>${fmBreakdown.incentiveOffset>0?`-${salary(fmBreakdown.incentiveOffset)}`:'Sin impacto'}</strong> ·
+      Moral (${fmBreakdown.moraleVal}/100): <strong>${fmBreakdown.moraleImpactPct>0?`+${fmBreakdown.moraleImpactPct}%`:`${fmBreakdown.moraleImpactPct}%`}</strong>
+    </p>`:''}
     ${usedNeutral?'<p class="small">La referencia salarial usa una valoración neutral por falta de datos de origen.</p>':''}
-    ${blockedYear===null?`<button type="button" class="button" data-act="confirm-roster-offer" ${saving?'disabled':''}>
+    ${!walkedAway?(blockedYear===null?`<button type="button" class="button primary" data-act="confirm-roster-offer" ${saving?'disabled':''}>
       ${counter?'Aceptar contraoferta':'Confirmar acuerdo'}</button>`
-      :`<p>Estas condiciones superan el presupuesto de ${seasonLabelForYear(blockedYear)}.</p>`}
+      :`<p>Estas condiciones superan el presupuesto de ${seasonLabelForYear(blockedYear)}.</p>`):''}
   </section>`;
 }
 
-function playerContractPanel(player,history,year,saving,escape,offer,draftClauses=null){
+function playerContractPanel(player,history,year,saving,escape,offer,draftClauses=null,developmentMode=false){
   const start=contractStartYear(history,year);
   const renewal=start===year+1;
   const currentRole=playerContractRole(player,history.at(-1));
@@ -118,11 +137,11 @@ function playerContractPanel(player,history,year,saving,escape,offer,draftClause
         </div>
       </details>
       <div class="button-row">
-        <button type="submit" class="button" ${saving?'disabled':''}>${renewal?'Registrar renovación':'Registrar contrato'}</button>
-        <button type="submit" class="button ghost" value="negotiate" ${saving?'disabled':''}>Evaluar oferta</button>
+        <button type="submit" class="button primary" value="negotiate" ${saving?'disabled':''}>Enviar oferta al agente</button>
+        ${developmentMode?`<button type="submit" class="button ghost" ${saving?'disabled':''}>${renewal?'Registrar renovación':'Registrar contrato'}</button>`:''}
       </div>
     </form>
-    ${offer?renderOfferResponse(offer,saving):''}`}
+    ${offer?renderOfferResponse(offer,saving,escape):''}`}
   </section>`;
 }
 
@@ -215,7 +234,11 @@ function renderSummary(team,season,rows,payroll,{dirty,saving,store,logos},escap
 function renderDirectorStrategySection(career,escape){
   const board=readBoardState(career);
   const b=computeBoardBreakdown(career);
-  return `<section class="card" aria-labelledby="director-strategy-title">
+  const ownUid=career.manager?.currentTeamUid;
+  const team=career.teams?.[ownUid];
+  const chem=teamClubhouseChemistry(career,ownUid);
+  const rosterPlayers=(team?.candidatePlayerUids??[]).map(u=>career.players?.[u]).filter(p=>p&&!p.retired).sort((a,b)=>a.name.localeCompare(b.name,'es'));
+  return `<div class="stack"><section class="card" aria-labelledby="director-strategy-title">
     <h2 id="director-strategy-title" class="section-title">Relación con la Directiva y Dirección Técnica</h2>
     <p class="small">Lineamientos institucionales de la gerencia. Las decisiones tácticas de terreno (como la estrategia de robos) se ajustan en <strong>Lineups</strong>.</p>
     <dl class="management-summary" style="margin-top:10px">
@@ -226,7 +249,27 @@ function renderDirectorStrategySection(career,escape){
     <div class="button-row" style="margin-top:12px">
       <button type="button" class="button ghost" data-act="nav" data-id="lineups">Configurar táctica ofensiva en Lineups →</button>
     </div>
-  </section>`;
+  </section>
+  <section class="card" aria-labelledby="clubhouse-chemistry-title">
+    <div class="row-head">
+      <h2 id="clubhouse-chemistry-title" class="section-title">Química de Vestuario y Promesas de Rol</h2>
+      <span class="tag ${chem.score>=62?'good':'warn'}">Química ${chem.score}/100 · ${escape(chem.label)}</span>
+    </div>
+    <p class="small">Los capitanes veteranos estabilizan a los jóvenes. Cumplir las promesas de rol sube la moral; incumplirlas genera quejas en el vestuario.</p>
+    <p class="small" style="margin-top:6px"><strong>Capitanes:</strong> ${chem.captains.length?chem.captains.map(c=>escape(c.name)).join(' · '):'Sin capitanes veteranos (≥ 30 años)'}</p>
+    ${chem.promises.length?`<div class="sponsor-grid" style="margin-top:10px">${chem.promises.map(pr=>`<article class="sponsor-card">
+      <div class="sponsor-card-body">
+        <strong>${escape(pr.name)}</strong>
+        <span class="tag ${pr.status==='FULFILLED'?'good':pr.status==='BROKEN'?'warn':''}">${pr.status==='FULFILLED'?'Cumplida':pr.status==='BROKEN'?'Incumplida':'En seguimiento'}</span>
+        <p class="small">Rol prometido: ${escape(pr.roleLabel)}</p>
+      </div>
+    </article>`).join('')}</div>`:'<p class="small" style="margin-top:8px">Sin promesas de rol activas.</p>'}
+    <form class="form-line" data-act-form="make-role-promise" style="margin-top:12px">
+      <label class="field"><span>Pelotero</span><select class="control" name="playerUid">${rosterPlayers.map(p=>`<option value="${escape(p.playerUid)}">${escape(p.name)} (${escape(p.listedPosition)})</option>`).join('')}</select></label>
+      <label class="field"><span>Promesa de rol</span><select class="control" name="role">${Object.values(ROLE_PROMISE_TYPES).map(r=>`<option value="${escape(r.id)}">${escape(r.label)}</option>`).join('')}</select></label>
+      <button type="submit" class="button primary">Hacer promesa de rol</button>
+    </form>
+  </section></div>`;
 }
 
 function renderBoardSection(career,saving,canMutate,logos,escape){
@@ -440,8 +483,57 @@ function renderSponsorsSection(career,team,sponsorLogos,saving,canMutate,logos,e
   </div>`;
 }
 
+function renderCoachingStaffSection(career,team,saving,canMutate,escape){
+  const staff=teamCoachingStaff(team,career);
+  const pool=coachingPoolForCareer(career);
+  return `<div class="stack">
+    <section class="card" aria-labelledby="coaching-active-title">
+      <h2 id="coaching-active-title" class="section-title">Cuerpo Técnico Activo</h2>
+      <p class="small">Contrata, renueva o reemplaza a tus 4 especialistas. Sus bonos impactan la recuperación física, prevención de lesiones y desarrollo.</p>
+      <div class="sponsor-grid">
+        ${COACHING_ROLES.map(role=>{
+          const coach=staff[role.id];
+          return `<article class="sponsor-card">
+            <div class="sponsor-card-body">
+              <strong>${escape(role.title)}</strong>
+              ${coach?`<span class="tag good">${'★'.repeat(coach.stars??3)} · OVR ${coach.ovr}</span>
+                <div><strong>${escape(coach.name)}</strong> · <span class="small">${escape(coach.specialty)}</span></div>
+                <p class="small">${escape(coachBonusLabel(coach))}</p>
+                <span class="sponsor-amount">${salary(coach.salaryPesos)} / temp · ${coach.yearsRemaining} ${coach.yearsRemaining===1?'año':'años'}</span>`
+                :`<span class="tag warn">Vacante</span><p class="small">${escape(role.impactSummary)}</p>`}
+            </div>
+            ${coach?`<div class="sponsor-card-actions">
+              <button type="button" class="button ghost" data-act="renew-coach" data-id="${escape(role.id)}" ${!canMutate||saving||(coach.yearsRemaining>=3)?'disabled':''}>Renovar (+1 año)</button>
+              <button type="button" class="button ghost" data-act="fire-coach" data-id="${escape(role.id)}" ${!canMutate||saving?'disabled':''}>Despedir</button>
+            </div>`:''}
+          </article>`;
+        }).join('')}
+      </div>
+    </section>
+    <section class="card" aria-labelledby="coaching-market-title">
+      <h2 id="coaching-market-title" class="section-title">Mercado de Cuerpo Técnico (${pool.length})</h2>
+      <div class="sponsor-grid">
+        ${pool.slice(0,16).map(c=>{
+          const roleMeta=COACHING_ROLES.find(r=>r.id===c.role);
+          return `<article class="sponsor-card">
+            <div class="sponsor-card-body">
+              <strong>${escape(c.name)}</strong>
+              <span class="tag">${escape(roleMeta?.title??c.role)} · ${'★'.repeat(c.stars??3)} (OVR ${c.ovr})</span>
+              <p class="small">${escape(c.specialty)} · ${escape(coachBonusLabel(c))}</p>
+              <span class="sponsor-amount">${salary(c.salaryPesos)} · ${c.yearsRemaining} ${c.yearsRemaining===1?'año':'años'}</span>
+            </div>
+            <div class="sponsor-card-actions">
+              <button type="button" class="button primary" data-act="hire-coach" data-id="${escape(c.coachId)}" ${!canMutate||saving?'disabled':''}>Contratar</button>
+            </div>
+          </article>`;
+        }).join('')}
+      </div>
+    </section>
+  </div>`;
+}
+
 export function renderManagement({career,playerUid,query='',contractFilter='',dirty,saving,store,contractOffer,contractIncentiveDraft=null,revisionConflict,
-  section='contratos',logos,sponsorLogos={}},escape){
+  section='contratos',logos,sponsorLogos={},developmentMode=false},escape){
   if(!career)return `<section class="card">
     <p>Abre o crea una carrera para gestionar contratos.</p>
     <div class="button-row">
@@ -460,17 +552,18 @@ export function renderManagement({career,playerUid,query='',contractFilter='',di
   const rows=players.map(player=>contractRow(player,histories[player.playerUid]??[],year));
   const payroll=payrollBudgetYears(year).map(period=>payrollSnapshot(team,period));
   const matches=row=>matchesContractFilter(row.nameAndPosition,row.kind,search,contractFilter);
-  const sections=[['contratos','Contratos'],['nomina','Nómina'],['patrocinadores','Patrocinadores y Finanzas'],['estrategia','Estrategia']];
+  const sections=[['contratos','Contratos'],['nomina','Nómina'],['staff','Cuerpo Técnico'],['patrocinadores','Patrocinadores y Finanzas'],['estrategia','Estrategia']];
   return `<div class="stack">
   ${renderSummary(team,career.universe.seasonLabel,rows,payroll[0]??payrollSnapshot(team,year),{dirty,saving,store,logos},escape)}
   ${renderManagerProfileCard(career,escape,{showLegacyPicker:true,saving,canMutate:!!store&&!revisionConflict})}
   ${renderBoardSection(career,saving,!!store&&!revisionConflict,logos,escape)}
   ${sectionNav('Secciones de gerencia',sections,section)}
   ${sectionPanel('nomina',section,renderPayroll(payroll,year,saving))}
+  ${sectionPanel('staff',section,renderCoachingStaffSection(career,team,saving,!!store&&!revisionConflict,escape))}
   ${sectionPanel('patrocinadores',section,renderSponsorsSection(career,team,sponsorLogos,saving,!!store&&!revisionConflict,logos,escape))}
   ${sectionPanel('estrategia',section,renderDirectorStrategySection(career,escape))}
   ${sectionPanel('contratos',section,`<div class="stack">
-  ${selected?playerContractPanel(selected,histories[playerUid]??[],year,saving,escape,offer,contractIncentiveDraft):''}
+  ${selected?playerContractPanel(selected,histories[playerUid]??[],year,saving,escape,offer,contractIncentiveDraft,developmentMode):''}
   <section class="card club-unit" aria-labelledby="management-contracts-title">
     <div class="row-head">
       <div>

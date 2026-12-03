@@ -207,13 +207,28 @@ function renderTradeColumn(career, team, { side, selectedUids, selectedPickIds, 
       ${list.length > 80 ? `<p class="micro" style="margin:6px 0 0">Mostrando 80 de ${list.length} jugadores. Usa los filtros para acotar.</p>` : ''}
     </div>
     <div class="fm-picks-box">
-      <div class="micro" style="margin-bottom:6px">Picks del Draft (Rondas 1–9)</div>
-      <div class="fm-picks-grid">
-        ${picks.slice(0, 18).map(pk => {
-          const sel = selectedPickIds.includes(pk.pickId);
-          return `<button type="button" class="fm-pick-chip ${sel ? 'is-selected' : ''}" data-act="${pickAct}" data-id="${esc(pk.pickId)}" ${disabled}>
-            <span>${esc(pk.label)}</span>
-          </button>`;
+      <div class="row-head" style="margin-bottom:8px">
+        <span class="micro">Picks del Draft (Rondas 1–9)</span>
+        ${selectedPickIds.length ? `<span class="tag good">${selectedPickIds.length} selec.</span>` : '<span class="micro">Toca una ronda para añadir</span>'}
+      </div>
+      <div class="fm-picks-years">
+        ${[...new Set(picks.map(pk => pk.year))].sort((a, b) => a - b).slice(0, 3).map(yr => {
+          const yearPicks = picks.filter(pk => pk.year === yr).sort((a, b) => (a.round ?? 99) - (b.round ?? 99));
+          return `<div class="fm-picks-year-row">
+            <span class="fm-picks-year-label">${esc(yr)}</span>
+            <div class="fm-picks-round-row">
+              ${yearPicks.map(pk => {
+                const sel = selectedPickIds.includes(pk.pickId);
+                const acquiredFrom = pk.originalTeamUid && pk.originalTeamUid !== teamUid
+                  ? career.teams?.[pk.originalTeamUid]?.short ?? ''
+                  : '';
+                const shortText = acquiredFrom ? `R${pk.round} (${acquiredFrom})` : `R${pk.round}`;
+                return `<button type="button" class="fm-pick-chip fm-pick-badge ${sel ? 'is-selected' : ''} ${acquiredFrom ? 'is-acquired' : ''}" data-act="${pickAct}" data-id="${esc(pk.pickId)}" title="${esc(pk.label)}" ${disabled}>
+                  <span>${esc(shortText)}</span>
+                </button>`;
+              }).join('')}
+            </div>
+          </div>`;
         }).join('')}
       </div>
     </div>

@@ -5,6 +5,9 @@ import {hasShortStarterRest,isFranchisePitcher,starterRest} from './starting-rot
 import {rosterPlanningCalendar} from './roster-planning.js';
 import {teamForRosterDate} from './reentry-membership.js';
 import {careerPitcherRole} from './career-pitcher-roles.js';
+import {realLidomStarterBonus} from './lidom-real-lineups.js';
+import {computePitcherEnergy} from './pitcher-energy.js';
+import {tradePlayerOvr} from './trade-evaluation.js';
 
 export function suggestStartingPitcher(career,date){
   const round=rosterPlanningCalendar(career).find(item=>item.date===date);
@@ -30,12 +33,17 @@ export function suggestStartingPitcher(career,date){
     if(lastStart&&hasShortStarterRest(starterRest({[lastStart]:playerUid},date,playerUid)))continue;
     const player=career.players[playerUid];
     const {arrival}=pitchingFatigue(pitchingWorkload,date,playerUid,day=>careerPitchingStamina(career,player,day));
-    if(arrival>=HIGH_FATIGUE)continue;
+    const energy=computePitcherEnergy(career,team,playerUid,date);
+    if(arrival>=HIGH_FATIGUE||(energy?.pct??100)<70)continue;
     const control=careerProgressionForPlayer(career,player,undefined,date).find(row=>row.activity==='pitching')?.value??null;
-    candidates.push({role,playerUid,name:player.name,control,arrival});
+    const ovr=tradePlayerOvr(playerUid,career)??65;
+    const managerScore=ovr+realLidomStarterBonus(team.teamUid,player);
+    candidates.push({role,playerUid,name:player.name,control,arrival,ovr,managerScore,pct:energy?.pct??100});
   }
   const priority={SP:0,RP:1};
   candidates.sort((a,b)=>(priority[a.role]??2)-(priority[b.role]??2)
+    ||(b.managerScore-a.managerScore)
+    ||(b.ovr-a.ovr)
     ||(b.control??0)-(a.control??0)||a.arrival-b.arrival
     ||a.name.localeCompare(b.name,'es')||a.playerUid.localeCompare(b.playerUid));
   if(!candidates.length)return null;

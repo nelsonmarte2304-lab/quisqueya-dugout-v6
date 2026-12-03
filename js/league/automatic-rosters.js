@@ -6,6 +6,8 @@ import {injuryForDay} from './injuries.js';
 import {finalImportPicks,isFinalDate} from './reentry-membership.js';
 import {careerPitcherRole} from './career-pitcher-roles.js';
 import {depthChartBestRank} from './depth-chart.js';
+import {realLidomBatterBonus,realLidomStarterBonus} from './lidom-real-lineups.js';
+import {tradePlayerOvr} from './trade-evaluation.js';
 
 const weeklyTargets={C:3,'1B':3,'2B':3,'3B':3,SS:3,OF:10,P:25};
 const dailyTargets={C:2,'1B':2,'2B':2,'3B':2,SS:2,OF:5,P:13};
@@ -19,13 +21,22 @@ function fillRoster(existing,pool,players,reviewByUid,targets,max,importLimit,ar
   const options=pool.map(uid=>{
     const player=players[uid];
     const {condition}=rosterConditionReference(player,reviewByUid.get(uid));
+    const teamUid=team?.teamUid??'';
+    const ovr=tradePlayerOvr(uid)??65;
+    const realBonus=player.listedPosition==='P'
+      ?realLidomStarterBonus(teamUid,player)
+      :realLidomBatterBonus(teamUid,player);
     return {uid,player,condition,group:position(player),arrival:arrivalFor(player),
       depthRank:team?depthChartBestRank(team,player):Infinity,
+      managerScore:ovr+realBonus,
+      ovr,
       inLatest:player?.inLatestWeeklyRoster?1:0,
       legacyImport:rosterNationality(player)==='Importado'};
   }).filter(option=>option.arrival<HIGH_FATIGUE)
     .sort((a,b)=>Number(reinforcements.has(b.uid))-Number(reinforcements.has(a.uid))
       ||(a.depthRank===b.depthRank?0:a.depthRank-b.depthRank)
+      ||(b.managerScore-a.managerScore)
+      ||(b.ovr-a.ovr)
       ||(b.inLatest-a.inLatest)
       ||a.arrival-b.arrival||conditionOrder[a.condition]-conditionOrder[b.condition]
       ||a.player.name.localeCompare(b.player.name,'es')||a.uid.localeCompare(b.uid));

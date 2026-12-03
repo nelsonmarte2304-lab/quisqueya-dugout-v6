@@ -199,12 +199,13 @@ test('Bandeja de entrada: ofertas de cambio IA (límite 3-4 días), aceptar, rec
   const offerMsg = generateIncomingTradeOffer(career, date1);
   assert.ok(offerMsg, 'Genera oferta entrante válida');
   assert.equal(offerMsg.category, 'trade_offer');
-  assert.equal(offerMsg.tradeOffer.rivalOfferedUids.length, 1);
-  assert.equal(offerMsg.tradeOffer.userRequestedUids.length, 1);
+  assert.ok(offerMsg.tradeOffer.rivalOfferedUids.length >= 1 && offerMsg.tradeOffer.rivalOfferedUids.length <= 3);
+  assert.ok(offerMsg.tradeOffer.userRequestedUids.length >= 1 && offerMsg.tradeOffer.userRequestedUids.length <= 3);
 
   const rivalOvr = offerMsg.tradeOffer.rivalOvr;
   const userOvr = offerMsg.tradeOffer.userOvr;
-  assert.ok(Math.abs(rivalOvr - userOvr) <= 4 || offerMsg.tradeOffer.isProspect);
+  const asymmetricPkg = offerMsg.tradeOffer.rivalOfferedUids.length !== offerMsg.tradeOffer.userRequestedUids.length;
+  assert.ok(Math.abs(rivalOvr - userOvr) <= 6 || offerMsg.tradeOffer.isProspect || asymmetricPkg);
 
   // Inyectar oferta y verificar límite de frecuencia (al día siguiente NO debe generar otra)
   career = {

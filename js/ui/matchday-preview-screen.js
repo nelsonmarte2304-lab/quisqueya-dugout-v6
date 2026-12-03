@@ -99,12 +99,12 @@ export function renderMatchdayPreview({preview,career,logos={},playerPhotos={},s
         ${renderStarterDuelCard('Abridor Visitante',header.awayTeam,header.duel.away,career,logos,playerPhotos,esc)}
         ${renderStarterDuelCard('Abridor Local',header.homeTeam,header.duel.home,career,logos,playerPhotos,esc)}
       </div>
-      ${header.umpireCrew?`<div class="matchday-umpires-card" aria-label="Cuerpo Arbitral Oficial LIDOM">
-        <div class="matchday-umpires-head">
-          <span class="micro">Cuerpo Arbitral Oficial LIDOM</span>
-          <span class="tag">${esc(header.umpireCrew.Home?.tendencyLabel??'Equilibrado')}</span>
-        </div>
-        <div class="matchday-umpires-grid">
+      ${header.umpireCrew?`<details class="matchday-umpires-card matchday-umpires-details" aria-label="Cuerpo Arbitral Oficial LIDOM">
+        <summary class="matchday-umpires-head" style="cursor:pointer">
+          <span class="micro">Cuerpo Arbitral · Home: <strong>${esc(header.umpireCrew.Home?.name??'')}</strong> (${esc(header.umpireCrew.Home?.tendencySummary??'')})</span>
+          <span class="tag">${esc(header.umpireCrew.Home?.tendencyLabel??'Equilibrado')} ▾</span>
+        </summary>
+        <div class="matchday-umpires-grid" style="margin-top:8px">
           <div class="matchday-umpire-slot is-home-plate">
             <span class="umpire-pos-badge">Home</span>
             <div>
@@ -117,15 +117,21 @@ export function renderMatchdayPreview({preview,career,logos={},playerPhotos={},s
             <strong>${esc(header.umpireCrew[basePos]?.name??'')}</strong>
           </div>`).join('')}
         </div>
-      </div>`:''}
+      </details>`:''}
     </section>
 
-    <div class="banner matchday-isolation-banner" role="status">
-      <div>
-        <strong>Alineación temporal del partido (${esc(ownSideLabel)}):</strong> Los cambios que hagas aquí aplican únicamente a este encuentro y <strong>no modifican ni sobrescriben</strong> tu Lineup base guardado en la pestaña Lineups. Solo puedes usar jugadores activos en tu <strong>Roster Diario</strong> de hoy (${preview.dailyUids.length} inscritos).
+    <section class="card matchday-actions-bar matchday-actions-top" aria-label="Acciones rápidas del partido">
+      <div class="matchday-actions-status">
+        <span class="tag ${validation.ready?'good':'warn'}">${validation.ready?'Listo (9/9 + Abridor)':'Alineación incompleta'}</span>
+        <span class="small">Roster Diario: <strong>${preview.dailyUids.length}</strong> inscritos · Cambios solo para hoy</span>
       </div>
-      <button type="button" class="button ghost" data-act="matchday-toggle-daily-editor" ${saving?'disabled':''}>${dailyEditorOpen?'Cerrar editor de Roster Diario':'Ajustar Roster Diario de Hoy'}</button>
-    </div>
+      <div class="button-row">
+        <button type="button" class="button ghost" data-act="matchday-cancel" ${saving?'disabled':''}>Volver</button>
+        <button type="button" class="button ghost" data-act="matchday-toggle-daily-editor" ${saving?'disabled':''}>${dailyEditorOpen?'Cerrar Roster Diario':'Ajustar Roster Diario'}</button>
+        <button type="button" class="button ${preview.preferredMode==='sim'?'primary':''}" data-act="matchday-confirm-sim" ${ready?'':'disabled'}>Simular</button>
+        <button type="button" class="button ${preview.preferredMode!=='sim'?'primary':''}" data-act="matchday-confirm-live" ${ready?'':'disabled'}>Iniciar Play by Play ▶</button>
+      </div>
+    </section>
 
     ${dailyEditorOpen?(()=>{
       const ownClub=career.teams[preview.ownTeamUid];

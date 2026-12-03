@@ -2,6 +2,7 @@ import {hasMlbStatus,readManagerProfile} from '../core/manager-profile.js';
 import {seasonLabelForYear,seasonYear} from './calendar-seasons.js';
 import {careerSeasonStats} from './career-season-stats.js';
 import {CONTRACT_ROLES,inferContractRole} from './contract-roles.js';
+import {playerMoraleValue} from './player-morale.js';
 import {FIRST_SEASON_YEAR} from './regular-schedule.js';
 import {tradePlayerOvr} from './trade-evaluation.js';
 
@@ -169,13 +170,44 @@ export function assessRosterOffer(career,playerUid,terms,options={}){
     askFactor*=(1-modifiers.mlbNegotiationDiscount);
   }
   const adjustedTermAsk=askFactor===1?termAsk:Math.round(termAsk*askFactor);
+  const ovr=tradePlayerOvr(playerUid,career)??average;
+  const ROLE_TIER={estrella:4,rotacion_principal:4,cerrador_estelar:4,titular:3,preparador:3,intermediarios:3,utilidad:2,situacional:2,relevo_largo:2,emergencia:1,prospecto:1,depth_pitcher:1};
+  const expectedTier=ovr>=82?4:ovr>=74?3:ovr>=67?2:1;
+  const offeredRole=agreement.rolContrato??inferContractRole(player);
+  const offeredTier=ROLE_TIER[offeredRole]??expectedTier;
+  const roleDiff=offeredTier-expectedTier;
+  const roleImpactPct=roleDiff>=1?-7:roleDiff===0?0:roleDiff===-1?9:18;
+  const moraleVal=playerMoraleValue(player);
+  const moraleImpactPct=moraleVal>=78?-6:moraleVal<=38?10:0;
+  const incentiveBonusTotal=(agreement.incentives?.clauses??[]).reduce((s,c)=>s+(Number(c.bonusPesos)||0),0);
+  const incentiveOffset=Math.min(Math.round(adjustedTermAsk*0.20),Math.round(incentiveBonusTotal*0.45));
+  const fmAsk=Math.max(100000,Math.round(adjustedTermAsk*(1+(roleImpactPct+moraleImpactPct)/100))-incentiveOffset);
+
   const renewal=agreement.startYear>agreement.registeredYear;
   const previousSalary=renewal?team.rosterContracts[playerUid].at(-1).perSeasonPesos:0;
-  const requestedSalary=Math.max(adjustedTermAsk,previousSalary);
+  const requestedSalary=Math.max(fmAsk,previousSalary);
+  const ratio=requestedSalary>0?agreement.perSeasonPesos/requestedSalary:1;
+  const walkedAway=ratio<0.55||(roleDiff<=-2&&ratio<0.85);
+  const counter=!walkedAway&&requestedSalary>agreement.perSeasonPesos;
+  const agentMood=walkedAway?'molesto':ratio<0.90?'exigente':counter?'negociable':'satisfecho';
   const responseTerms={...agreement,perSeasonPesos:Math.max(agreement.perSeasonPesos,requestedSalary)};
   return {
-    responseTerms,counter:requestedSalary>agreement.perSeasonPesos,usedNeutral:!ratings.length,
-    blockedYear:firstOverBudgetYear(team,responseTerms)
+    responseTerms,
+    counter,
+    walkedAway,
+    usedNeutral:!ratings.length,
+    blockedYear:firstOverBudgetYear(team,responseTerms),
+    fmBreakdown:{
+      roleLabel:CONTRACT_ROLES[offeredRole]?.label??offeredRole,
+      roleImpactPct,
+      incentiveBonusTotal,
+      incentiveOffset,
+      moraleVal,
+      moraleImpactPct,
+      agentMood,
+      walkedAway,
+      finalAsk:requestedSalary
+    }
   };
 }
 

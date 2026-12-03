@@ -22,7 +22,139 @@ const baseNames={first:'1ra',second:'2da',third:'3ra'};
 const buntNames={BUNT_HIT:'Toque para embasarse',SAC_BUNT:'Toque de sacrificio',SAFETY_SQUEEZE:'Toque para anotar'};
 const DEF_FIELD_GRID=['P','C','1B','2B','3B','SS','LF','CF','RF','DH'];
 
-function recentPitchSequence(match,escape,decisions=null,absAnimation=null){
+function baseDiamondSvg(bases, tone = 'crimson'){
+  const fill = tone === 'gold' ? '#facc15' : '#ef4444';
+  const stroke = tone === 'gold' ? 'rgba(250,204,21,0.55)' : 'rgba(248,113,113,0.55)';
+  const b1 = bases?.first ? fill : 'rgba(15,23,42,0.85)';
+  const b2 = bases?.second ? fill : 'rgba(15,23,42,0.85)';
+  const b3 = bases?.third ? fill : 'rgba(15,23,42,0.85)';
+  return `<svg class="pbrd-bases-svg" viewBox="0 0 46 36" aria-hidden="true">
+    <polygon points="23,4 30,11 23,18 16,11" fill="${b2}" stroke="${stroke}" stroke-width="1.6"/>
+    <polygon points="34,15 41,22 34,29 27,22" fill="${b1}" stroke="${stroke}" stroke-width="1.6"/>
+    <polygon points="12,15 19,22 12,29 5,22" fill="${b3}" stroke="${stroke}" stroke-width="1.6"/>
+  </svg>`;
+}
+
+function outDotsHtml(outs, tone = 'crimson'){
+  return `<span class="pbrd-outs-dots tone-${tone}" aria-hidden="true">${[0,1,2].map(i => `<span class="pbrd-out-dot ${i < outs ? 'is-on' : ''}"></span>`).join('')}</span>`;
+}
+
+function pitcherHoyMix(match, pitcherUid){
+  const counts = new Map();
+  let total = 0;
+  let strikes = 0;
+  let balls = 0;
+  for(const ev of match.events ?? []){
+    if(ev.type !== 'PITCH_RESOLVED' || ev.pitcherUid !== pitcherUid) continue;
+    total++;
+    const code = ev.pitch?.pitchType ?? 'FF';
+    counts.set(code, (counts.get(code) ?? 0) + 1);
+    if(ev.outcome === 'BALL' || ev.outcome === 'HBP') balls++;
+    else strikes++;
+  }
+  const rows = [...counts.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 4)
+    .map(([code, n]) => ({
+      code,
+      label: (pitchNames[code] ?? code).split(' ')[0],
+      pct: total ? Math.round((n / total) * 100) : 0
+    }));
+  return { total, strikes, balls, rows };
+}
+
+function onDeckBatters(match, batting){
+  const lineup = match.teams?.[batting]?.lineup ?? [];
+  if(!lineup.length) return [];
+  const idx = match.batterIndex?.[batting] ?? 0;
+  return [1, 2].map(offset => lineup[(idx + offset) % lineup.length]).filter(Boolean);
+}
+
+function renderDueUpCard(match, batting, fielding, pitch, name, career, playerPhotos, escape){
+  const lastHalfIdx = match.events.findLastIndex(ev => ev.type === 'HALF_STARTED');
+  const pitchesThisHalf = (lastHalfIdx >= 0 ? match.events.slice(lastHalfIdx + 1) : match.events)
+    .some(ev => ev.type === 'PITCH_RESOLVED');
+  if(pitchesThisHalf || match.status !== 'IN_PROGRESS') return '';
+  const lineup = match.teams?.[batting]?.lineup ?? [];
+  if(!lineup.length) return '';
+  const idx = match.batterIndex?.[batting] ?? 0;
+  const dueThree = [0, 1, 2].map(off => lineup[(idx + off) % lineup.length]).filter(Boolean);
+  const pitHand = playerHandedness(pitch);
+  const halfLabel = `${match.half === 'TOP' ? 'ALTA' : 'BAJA'} ${match.inning}ª`;
+  return `<div class="pbrd-dueup-overlay" data-dueup-key="${match.inning}-${match.half}" role="status" aria-label="Por batear en ${halfLabel}">
+    <div class="pbrd-dueup-head">
+      <span class="pbrd-dueup-title">POR BATEAR · ${halfLabel}</span>
+      <div class="pbrd-dueup-pitcher">
+        ${avatarFor(pitch, match.teams[fielding].teamUid, career, playerPhotos, escape, name(pitch))}
+        <span>Contra <strong>${escape(name(pitch))}</strong> <small>(${pitHand.lanzamiento === 'Z' ? 'Zurdo' : 'Derecho'})</small></span>
+      </div>
+    </div>
+    <div class="pbrd-dueup-list">
+      ${dueThree.map((b, i) => {
+        const bh = playerHandedness(b);
+        const handText = bh.bateo === 'Z' ? 'zurdo' : bh.bateo === 'A' ? 'ambidextro' : 'derecho';
+        return `<div class="pbrd-dueup-row">
+          ${avatarFor(b.playerUid, match.teams[batting].teamUid, career, playerPhotos, escape, b.name)}
+          <div>
+            <strong>${i + 1}. ${escape(b.name)}</strong>
+            <span class="small">${escape(b.position)} · ${handText}</span>
+          </div>
+        </div>`;
+      }).join('')}
+    </div>
+  </div>`;
+}
+
+function renderAbsChallengesCard(match, name, escape){
+  const absChallenges = match.absChallenges ?? { home: 2, away: 2 };
+  const awayShort = match.teams?.away?.short ?? match.teams?.away?.name ?? 'Vis';
+  const homeShort = match.teams?.home?.short ?? match.teams?.home?.name ?? 'Loc';
+  const events = (match.events ?? []).filter(ev => ev.type === 'ABS_CHALLENGE_RESOLVED');
+  const seen = new Set();
+  const rows = [];
+  for(const ev of events){
+    const ch = ev;
+    const key = `${ev.inning ?? ''}-${ev.half ?? ''}-${ch.pitcherUid ?? ''}-${ch.batterUid ?? ''}-${ch.pitchSequence ?? ch.sequence ?? rows.length}`;
+    if(seen.has(key)) continue;
+    seen.add(key);
+    const inn = ev.inning ?? ch.inning ?? match.inning;
+    const half = ev.half ?? ch.half ?? 'TOP';
+    const arrow = half === 'TOP' ? '▲' : '▼';
+    const cSide = ch.challengerSide ?? (half === 'TOP' ? 'away' : 'home');
+    const cTeam = cSide === 'home' ? homeShort : awayShort;
+    const isDefense = ch.challengerRole === 'DEFENSE' || ch.challengerRole === 'PITCHER' || ch.challengerRole === 'CATCHER';
+    const pName = ch.pitcherUid ? name(ch.pitcherUid).split(' ').at(-1) : '';
+    const bName = ch.batterUid ? name(ch.batterUid) : 'bateador';
+    const callText = ch.overturned
+      ? (ch.calledOutcome === 'BALL' ? 'bola cambiada a strike' : 'strike cambiado a bola')
+      : (ch.calledOutcome === 'BALL' ? 'bola confirmada' : 'strike confirmado');
+    const desc = isDefense
+      ? `reto de la defensa${pName ? ` (${pName})` : ''} a ${bName} · ${callText}`
+      : `reto de ${bName} · ${callText}`;
+    rows.push({
+      arrow,
+      inn,
+      cTeam,
+      desc,
+      won: Boolean(ch.overturned)
+    });
+  }
+  return `<details class="pbrd-abs-log" ${rows.length ? 'open' : ''} aria-label="Retos ABS que quedan">
+    <summary class="pbrd-abs-head">
+      <span>Retos ABS que quedan ▾</span>
+      <span class="pbrd-abs-counts">${escape(awayShort)} <strong>${absChallenges.away}</strong> · ${escape(homeShort)} <strong>${absChallenges.home}</strong></span>
+    </summary>
+    ${rows.length ? `<ul class="pbrd-abs-list">
+      ${rows.map(r => `<li class="pbrd-abs-row">
+        <span class="pbrd-abs-dot ${r.won ? 'is-won' : 'is-lost'}" aria-hidden="true"></span>
+        <span class="pbrd-abs-text">${r.arrow}${r.inn}ª · <strong>${escape(r.cTeam)}</strong> · ${escape(r.desc)}</span>
+        <strong class="pbrd-abs-res ${r.won ? 'is-won' : 'is-lost'}">${r.won ? 'Ganó' : 'Perdió'}</strong>
+      </li>`).join('')}
+    </ul>` : '<p class="small" style="margin:6px 0 0">Sin retos ABS solicitados aún en el partido.</p>'}
+  </details>`;
+}
+
+function recentPitchSequence(match,escape,decisions=null,absAnimation=null,name=()=>'Jugador'){
   const lastTurn=match.events.findLastIndex(event=>event.type==='PLATE_APPEARANCE_ENDED'||event.type==='HALF_STARTED');
   const current=match.events.slice(lastTurn+1).filter(event=>event.type==='PITCH_RESOLVED');
   const prior=match.events[lastTurn]?.type==='PLATE_APPEARANCE_ENDED'
@@ -37,27 +169,41 @@ function recentPitchSequence(match,escape,decisions=null,absAnimation=null){
   const absChallenges=match.absChallenges??{home:2,away:2};
   const activeAbs=absAnimation??null;
   const laserPt=activeAbs?.laserPoint??{x:50,y:50};
+  const activeFielding=match.half==='TOP'?'home':'away';
+  const hoyMix=pitcherHoyMix(match,match.activePitchers[activeFielding]);
+  const lastPitchEv=recent.at(-1)??null;
   return `<section class="live-pitch-tracker" aria-label="Cuadro de strike">
     <div>
       <div class="live-zone-head">
         <h3>Cuadro de strike</h3>
         ${homeUmp?`<span class="umpire-zone-chip" title="${escape(homeUmp.tendencySummary??'')}">Home: <strong>${escape(homeUmp.name)}</strong> · ${escape(homeUmp.tendencyLabel)}</span>`:''}
       </div>
-      <div class="live-zone">
-        <span class="live-zone-square" aria-hidden="true"></span>
-        ${recent.map((event,index)=>{
-          const spot=pitchLocation(event.pitch);
-          if(!spot)return '';
-          const label=`${from+index+1}. ${labels[event.outcome]??'Lanzamiento'} · ${spot.inside?'En zona':'Fuera de zona'}`;
-          return `<span class="live-pitch-dot ${spot.inside?'inside':'outside'} ${index===recent.length-1?'last':''}"
-            style="--x:${spot.x}%;--y:${spot.y}%" title="${escape(label)}" aria-label="${escape(label)}">${from+index+1}</span>`;
-        }).join('')}
+      <div class="pbrd-strikezone-stage" aria-label="Zona de strike PlayCast">
+        <div class="pbrd-zone-row">
+          ${hoyMix.rows.length?`<div class="pbrd-hoy-overlay">
+            <div class="pbrd-hoy-title">HOY</div>
+            ${hoyMix.rows.map(r=>`<div class="pbrd-hoy-row"><span>${escape(r.label)}</span><b>${r.pct}%</b></div>`).join('')}
+            <div class="pbrd-hoy-sb"><span class="is-s">${hoyMix.strikes} S</span><span class="is-b">${hoyMix.balls} B</span></div>
+          </div>`:''}
+          <div class="pbrd-zone-box">
+            <div class="pbrd-zone-grid-3x3" aria-hidden="true"></div>
+            ${recent.map((event,index)=>{
+              const spot=pitchLocation(event.pitch);
+              if(!spot)return '';
+              const outcome=event.outcome;
+              const colorCls=outcome==='FAIR_CONTACT'?'is-contact':(outcome==='BALL'||outcome==='HBP')?'is-ball':'is-strike';
+              const label=`${from+index+1}. ${labels[outcome]??'Lanzamiento'} · ${spot.inside?'En zona':'Fuera de zona'}`;
+              return `<span class="pbrd-pitch-dot ${colorCls} ${index===recent.length-1?'last':''}"
+                style="--x:${spot.x}%;--y:${spot.y}%" title="${escape(label)}" aria-label="${escape(label)}">${from+index+1}</span>`;
+            }).join('')}
+          </div>
+        </div>
+        <div class="pbrd-telemetry-bar">
+          ${lastPitchEv?`<strong>${escape(pitchNames[lastPitchEv.pitch?.pitchType]??lastPitchEv.pitch?.pitchType??'Pitcheo')} ${lastPitchEv.pitch?.velocityMph?`${lastPitchEv.pitch.velocityMph} mph`:''}</strong> · <span>${escape(labels[lastPitchEv.outcome]??'Lanzamiento')}</span>`:'<span>Esperando el primer lanzamiento…</span>'}
+        </div>
       </div>
-      <div class="abs-status-bar" aria-label="Estado de Retos ABS">
-        <span class="abs-count-chip">ABS Vis: <strong>${absChallenges.away}</strong></span>
-        <span class="abs-count-chip">ABS Loc: <strong>${absChallenges.home}</strong></span>
-      </div>
-      <p class="small">Verde · En zona. Ámbar · Fuera. Ubicación estimada.${absBonus>0?` · Lectura ABS activa (+${Math.round(absBonus*100)}% precisión)`:''}</p>
+      ${renderAbsChallengesCard(match, name, escape)}
+      <p class="small">Rojo · Strike/Foul · Verde · Bola · Azul · Contacto.${absBonus>0?` · Lectura ABS activa (+${Math.round(absBonus*100)}% precisión)`:''}</p>
     </div>
     <div class="live-sequence"><h3>${current.length?'Secuencia del turno':recent.length?'Último turno':'Secuencia del turno'}</h3>
     ${recent.length?`<ol start="${from+1}">
@@ -338,6 +484,15 @@ export function renderCareerLive({fixture,session,teamUid,choices,saving,result,
   const batHand=playerHandedness(atBat);
   const pitHand=playerHandedness(pitch);
   const platoon=platoonAdjustment(atBat,pitch);
+  const nextUp=onDeckBatters(match,batting);
+  const teamHits={
+    away:(match.events??[]).filter(ev=>ev.type==='PLATE_APPEARANCE_ENDED'&&ev.half==='TOP'&&['SINGLE','DOUBLE','TRIPLE','HOME_RUN'].includes(ev.outcome)).length,
+    home:(match.events??[]).filter(ev=>ev.type==='PLATE_APPEARANCE_ENDED'&&ev.half==='BOTTOM'&&['SINGLE','DOUBLE','TRIPLE','HOME_RUN'].includes(ev.outcome)).length
+  };
+  const teamErrors={
+    away:(match.events??[]).filter(ev=>ev.type==='PLATE_APPEARANCE_ENDED'&&ev.half==='BOTTOM'&&ev.outcome==='ERROR').length,
+    home:(match.events??[]).filter(ev=>ev.type==='PLATE_APPEARANCE_ENDED'&&ev.half==='TOP'&&ev.outcome==='ERROR').length
+  };
   const activeDefOop=match.teams[fielding].lineup.filter(p=>p.position!=='DH').map(p=>{
     const fam=positionFamiliarity(career?.players?.[p.playerUid]??p.playerUid,p.position);
     return fam.tier==='OUT_OF_POSITION'?{name:p.name,position:p.position,severity:fam.severity,positionName:fam.positionName}:null;
@@ -375,22 +530,43 @@ export function renderCareerLive({fixture,session,teamUid,choices,saving,result,
       aria-expanded="${boxOpen}" aria-controls="live-box-panel" ${disabled}>Box Score en vivo</button>
     <button type="button" class="button ghost" data-act="live-calendar" ${disabled}>Volver al calendario</button>
     <button type="button" class="button ghost" data-act="live-abandon" ${disabled}>Abandonar partido</button></div>
-    <section class="card live-score" aria-labelledby="live-title">
-      <div class="team-identity">${lidomLogo(teamLogos,{size:'sm'})}<h2 class="section-title" id="live-title" tabindex="-1" style="margin:0">${escape(fixture.stageLabel??'Jornada '+fixture.round)}</h2></div>
-      <p class="small">${escape(scheduleDateLabel(fixture.date))} · ${escape(stadium?.name??'Estadio por confirmar')}${match.rules?.regulationInnings===7?' · Doble Cartelera (7 inn.)':fixture.isSuspendedContinuation?' · Reanudación Juego Suspendido (9 inn.)':''}</p>
-      ${match.careerBoxOffice?`<p class="small"><strong>Taquilla:</strong> ${match.careerBoxOffice.attendance.toLocaleString('es-DO')} aficionados (${match.careerBoxOffice.occupancyPct}%)${match.careerBoxOffice.themeNight&&match.careerBoxOffice.themeNight!=='none'?` · ${escape(match.careerBoxOffice.themeLabel)}`:''}${match.careerBoxOffice.hostileCrowdActive?' · <span class="tag warn">Estadio >90%: Presión al bullpen visitante</span>':''}</p>`:''}
-      ${match.rainDelayCooling?.[pitch]?`<p class="small"><span class="tag warn">Lluvia: lanzador enfriado tras pausa breve (-control / -mph)</span></p>`:''}
-      ${homeSponsor?`<div class="live-sponsor-bar"><span class="micro">Transmisión presentada por</span>${renderSponsorBadge(homeSponsor,sponsorLogos,escape,{compact:true})}</div>`:''}
-      <div class="live-scoreboard" aria-label="Marcador">
-        <strong>${teamLogo(teamLogos,match.teams.away.teamUid)}${escape(match.teams.away.name)} <span>${match.score.away}</span></strong>
-        <span class="live-frame">${frame}</span>
-        <strong><span>${match.score.home}</span> ${escape(match.teams.home.name)}${teamLogo(teamLogos,match.teams.home.teamUid)}</strong>
+    <section class="card live-score pbrd-scoreboard-wrap" aria-labelledby="live-title">
+      <div class="pbrd-top-meta">
+        <div class="team-identity">
+          <span class="pbrd-live-badge"><span class="pbrd-live-dot" aria-hidden="true"></span>${result?'FINAL':'EN VIVO'}</span>
+          ${lidomLogo(teamLogos,{size:'sm'})}
+          <h2 class="section-title" id="live-title" tabindex="-1" style="margin:0">${escape(fixture.stageLabel??'Jornada '+fixture.round)}</h2>
+        </div>
+        <span class="small">${escape(scheduleDateLabel(fixture.date))} · ${escape(stadium?.name??'Estadio por confirmar')}</span>
       </div>
-      <div class="scroll-table live-lines"><table aria-label="Carreras por entrada">
-        <thead><tr><th scope="col">Equipo</th>${innings.map(i=>`<th scope="col">${i}</th>`).join('')}<th scope="col">C</th></tr></thead>
-        <tbody>${['away','home'].map(side=>`<tr><th scope="row">${escape(match.teams[side].name)}</th>${innings.map(i=>
-          `<td>${match.innings[side][i-1]??'–'}</td>`).join('')}<td><b>${match.score[side]}</b></td></tr>`).join('')}</tbody>
+      <div class="pbrd-hero-card" aria-label="Marcador">
+        <div class="pbrd-team-col">
+          ${teamLogo(teamLogos,match.teams.away.teamUid,{size:'md'})}
+          <strong class="pbrd-team-name">${escape(match.teams.away.short??match.teams.away.name)}</strong>
+          <div class="pbrd-team-score">${match.score.away}${!result&&batting==='away'?'<span class="pbrd-batting-dot" title="Al bate"></span>':''}</div>
+        </div>
+        <div class="pbrd-center-cluster">
+          <span class="pbrd-inning-pill">${result?'FINAL':`${match.half==='TOP'?'▲':'▼'} ${match.inning}ª`}</span>
+          ${baseDiamondSvg(match.bases,'crimson')}
+          <div class="pbrd-count-outs">
+            <strong>${match.count.balls}-${match.count.strikes}</strong>
+            ${outDotsHtml(match.outs,'crimson')}
+          </div>
+        </div>
+        <div class="pbrd-team-col">
+          ${teamLogo(teamLogos,match.teams.home.teamUid,{size:'md'})}
+          <strong class="pbrd-team-name">${escape(match.teams.home.short??match.teams.home.name)}</strong>
+          <div class="pbrd-team-score">${match.score.home}${!result&&batting==='home'?'<span class="pbrd-batting-dot" title="Al bate"></span>':''}</div>
+        </div>
+      </div>
+      ${match.careerBoxOffice?`<p class="small" style="margin:6px 0 0"><strong>Taquilla:</strong> ${match.careerBoxOffice.attendance.toLocaleString('es-DO')} aficionados (${match.careerBoxOffice.occupancyPct}%)${match.careerBoxOffice.hostileCrowdActive?' · <span class="tag warn">Estadio >90%: Presión al bullpen</span>':''}</p>`:''}
+      ${match.rainDelayCooling?.[pitch]?`<p class="small"><span class="tag warn">Lluvia: lanzador enfriado tras pausa breve (-control / -mph)</span></p>`:''}
+      <div class="scroll-table live-lines pbrd-linescore"><table aria-label="Carreras por entrada">
+        <thead><tr><th scope="col">Equipo</th>${innings.map(i=>`<th scope="col" class="${!result&&i===match.inning?'pbrd-active-inn':''}">${i}</th>`).join('')}<th scope="col">C</th><th scope="col">H</th><th scope="col">E</th></tr></thead>
+        <tbody>${['away','home'].map(side=>`<tr><th scope="row">${escape(match.teams[side].short??match.teams[side].name)}</th>${innings.map(i=>
+          `<td class="${!result&&i===match.inning?'pbrd-active-inn':''}">${match.innings[side][i-1]??'–'}</td>`).join('')}<td><b>${match.score[side]}</b></td><td>${teamHits[side]}</td><td>${teamErrors[side]}</td></tr>`).join('')}</tbody>
       </table></div>
+      ${homeSponsor?`<div class="live-sponsor-bar"><span class="micro">Presentado por</span>${renderSponsorBadge(homeSponsor,sponsorLogos,escape,{compact:true})}</div>`:''}
       ${umpireCrew?`<div class="live-umpires-hud" aria-label="Cuarteta arbitral LIDOM">
         <span class="live-umpire-chip is-home"><strong>Home:</strong> ${escape(umpireCrew.Home?.name??'')} · <em>${escape(umpireCrew.Home?.tendencyLabel??'')}</em></span>
         <span class="live-umpire-chip"><strong>1B:</strong> ${escape(umpireCrew['1B']?.name??'')}</span>
@@ -399,22 +575,42 @@ export function renderCareerLive({fixture,session,teamUid,choices,saving,result,
       </div>`:''}
     </section>
     <div class="live-grid">
-      <section class="card live-field" aria-label="Situación del juego">
-        <p class="live-count"><strong>${match.count.balls} ${match.count.balls===1?'bola':'bolas'}</strong>
-          <strong>${match.count.strikes} ${match.count.strikes===1?'strike':'strikes'}</strong>
-          <strong>${match.outs} ${match.outs===1?'out':'outs'}</strong></p>
-        ${renderLivePitcherCondition(condition,name(pitch),escape)}
-        <div class="live-matchup-duel" aria-label="Duelo de manos">
-          <span><strong>Lanza:</strong> ${escape(name(pitch))} <span class="bt-pill">${escape(pitHand.lanzamiento)}</span></span>
-          <span><strong>Batea:</strong> ${escape(atBat.name)} <span class="bt-pill">${escape(batHand.bateo)}</span></span>
-          <span class="platoon-pill platoon-${platoon.advantage.toLowerCase()}">${escape(platoon.label)}</span>
+      <section class="card live-field pbrd-playcast-panel" aria-label="PlayCast PlayBall RD">
+        <div class="pbrd-matchup-strip">
+          <div class="pbrd-duel-person">
+            ${avatarFor(atBat.playerUid,match.teams[batting].teamUid,career,playerPhotos,escape,atBat.name)}
+            <div>
+              <span class="micro">Al bate · ${escape(batHand.bateo==='Z'?'Zurdo':batHand.bateo==='A'?'Ambidextro':'Derecho')}</span>
+              <strong>${escape(atBat.name)}</strong>
+              <span class="platoon-pill platoon-${platoon.advantage.toLowerCase()}">${escape(platoon.label)}</span>
+            </div>
+          </div>
+          <div class="pbrd-strip-center">
+            <span class="micro">${result?'FINAL':`${match.half==='TOP'?'▲':'▼'} ${match.inning}`}</span>
+            <strong class="pbrd-strip-count">${match.count.balls}-${match.count.strikes}</strong>
+            ${baseDiamondSvg(match.bases,'gold')}
+            ${outDotsHtml(match.outs,'gold')}
+          </div>
+          <div class="pbrd-duel-person is-right">
+            <div>
+              <span class="micro">Lanza · ${escape(pitHand.lanzamiento==='Z'?'Zurdo':'Derecho')}</span>
+              <strong>${escape(name(pitch))}</strong>
+              <span class="small">${pitchCount} lanz. · Res. ${condition.remainingPercent}%</span>
+            </div>
+            ${avatarFor(pitch,match.teams[fielding].teamUid,career,playerPhotos,escape,name(pitch))}
+          </div>
         </div>
+        ${renderLivePitcherCondition(condition,name(pitch),escape)}
         ${activeDefOop.length?`<div class="oop-alert ${hasCriticalOop?'critical':'warning'}" role="alert">
           <strong>${hasCriticalOop?'⚠ Alerta crítica en defensa':'⚠ Aviso defensivo'}</strong>
           <span>${activeDefOop.map(item=>`Advertencia: ${escape(item.name)} está jugando fuera de posición como ${escape(item.positionName)}`).join(' · ')}</span>
         </div>`:''}
-        ${renderLiveField(match,fielding,atBat,name,escape,{speed,bullpenWarmup:decisions.bullpenWarmup,stadiumId:stadium?.id??'quisqueya',ownSide,defensiveFormation,absAnimation})}
-        <p role="status" class="live-latest">${escape(latest)}</p>
+        <div class="pbrd-field-wrap">
+          ${renderLiveField(match,fielding,atBat,name,escape,{speed,bullpenWarmup:decisions.bullpenWarmup,stadiumId:stadium?.id??'quisqueya',ownSide,defensiveFormation,absAnimation})}
+          ${result?'':renderDueUpCard(match,batting,fielding,pitch,name,career,playerPhotos,escape)}
+        </div>
+        ${nextUp.length?`<div class="pbrd-ondeck-bar"><span class="micro">PRÓXIMOS</span> ${nextUp.map(b=>`<strong>${escape(b.name)}</strong> <small>(${escape(b.position)})</small>`).join(' · ')}</div>`:''}
+        <p role="status" class="live-latest pbrd-last-play"><strong>Última jugada:</strong> ${escape(latest)}</p>
       </section>
       ${result?`<section class="card live-final-card ${isWalkOff?'is-walkoff':''}" aria-label="Final del partido">
         <span class="fm-phase-pill">${isWalkOff?'¡WALK-OFF! · FINAL':'FINAL DEL PARTIDO'}</span>
@@ -451,7 +647,7 @@ export function renderCareerLive({fixture,session,teamUid,choices,saving,result,
         <div class="button-row live-advance">
           ${advance('pitch',ownAtBat?'Siguiente lanzamiento':'Lanzar',true)}${advance('play','Siguiente jugada')}
         </div>
-        ${recentPitchSequence(match,escape,decisions,absAnimation)}
+        ${recentPitchSequence(match,escape,decisions,absAnimation,name)}
         <div class="live-tactics">
           <div class="mound-visit-hud" aria-label="Visitas al montículo">
             <div class="mound-visit-meta">

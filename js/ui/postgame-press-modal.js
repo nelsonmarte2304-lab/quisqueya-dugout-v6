@@ -16,7 +16,7 @@ export function renderPostGamePressModal(career, { event = null, result = null, 
         <div class="team-identity">
           ${teamLogo(logos, activeEvent.ownUid)}
           <div>
-            <span class="micro">Rueda de Prensa Post-Partido · ${escape(activeEvent.triggerLabel)}</span>
+            <span class="micro">Rueda de Prensa Post-Partido · Pregunta ${activeEvent.questionIndex ?? 1} de ${activeEvent.totalQuestions ?? 1} · ${escape(activeEvent.triggerLabel)}</span>
             <h2 id="postgame-press-title" class="section-title" tabindex="-1" style="margin:2px 0 0">
               ${escape(activeEvent.ownShort)} ${activeEvent.score?.own ?? 0} – ${activeEvent.score?.opponent ?? 0} ${escape(activeEvent.opponentShort)}
             </h2>
@@ -66,7 +66,9 @@ export function renderPostGamePressModal(career, { event = null, result = null, 
           </div>` : ''}
         </div>
         <div class="button-row" style="margin-top:12px">
-          <button type="button" class="button primary" data-act="postgame-press-close">Continuar</button>
+          ${result.hasMoreQuestions
+            ? `<button type="button" class="button primary" data-act="postgame-press-next">Siguiente pregunta (${result.nextQuestionIndex} de ${activeEvent.totalQuestions ?? result.nextQuestionIndex}) →</button>`
+            : `<button type="button" class="button primary" data-act="postgame-press-close">Continuar</button>`}
           <button type="button" class="button ghost" data-act="nav" data-id="social">Ver reacción en LIDOM en X</button>
         </div>
       </div>` : `

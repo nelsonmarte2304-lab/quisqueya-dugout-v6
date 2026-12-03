@@ -5,6 +5,7 @@ import {readAwardsState} from '../league/awards.js';
 import {teamLogo} from './team-logos.js';
 import {renderPlayerAvatar} from './player-avatar.js';
 import {clubManagerName} from '../league/reference-staff.js';
+import {LIDOM_HISTORICAL_RECORDS,careerAllTimeLeaders,readHallOfFame,teamRetiredNumbers} from '../league/hall-of-fame.js';
 
 const rate=(value,digits)=>value===null||value===undefined?'—':value.toFixed(digits);
 const innings=outs=>`${Math.floor(outs/3)}.${outs%3}`;
@@ -78,7 +79,7 @@ function renderMicroStatCell(key,rawValue,displayValue){
   return `<td><div class="stat-micro-wrap"><strong>${displayValue}</strong><span class="stat-micro-bar ${good?'good':''}" aria-hidden="true"><span style="width:${pct}%"></span></span></div></td>`;
 }
 
-function renderLeagueLeaders(stats,teams,filters,logos,escape){
+function renderLeagueLeaders(stats,teams,filters,logos,escape,photos={}){
   const scope=filters.scope==='teams'?'teams':'players';
   if(!stats?.games)return '';
   const cards=[];
@@ -118,7 +119,7 @@ function renderLeagueLeaders(stats,teams,filters,logos,escape){
     <h3 class="stats-leaders-heading">Líderes de la liga · ${scope==='teams'?'Colectivos':'Individuales'}</h3>
     <div class="stats-leaders-grid">${cards.map(c=>`<article class="leader-card ${c.highlight?'leader-highlight':''}">
       <div class="leader-card-top">
-        <div class="leader-avatar">${c.isTeam?teamLogo(logos,c.teamUid):renderPlayerAvatar({player:{playerUid:c.playerUid,name:c.plainName},teamUid:c.teamUid,size:'sm'},escape)}</div>
+        <div class="leader-avatar">${c.isTeam?teamLogo(logos,c.teamUid):renderPlayerAvatar({player:{playerUid:c.playerUid,name:c.plainName},teamUid:c.teamUid,photos,size:'sm'},escape)}</div>
         <div style="min-width:0">
           <span class="leader-label">${escape(c.title)}</span>
           <div class="leader-name">${c.name}</div>
@@ -133,12 +134,12 @@ function renderLeagueLeaders(stats,teams,filters,logos,escape){
   </section>`;
 }
 
-export function renderCareerStatRows(stats,teams,filters,escape,logos={}){
+export function renderCareerStatRows(stats,teams,filters,escape,logos={},photos={}){
   if(!stats?.games)return '<p class="empty">Todavía no hay partidos guardados para esta selección.</p>';
   const scope=filters.scope==='teams'?'teams':'players';
   const order=filters.sort||(filters.kind==='batting'?'H':'outs');
   const sign=['ERA','WHIP'].includes(order)?1:-1;
-  const leadersHtml=renderLeagueLeaders(stats,teams,filters,logos,escape);
+  const leadersHtml=renderLeagueLeaders(stats,teams,filters,logos,escape,photos);
 
   if(scope==='teams'){
     const rows=aggregateTeamStats(stats,teams,filters.kind);
@@ -179,7 +180,7 @@ export function renderCareerStatRows(stats,teams,filters,escape,logos={}){
     <div class="stats-modern-table-wrap"><table class="stats-modern-table" aria-label="${filters.kind==='batting'?'Estadísticas de bateo':'Estadísticas de pitcheo'}">
       <thead><tr><th scope="col">Jugador</th><th scope="col">Equipo</th>${columns[filters.kind].map(([key,label])=>
         `<th scope="col" title="${labels[key]}"${key===order?` aria-sort="${sign===1?'ascending':'descending'}"`:''}>${label}${key===order?(sign===1?' ▲':' ▼'):''}</th>`).join('')}</tr></thead>
-      <tbody>${rows.map(row=>`<tr><th scope="row">${playerProfileLink(row,escape)}</th><td class="stats-team-cell"><span class="team-identity">${teamLogo(logos,row.teams[0])}${escape(row.teams.map(uid=>teams[uid]?.short??teams[uid]?.name??uid).join(' / '))}</span></td>
+      <tbody>${rows.map(row=>`<tr><th scope="row"><div class="club-person-head">${renderPlayerAvatar({player:{playerUid:row.playerUid,name:row.name},teamUid:row.teams[0],photos,size:'sm'},escape)}${playerProfileLink(row,escape)}</div></th><td class="stats-team-cell"><span class="team-identity">${teamLogo(logos,row.teams[0])}${escape(row.teams.map(uid=>teams[uid]?.short??teams[uid]?.name??uid).join(' / '))}</span></td>
         ${columns[filters.kind].map(([key,,digits])=>{
           const raw=key==='ER'&&row.unresolvedER?null:row[key];
           const display=key==='SVPct'?formatSavePercentage(row.SVPct):
@@ -287,12 +288,59 @@ function renderAwardsHistory(career,logos,escape){
   </div>`;
 }
 
-export function renderCareerStats(career,stats,filters,escape,history,logos={}){
+function renderHallOfFameSection(career,logos,escape){
+  const hof=readHallOfFame(career);
+  const leaders=careerAllTimeLeaders(career);
+  const ownUid=career.manager?.currentTeamUid;
+  const retiredNums=teamRetiredNumbers(career,ownUid);
+  const retiredLegends=Object.values(career.players??{}).filter(p=>p.retired&&career.teams?.[ownUid]?.candidatePlayerUids?.includes(p.playerUid));
+  return `<div class="stack" aria-label="Salón de la Fama y Récords LIDOM">
+    <section class="card">
+      <h3 class="section-title">Salón de la Fama LIDOM (${hof.length})</h3>
+      ${hof.length?`<div class="awards-gallery">${hof.map(entry=>`<article class="award-card award-card-gold">
+        <span class="award-label">Exaltado ${entry.inductedYear} · ${escape(entry.position)}</span>
+        <div class="award-winner-name">${escape(entry.name)}</div>
+        <p class="small team-identity">${teamLogo(logos,entry.teamUid)}${escape(career.teams?.[entry.teamUid]?.name??'')}</p>
+        <p class="small">${escape(entry.summary)}</p>
+      </article>`).join('')}</div>`:'<p class="small">Los jugadores legendarios ingresan automáticamente al Salón de la Fama cuando anuncian su retiro oficial en temporada baja.</p>'}
+    </section>
+    <section class="card">
+      <h3 class="section-title">Dorsales Retirados de tu Franquicia (${retiredNums.length})</h3>
+      ${retiredNums.length?`<div class="button-row" style="margin-bottom:10px">${retiredNums.map(r=>`<span class="tag good">#${r.number} · ${escape(r.name)}</span>`).join('')}</div>`:'<p class="small">Todavía no has retirado ningún dorsal en tu franquicia.</p>'}
+      ${retiredLegends.length?`<form class="form-line" data-act-form="retire-jersey-number">
+        <label class="field"><span>Leyenda retirada</span><select class="control" name="playerUid">${retiredLegends.map(p=>`<option value="${escape(p.playerUid)}">${escape(p.name)}</option>`).join('')}</select></label>
+        <label class="field"><span>Dorsal (0–99)</span><input class="control" type="number" name="number" min="0" max="99" value="24" required></label>
+        <button type="submit" class="button primary">Retirar número</button>
+      </form>`:''}
+    </section>
+    <section class="card">
+      <h3 class="section-title">Récords Históricos LIDOM (Referencia Real)</h3>
+      <div class="awards-gallery">${LIDOM_HISTORICAL_RECORDS.map(r=>`<article class="award-card">
+        <span class="award-label">${escape(r.label)}</span>
+        <strong>${escape(r.holder)} · ${r.value}</strong>
+        <p class="small">${escape(r.note)}</p>
+      </article>`).join('')}</div>
+    </section>
+    <section class="card">
+      <h3 class="section-title">Líderes Históricos de tu Carrera</h3>
+      <div class="stats-modern-table-wrap"><table class="stats-modern-table" aria-label="Líderes históricos de bateo">
+        <thead><tr><th scope="col">Bateador</th><th scope="col">J</th><th scope="col">H</th><th scope="col">2B</th><th scope="col">HR</th><th scope="col">CE</th><th scope="col">BR</th></tr></thead>
+        <tbody>${leaders.batting.slice(0,10).map(b=>`<tr><th scope="row">${escape(b.name)}</th><td>${b.GP}</td><td><strong>${b.H}</strong></td><td>${b.doubles}</td><td>${b.HR}</td><td>${b.RBI}</td><td>${b.SB}</td></tr>`).join('')||'<tr><td colspan="7">Sin estadísticas acumuladas todavía.</td></tr>'}</tbody>
+      </table></div>
+      <div class="stats-modern-table-wrap" style="margin-top:12px"><table class="stats-modern-table" aria-label="Líderes históricos de pitcheo">
+        <thead><tr><th scope="col">Lanzador</th><th scope="col">J</th><th scope="col">G-P</th><th scope="col">SV</th><th scope="col">K</th><th scope="col">IP</th></tr></thead>
+        <tbody>${leaders.pitching.slice(0,10).map(p=>`<tr><th scope="row">${escape(p.name)}</th><td>${p.GP}</td><td>${p.W}-${p.L}</td><td>${p.SV}</td><td><strong>${p.SO}</strong></td><td>${innings(p.outs)}</td></tr>`).join('')||'<tr><td colspan="6">Sin estadísticas de pitcheo acumuladas todavía.</td></tr>'}</tbody>
+      </table></div>
+    </section>
+  </div>`;
+}
+
+export function renderCareerStats(career,stats,filters,escape,history,logos={},photos={}){
   if(!career)return '<section class="card"><p class="empty">Abre o crea una carrera para consultar sus estadísticas.</p></section>';
   const active=career.universe.seasonLabel;
   const archives=(career.universe.calendarArchive??[]).map(item=>item.seasonLabel).reverse();
   const order=filters.sort||(filters.kind==='batting'?'H':'outs');
-  const scope=['teams','awards'].includes(filters.scope)?filters.scope:'players';
+  const scope=['teams','awards','hof'].includes(filters.scope)?filters.scope:'players';
   return `<div class="stack">${renderChampionshipHistory(history,career.teams,logos,escape)}<section class="card" aria-label="Estadísticas de temporada">
     <div class="stats-topbar">
       <div class="button-row">
@@ -302,9 +350,10 @@ export function renderCareerStats(career,stats,filters,escape,history,logos={}){
         <button type="button" class="stats-scope-btn" data-act="stats-scope" data-id="players" aria-pressed="${scope==='players'}">Jugadores</button>
         <button type="button" class="stats-scope-btn" data-act="stats-scope" data-id="teams" aria-pressed="${scope==='teams'}">Equipos</button>
         <button type="button" class="stats-scope-btn" data-act="stats-scope" data-id="awards" aria-pressed="${scope==='awards'}">Premios e Historial</button>
+        <button type="button" class="stats-scope-btn" data-act="stats-scope" data-id="hof" aria-pressed="${scope==='hof'}">Salón de la Fama</button>
       </div>
     </div>
-    ${scope==='awards'?renderAwardsHistory(career,logos,escape):`<div class="filters">
+    ${scope==='awards'?renderAwardsHistory(career,logos,escape):scope==='hof'?renderHallOfFameSection(career,logos,escape):`<div class="filters">
       <label class="field"><span>Temporada</span><select class="control" id="career-stats-season">${option('',active+' · actual',filters.season,escape)}
         ${archives.map(label=>option(label,label+' · archivada',filters.season,escape)).join('')}</select></label>
       <label class="field"><span>Fase</span><select class="control" id="career-stats-phase">
@@ -317,6 +366,6 @@ export function renderCareerStats(career,stats,filters,escape,history,logos={}){
         ${columns[filters.kind].map(([key])=>option(key,labels[key],order,escape)).join('')}</select></label>
       ${scope==='players'?`<label class="field"><span>Buscar jugador</span><input class="control" type="search" id="career-stats-query" value="${escape(filters.query)}"></label>`:''}
     </div>
-    <div id="career-stats-results">${renderCareerStatRows(stats,career.teams,filters,escape,logos)}</div>`}
+    <div id="career-stats-results">${renderCareerStatRows(stats,career.teams,filters,escape,logos,photos)}</div>`}
   </section></div>`;
 }

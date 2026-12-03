@@ -4,6 +4,7 @@ import {playerContractRole,roleMetadata} from './contract-roles.js';
 import {withDefaultLeagueContracts} from './default-contracts.js';
 import {careerFinalSeries} from './final-series.js';
 import {appendInboxMessage} from './inbox.js';
+import {evaluateHallOfFameInductions} from './hall-of-fame.js';
 import {playerPrimaryPosition} from './player-bt-positions.js';
 import {playerAgeInSeason} from './player-ages.js';
 import {activeRookieDraftYear,careerRookieDraftView} from './rookie-draft.js';
@@ -135,6 +136,8 @@ export function processOffseasonRetirements(career, targetYear, effectiveDate = 
     read: false,
     resolved: true
   });
+
+  next = evaluateHallOfFameInductions(next, retiredUids, targetYear).career;
 
   return { career: next, retiredUids };
 }

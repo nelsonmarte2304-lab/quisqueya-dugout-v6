@@ -9,6 +9,7 @@ import {computePitcherEnergy} from './pitcher-energy.js';
 import {playerHandedness} from './player-bt-positions.js';
 import {rosterPlanningCalendar,roundsForTeam} from './roster-planning.js';
 import {tradePlayerOvr} from './trade-evaluation.js';
+import {realLidomStarterBonus} from './lidom-real-lineups.js';
 import {activeWeeklyRosterUids} from './weekly-roster-gate.js';
 
 export const BULLPEN_ROLE_GROUPS=Object.freeze([
@@ -68,11 +69,15 @@ export function upcomingGamesForTeam(career,teamUid=career?.manager?.currentTeam
   return upcoming;
 }
 
-function buildDefaultRotationUids(eligible){
-  const starters=eligible.filter(p=>careerPitcherRole(p.playerUid)==='SP'||isPitcherStarter(p))
-    .sort((a,b)=>(tradePlayerOvr(b.playerUid)??65)-(tradePlayerOvr(a.playerUid)??65));
-  const others=eligible.filter(p=>!starters.some(s=>s.playerUid===p.playerUid))
-    .sort((a,b)=>(tradePlayerOvr(b.playerUid)??65)-(tradePlayerOvr(a.playerUid)??65));
+function buildDefaultRotationUids(eligible,teamUid=''){
+  const byQuality=(a,b)=>{
+    const sa=(tradePlayerOvr(a.playerUid)??65)+(teamUid?realLidomStarterBonus(teamUid,a):0);
+    const sb=(tradePlayerOvr(b.playerUid)??65)+(teamUid?realLidomStarterBonus(teamUid,b):0);
+    if(sb!==sa)return sb-sa;
+    return (tradePlayerOvr(b.playerUid)??65)-(tradePlayerOvr(a.playerUid)??65);
+  };
+  const starters=eligible.filter(p=>careerPitcherRole(p.playerUid)==='SP'||isPitcherStarter(p)).sort(byQuality);
+  const others=eligible.filter(p=>!starters.some(s=>s.playerUid===p.playerUid)).sort(byQuality);
   return [...starters,...others].slice(0,5).map(p=>p.playerUid);
 }
 
@@ -82,7 +87,7 @@ export function getStartingRotation(career,teamUid=career?.manager?.currentTeamU
   const eligible=getEligibleWeeklyPitchers(career,teamUid,refDate);
   const eligibleSet=new Set(eligible.map(p=>p.playerUid));
   const saved=(team?.startingRotationUids??[]).filter(uid=>eligibleSet.has(uid));
-  const defaults=buildDefaultRotationUids(eligible);
+  const defaults=buildDefaultRotationUids(eligible,teamUid);
   const rotationUids=[...new Set([...saved,...defaults])].slice(0,5);
   const upcoming=upcomingGamesForTeam(career,teamUid,refDate,5);
 

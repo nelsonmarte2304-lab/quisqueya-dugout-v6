@@ -92,24 +92,6 @@ export function renderLineupsScreen({career,rosterDate='',saving=false,readOnly=
             </li>`;
           }).join('')}
         </ol>
-
-        <div class="lineup-bench-section" data-drop-kind="bench" data-drop-bench="true">
-          <div class="row-head">
-            <h4>Banca Disponible (Roster Semanal)</h4>
-            <span class="tag">${data.bench.length}</span>
-          </div>
-          ${data.bench.length?`<ul class="lineup-bench-list">
-            ${data.bench.map(b=>`<li class="lineup-bench-item" draggable="${!disabled}" data-drag-kind="bench" data-drop-kind="bench" data-player-uid="${escape(b.playerUid)}">
-              <div class="lineup-bench-info">
-                <strong>${escape(b.name)}</strong>
-                <span class="tag">${escape(b.primaryPosition)} · OVR ${b.ovr}</span>
-                <span class="role-badge role-${escape(b.role.color)}">${escape(b.role.shortLabel)}</span>
-                <span class="bt-pill">${escape(b.bt.label)}</span>
-              </div>
-              ${selectedPos?`<button type="button" class="btn-mini" data-act="lineup-assign-bench" data-id="${escape(selectedPos)}:${escape(b.playerUid)}" ${disabled?'disabled':''}>→ ${escape(selectedPos)}</button>`:''}
-            </li>`).join('')}
-          </ul>`:'<p class="small">Todos los bateadores del Roster Semanal están en el orden titular.</p>'}
-        </div>
       </section>
 
       <!-- Panel Central: Terreno 2D Interactivo Drag & Drop -->
@@ -147,8 +129,26 @@ export function renderLineupsScreen({career,rosterDate='',saving=false,readOnly=
         </div>
       </section>
 
-      <!-- Panel Derecho: Táctica Ofensiva + Accesos Directos -->
-      <aside class="stack lineups-side-panel" aria-label="Táctica ofensiva y accesos rápidos">
+      <!-- Panel Derecho: Banca + Táctica Ofensiva + Accesos Directos -->
+      <aside class="stack lineups-side-panel" aria-label="Banca, táctica ofensiva y accesos rápidos">
+        <section class="card lineup-bench-section" style="margin-top:0;border-top:0;padding-top:16px" data-drop-kind="bench" data-drop-bench="true" aria-labelledby="lineup-bench-title">
+          <div class="row-head">
+            <h3 id="lineup-bench-title" class="section-title">Banca Disponible (Roster Semanal)</h3>
+            <span class="tag">${data.bench.length}</span>
+          </div>
+          ${data.bench.length?`<ul class="lineup-bench-list">
+            ${data.bench.map(b=>`<li class="lineup-bench-item" draggable="${!disabled}" data-drag-kind="bench" data-drop-kind="bench" data-player-uid="${escape(b.playerUid)}">
+              <div class="lineup-bench-info">
+                <strong>${escape(b.name)}</strong>
+                <span class="tag">${escape(b.primaryPosition)} · OVR ${b.ovr}</span>
+                <span class="role-badge role-${escape(b.role.color)}">${escape(b.role.shortLabel)}</span>
+                <span class="bt-pill">${escape(b.bt.label)}</span>
+              </div>
+              ${selectedPos?`<button type="button" class="btn-mini" data-act="lineup-assign-bench" data-id="${escape(selectedPos)}:${escape(b.playerUid)}" ${disabled?'disabled':''}>→ ${escape(selectedPos)}</button>`:''}
+            </li>`).join('')}
+          </ul>`:'<p class="small">Todos los bateadores del Roster Semanal están en el orden titular.</p>'}
+        </section>
+
         <section class="card" aria-labelledby="steal-strategy-title">
           <h3 id="steal-strategy-title" class="section-title">Estrategia de robos</h3>
           <p class="small">Ajusta la agresividad de tus corredores en el terreno durante los próximos partidos.</p>

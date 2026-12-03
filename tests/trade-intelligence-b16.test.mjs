@@ -158,7 +158,9 @@ test('B16 (3): Trades IA vs IA y contraofertas responden a necesidades, prohíbe
   assert.ok(career.universe.pressCenter.tradeReports.length >= 1);
 
   // Verificar flujo de contraoferta existente con jugador Regular (no estrella)
-  const regularTarget = uid('Junior Lake', 'escogido');
+  const regularTarget = (career.teams.team_escogido?.candidatePlayerUids ?? [])
+    .find(u => !isImportPlayer(career.players[u]) && !classifyTradePlayerTier(career, u, 'team_escogido').isStarOrAce);
+  assert.ok(regularTarget, 'Escogido debe conservar al menos un jugador regular intercambiable');
   const offer = submitTradeOffer(career, {
     rivalTeamUid: 'team_escogido',
     offeredPlayerUids: [uid('Andrew Pérez', 'licey')],

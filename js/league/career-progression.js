@@ -1,6 +1,7 @@
 import {isYoungOrDraftRookie,readManagerProfile} from '../core/manager-profile.js';
 import {seasonYear} from './calendar-seasons.js';
 import {infrastructureBonuses} from './club-infrastructure.js';
+import {coachingStaffBonuses} from './coaching-staff.js';
 import {trainingDays,trainingProgressByArea} from './training-plan.js';
 import {injuryForDay} from './injuries.js';
 import {playerTrainingPlan} from './player-training-plan.js';
@@ -36,7 +37,7 @@ export function careerProgressionForPlayer(career,player,week,beforeDate){
   const isProtected=Object.hasOwn(career.approvedDecisionSnapshot??{},player.name);
   const youthMult=readManagerProfile(career).modifiers.youthProgressionMultiplier??1;
   const appliesYouth=youthMult>1&&isYoungOrDraftRookie(player,seasonLabel);
-  const academyMult=infrastructureBonuses(team).trainingMultiplier??1;
+  const academyMult=(infrastructureBonuses(team).trainingMultiplier??1)*(1+(coachingStaffBonuses(career,team?.teamUid).trainingGrowthBonus??0));
   const totalMult=(appliesYouth?youthMult:1)*academyMult;
   return [...points].map(([activity,rawPractice])=>{
     const practice=totalMult!==1?Math.round(rawPractice*totalMult*100)/100:rawPractice;

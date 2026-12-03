@@ -1062,7 +1062,19 @@ export function simulateFmUntilDate(career, targetDate, reviewByUid, { autoDeliv
       };
     }
     const prev = next;
-    const res = stepChronologicalDay(next, reviewByUid, { autoDeliverMondayRosters });
+    let res;
+    try{
+      res = stepChronologicalDay(next, reviewByUid, { autoDeliverMondayRosters });
+    }catch(error){
+      return {
+        career: next,
+        simulatedDays,
+        simulatedRounds,
+        blocked: true,
+        stopReason: 'error',
+        message: error?.message ?? 'La simulación se detuvo por un aviso pendiente.'
+      };
+    }
     next = res.career;
     if(res.done){
       return {
@@ -1136,7 +1148,19 @@ export async function simulateFmUntilDateAsync(career, targetDate, reviewByUid, 
       await onProgress({ cursor, targetDate, simulatedDays, simulatedRounds });
     }
     const prev = next;
-    const res = stepChronologicalDay(next, reviewByUid, { autoDeliverMondayRosters });
+    let res;
+    try{
+      res = stepChronologicalDay(next, reviewByUid, { autoDeliverMondayRosters });
+    }catch(error){
+      return {
+        career: next,
+        simulatedDays,
+        simulatedRounds,
+        blocked: true,
+        stopReason: 'error',
+        message: error?.message ?? 'La simulación se detuvo por un aviso pendiente.'
+      };
+    }
     next = res.career;
     if(res.done){
       return {

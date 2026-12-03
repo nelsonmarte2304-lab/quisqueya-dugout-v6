@@ -3,6 +3,7 @@ import {pitcherPitchCounts} from '../engine/match-engine.js';
 import {careerMatchId} from './career-games.js';
 import {careerPitcherRole} from './career-pitcher-roles.js';
 import {infrastructureBonuses} from './club-infrastructure.js';
+import {coachingStaffBonuses} from './coaching-staff.js';
 import {isPitcherStarter} from './contract-roles.js';
 import {careerPitchingStamina,pitchingGames} from './pitching-workload.js';
 import {finalImportPicks,reentryPicks} from './reentry-membership.js';
@@ -156,8 +157,10 @@ export function computePitcherEnergy(career, team, playerUid, date = ''){
   const isOwnTeam = Boolean(team?.teamUid && team.teamUid === career?.manager?.currentTeamUid);
   const modifiers = readManagerProfile(career).modifiers;
   const infraFatigue = 1 - (infrastructureBonuses(team).fatigueReductionPct ?? 0);
+  const staffBonus = team?.teamUid ? coachingStaffBonuses(career, team.teamUid) : {};
   const drainMult = (isOwnTeam ? (modifiers.pitcherStaminaDrainMultiplier ?? 1) : 1) * infraFatigue;
-  const recMult = isOwnTeam ? (modifiers.dailyRecoveryMultiplier ?? 1) : 1;
+  const recMult = (isOwnTeam ? (modifiers.dailyRecoveryMultiplier ?? 1) : 1)
+    * (1 + (staffBonus.dailyRecoveryBonus ?? 0) + (isStarterRole ? (staffBonus.starterRecoveryBonus ?? 0) : 0));
 
   let energy = 100;
   let prevDate = null;

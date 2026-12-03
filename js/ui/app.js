@@ -40,6 +40,9 @@ import {editTrainingDay,editTrainingDelegation,editTrainingFocus,editTrainingInj
 import {renderFranchise,renderFranchises,renderStadium} from './franchise-screen.js';
 import {stadiumById,stadiumForGame} from '../league/stadiums.js';
 import {upgradeTeamInfrastructure} from '../league/club-infrastructure.js';
+import {fireCoach,hireCoach,renewCoach} from '../league/coaching-staff.js';
+import {retireTeamNumber} from '../league/hall-of-fame.js';
+import {makeRolePromise} from '../league/clubhouse-chemistry.js';
 import {MLB_PERMISSIONS_MODES,MLB_PERMISSION_MODE_LABELS,requestMlbPermissionExtension} from '../league/mlb-permissions.js';
 import {contractFilters,matchesContractFilter,renderManagement} from './management-screen.js';
 import {renderMarket,renderMarketResults} from './market-screen.js';
@@ -149,6 +152,7 @@ import {holdIndividualTalk,holdTeamMeeting} from '../league/clubhouse-talks.js';
 import {queuePostGamePressIfTriggered,readPostGamePressState,resolvePostGamePressConference,skipPostGamePress} from '../league/postgame-press.js';
 import {renderTeamMeetingModal,renderTeamMeetingTriggerCard} from './clubhouse-talks-ui.js';
 import {renderPostGamePressModal} from './postgame-press-modal.js';
+import {hasSeenTour,markTourSeen,renderTourOverlay,TOUR_STEPS} from './tour-guide.js';
 import {renderMatchdayPreview} from './matchday-preview-screen.js';
 import {renderFmCalendarBar,renderFmMonthCalendar} from './fm-calendar-bar.js';
 import {withDefaultLeagueContracts} from '../league/default-contracts.js';
@@ -189,6 +193,7 @@ let socialFilter='all';
 let reentryFilters={};
 let finalDraftFilters={};
 const countByTeam=id=>model.catalog.players.filter(p=>p.sourceTeamId===id).length;
+let tourOpen=false,tourStep=0;
 const scoutingByUid=()=>new Map((model.scoutingData?.players||[]).map(p=>[p.playerUid,p]));
 function confirmDiscardRoster(){
   return !model.rosterDirty||confirm('Hay cambios de planificación sin guardar. ¿Quieres descartarlos?');
@@ -239,7 +244,10 @@ function layout(body){
           aria-expanded="${mobileNavigationOpen}" aria-controls="navigation">${mobileNavigationOpen?'Cerrar menú':'Menú'}</button>
       </div>
       <nav id="navigation" class="${mobileNavigationOpen?'menu-open':''}" aria-label="Navegación principal">${groups}${devNav}</nav>
-      <div class="sidebar-footer">${developmentMode?'V6 · Bloque 17.4':'LIDOM'}</div>
+      <div class="sidebar-footer" style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+        <span>${developmentMode?'V6 · Bloque 18':'LIDOM · B18'}</span>
+        ${career&&!liveGame?'<button type="button" class="button ghost small-btn" data-act="tour-start" title="Abrir tutorial guiado de menús">? Tutorial</button>':''}
+      </div>
     </aside>
     <main id="contenido" tabindex="-1" class="content" data-screen="${esc(model.screen)}">
       <header class="topline"><div><h1 class="page-title">${screenTitles[model.screen]}</h1>
@@ -278,7 +286,15 @@ function layout(body){
       },esc);
     }
     return '';
-  })():''}${developmentMode?'<p class="footer-note">Quisqueya Dugout V6 · Bloque 17.4</p>':''}</main></div>`;
+  })():''}${renderTourOverlay({open:tourOpen&&!!career&&!liveGame,stepIndex:tourStep},esc)}${developmentMode?'<p class="footer-note">Quisqueya Dugout V6 · Bloque 18</p>':''}</main></div>`;
+  if(tourOpen&&career&&!liveGame){
+    const step=TOUR_STEPS[Math.max(0,Math.min(TOUR_STEPS.length-1,tourStep))];
+    const target=step?.targetSelector?app.querySelector?.(step.targetSelector):null;
+    if(target){
+      target.classList.add('qd-tour-spotlight');
+      target.scrollIntoView?.({block:'nearest',behavior:'smooth'});
+    }
+  }
   if(model.screen==='career-live'&&liveGame)mountLiveFieldRadar(app,liveGame);
   const tactics=app.querySelector?.('#live-tactical-controls');
   if(tactics) tactics.scrollTop=tacticalScroll;
@@ -564,7 +580,7 @@ function statsView(){
     return renderCareerRecords(recordsCache.board,career.teams,esc);
   }
   if(career&&championshipCache?.career!==career)championshipCache={career,history:careerChampionshipHistory(career)};
-  return renderCareerStats(career,viewedStats(career),statsFilters,esc,championshipCache?.history,teamLogos);
+  return renderCareerStats(career,viewedStats(career),statsFilters,esc,championshipCache?.history,teamLogos,playerPhotos);
 }
 function viewedGameResult(career){
   return gamePostRegular??(gameFixture?careerSeasonResults(career).get(careerMatchId(gameFixture)):null);
@@ -628,7 +644,7 @@ async function render(){try{const body=({dugout,teams,stadium,players,saves,sett
   social:()=>renderSocialFeedScreen({career:model.career,filter:socialFilter,logos:teamLogos,mediaAvatars,saving:model.careerSaving},esc),
   market:()=>renderMarket({...model,logos:teamLogos,playerPhotos},esc),draft:()=>renderDraft({...model,logos:teamLogos},esc),
   agency:()=>renderFreeAgency({...model,agencyTab:clubSections.agency,logos:teamLogos},esc),
-  management:()=>renderManagement({...model,dirty:model.rosterDirty,saving:model.careerSaving,section:clubSections.management,logos:teamLogos,sponsorLogos},esc),
+  management:()=>renderManagement({...model,dirty:model.rosterDirty,saving:model.careerSaving,section:clubSections.management,logos:teamLogos,sponsorLogos,developmentMode},esc),
   lineups:()=>renderLineupsScreen({...model,career:viewedCareer(),saving:model.careerSaving,readOnly:viewingArchivedRoster(),selectedPos:model.lineupSelectedPos??'',logos:teamLogos,playerPhotos},esc),
   pitching:()=>renderPitchingScreen({...model,career:viewedCareer(),rosterDate:model.calendarSeason?model.rosterDate:'',section:clubSections.pitching,saving:model.careerSaving,logos:teamLogos,playerPhotos,developmentMode},esc),
   rosters:()=>renderRosters({...model,career:viewedCareer(),readOnly:viewingArchivedRoster(),section:clubSections.rosters,query:rosterQuery,logos:teamLogos,selectedPreset:selectedDailyPreset},esc),
@@ -899,6 +915,24 @@ async function doAction(action,id,trigger){try{
     const res=upgradeTeamInfrastructure(model.career,id);
     model.career=await model.store.save(res.career,{catalog:model.catalog,decisions:model.decisions,expectedRevision:model.career.revision});
     await setNotice(`${res.facility.name} mejorada a Nivel ${res.level}.`);
+    return;
+  }
+  if(action==='hire-coach'&&model.screen==='management'&&model.career&&model.store&&!model.revisionConflict){
+    const res=hireCoach(model.career,id);
+    model.career=await model.store.save(res.career,{catalog:model.catalog,decisions:model.decisions,expectedRevision:model.career.revision});
+    await setNotice(`${res.hired.name} contratado para el Cuerpo Técnico.`);
+    return;
+  }
+  if(action==='fire-coach'&&model.screen==='management'&&model.career&&model.store&&!model.revisionConflict){
+    const res=fireCoach(model.career,id);
+    model.career=await model.store.save(res.career,{catalog:model.catalog,decisions:model.decisions,expectedRevision:model.career.revision});
+    await setNotice(`${res.fired.name} despedido (indemnización aplicada).`,'warn');
+    return;
+  }
+  if(action==='renew-coach'&&model.screen==='management'&&model.career&&model.store&&!model.revisionConflict){
+    const res=renewCoach(model.career,id);
+    model.career=await model.store.save(res.career,{catalog:model.catalog,decisions:model.decisions,expectedRevision:model.career.revision});
+    await setNotice(`Contrato de ${res.renewed.name} renovado (+1 temporada).`);
     return;
   }
   if(action==='request-mlb-extension'&&model.screen==='management'&&model.career&&model.store&&!model.revisionConflict){
@@ -1674,6 +1708,41 @@ async function doAction(action,id,trigger){try{
     }
     return;
   }
+  if(action==='tour-start'&&model.career){
+    tourOpen=true;
+    tourStep=0;
+    model.screen=TOUR_STEPS[0].screen;
+    mobileNavigationOpen=false;
+    await render();
+    return;
+  }
+  if(action==='tour-next'){
+    tourStep=Math.min(TOUR_STEPS.length-1,tourStep+1);
+    model.screen=TOUR_STEPS[tourStep].screen;
+    mobileNavigationOpen=false;
+    await render();
+    return;
+  }
+  if(action==='tour-prev'){
+    tourStep=Math.max(0,tourStep-1);
+    model.screen=TOUR_STEPS[tourStep].screen;
+    mobileNavigationOpen=false;
+    await render();
+    return;
+  }
+  if(action==='tour-close'){
+    tourOpen=false;
+    markTourSeen();
+    await render();
+    return;
+  }
+  if(action==='postgame-press-next'){
+    lastPostGamePressResult=null;
+    postGamePressModalOpen=Boolean(readPostGamePressState(model.career).pending);
+    await render();
+    document.getElementById('postgame-press-title')?.focus();
+    return;
+  }
   if(action==='postgame-press-minimize'||action==='postgame-press-close'){
     postGamePressModalOpen=false;
     lastPostGamePressResult=null;
@@ -2279,7 +2348,7 @@ async function doAction(action,id,trigger){try{
   }
   if(action==='roster-date'){model.rosterDate=id;clubSections.rosters='plantilla';model.screen='rosters';model.message=null;await render();document.getElementById('roster-date')?.focus();return;}
   if(action==='stats-scope'&&model.screen==='stats'&&model.career){
-    statsFilters.scope=['teams','awards'].includes(id)?id:'players';
+    statsFilters.scope=['teams','awards','hof'].includes(id)?id:'players';
     if(statsFilters.scope!=='players'){statsFilters.team='';statsFilters.query='';}
     await render();
     document.querySelector(`[data-act="stats-scope"][data-id="${statsFilters.scope}"]`)?.focus();
@@ -2845,6 +2914,34 @@ async function doAction(action,id,trigger){try{
 }}
 app.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b){void doAction(b.dataset.act,b.dataset.id,b);}});
 app.addEventListener('submit',async e=>{
+  if(e.target.dataset?.actForm==='make-role-promise'){
+    e.preventDefault();
+    const current=model.career;
+    if(!current||!model.store||model.careerSaving||model.revisionConflict)return;
+    const fields=new FormData(e.target);
+    try{
+      const res=makeRolePromise(current,String(fields.get('playerUid')??''),String(fields.get('role')??''),resolveCurrentCareerDate(current));
+      model.career=await model.store.save(res.career,{catalog:model.catalog,decisions:model.decisions,expectedRevision:current.revision});
+      await setNotice(`Promesa de ${res.roleLabel} registrada con ${res.player.name}.`);
+    }catch(err){
+      await setNotice(err.message,'warn');
+    }
+    return;
+  }
+  if(e.target.dataset?.actForm==='retire-jersey-number'){
+    e.preventDefault();
+    const current=model.career;
+    if(!current||!model.store||model.careerSaving||model.revisionConflict)return;
+    const fields=new FormData(e.target);
+    try{
+      const res=retireTeamNumber(current,String(fields.get('playerUid')??''),fields.get('number'));
+      model.career=await model.store.save(res.career,{catalog:model.catalog,decisions:model.decisions,expectedRevision:current.revision});
+      await setNotice(`Dorsal #${res.entry.number} de ${res.entry.name} retirado oficialmente.`);
+    }catch(err){
+      await setNotice(err.message,'warn');
+    }
+    return;
+  }
   if(e.target.id==='fm-sim-until-form'){
     e.preventDefault();
     const current=model.career;
@@ -3204,7 +3301,9 @@ app.addEventListener('submit',async e=>{
   const withGlobal=applyGlobalSimSettings(baseCareer);
   const contracted=withDefaultLeagueContracts(withGlobal);
   const career=withCareerClock(contracted,resolveCurrentCareerDate(contracted));
-  openCareer(await model.store.save(career,{catalog:model.catalog,decisions:model.decisions}),'dugout');setNotice('Carrera creada con sueldos, contratos y calendario listos.');
+  openCareer(await model.store.save(career,{catalog:model.catalog,decisions:model.decisions}),'dugout');
+  if(!hasSeenTour()){tourOpen=true;tourStep=0;}
+  setNotice('Carrera creada con sueldos, contratos y calendario listos.');
 }catch(error){console.error(error);setNotice(error.message,'error');}});
 function updateContractRows(){
   const query=normalizeName(model.query);
@@ -3221,7 +3320,7 @@ app.addEventListener('input',async e=>{
   if(e.target.id==='career-stats-query'&&model.career){
     statsFilters.query=e.target.value;
     document.getElementById('career-stats-results').innerHTML=
-      renderCareerStatRows(viewedStats(model.career),model.career.teams,statsFilters,esc,teamLogos);
+      renderCareerStatRows(viewedStats(model.career),model.career.teams,statsFilters,esc,teamLogos,playerPhotos);
     return;
   }
   if(e.target.form?.id==='free-agent-form'&&model.agencyOffer){
@@ -3835,6 +3934,19 @@ app.addEventListener('drop',async e=>{
     await setNotice(error.message,'error');
   }
 });
+if(typeof document?.addEventListener==='function'){
+  document.addEventListener('keydown',event=>{
+    if(event.code!=='Space'||event.ctrlKey||event.altKey||event.metaKey)return;
+    const tag=event.target?.tagName;
+    if(['INPUT','TEXTAREA','SELECT','BUTTON','A'].includes(tag)||event.target?.isContentEditable)return;
+    if(document.querySelector?.('.qd-modal-backdrop'))return;
+    const continueBtn=document.querySelector?.('.fm-continue-btn:not(:disabled)');
+    if(continueBtn){
+      event.preventDefault();
+      continueBtn.click();
+    }
+  });
+}
 async function start(){try{
   const responses=await Promise.all([fetch('./data/catalogo_v6_base.json'),fetch('./data/approved/decisiones_protegidas.json')]);
   if(responses.some(r=>!r.ok))throw Error('No se pudo leer el catálogo. Ejecuta el servidor local incluido en el proyecto.');

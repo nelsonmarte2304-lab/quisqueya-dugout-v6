@@ -856,6 +856,13 @@ export function applyMatchAction(state,action){
       const isUserTeam=Boolean(s.careerUserTeamUid&&s.teams[challenger.challengerSide]?.teamUid===s.careerUserTeamUid);
       const absZoneReadBonus=isUserTeam?(mgrBoosts?.absZoneReadBonus??0):0;
       const absEval=evaluateBorderlinePitch(simulation.pitch,rawOutcome,homeUmpire,{absZoneReadBonus});
+      const baseVision=effectivePlayerRating(s.careerDynamicRatings,challenger.challengerUid,'DIS')??50;
+      const catcherRec=challenger.challengerRole==='CATCHER'
+        ?(effectivePlayerRating(s.careerDynamicRatings,challenger.challengerUid,'BLK')??effectivePlayerRating(s.careerDynamicRatings,challenger.challengerUid,'FLD')??baseVision)
+        :baseVision;
+      const playerVision=challenger.challengerRole==='CATCHER'
+        ?Math.round(baseVision*0.65+catcherRec*0.35)
+        :baseVision;
       const manualReq=action.absChallengeRequest;
       const manualTriggered=Boolean(manualReq&&manualReq.side===challenger.challengerSide&&remainingBefore>0&&absEval.borderline);
       const autoTriggered=!manualReq&&!action.skipAutoAbs&&shouldAutoTriggerAbs(absEval,{
@@ -863,6 +870,7 @@ export function applyMatchAction(state,action){
         isUserTeam,
         remainingChallenges:remainingBefore,
         absZoneReadBonus,
+        playerVision,
         rolls:simulation.pitch?.rolls
       });
       if(manualTriggered||autoTriggered){

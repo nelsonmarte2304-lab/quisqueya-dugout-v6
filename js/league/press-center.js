@@ -46,7 +46,8 @@ const REPORTERS = [
   { name: 'Junior Matrillé', outletId: 'el_nuevo_diario', outlet: 'El Nuevo Diario' },
   { name: 'Orlando Méndez', outletId: 'pio_deportes', outlet: 'Pío Deportes' },
   { name: 'Redacción Listín', outletId: 'listin_diario', outlet: 'Listín Diario' },
-  { name: 'Redacción Hoy', outletId: 'periodico_hoy', outlet: 'Periódico Hoy' }
+  { name: 'Redacción Hoy', outletId: 'periodico_hoy', outlet: 'Periódico Hoy' },
+  { name: 'Redacción El Caribe', outletId: 'el_caribe', outlet: 'El Caribe' }
 ];
 
 function clampPulse(val){

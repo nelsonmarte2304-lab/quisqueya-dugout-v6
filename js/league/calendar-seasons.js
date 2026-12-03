@@ -1,6 +1,7 @@
 import {buildDatedSchedule,FIRST_SEASON_YEAR,LEGACY_DATE_POLICY,REST_DAYS_POLICY,scheduleSeed} from './regular-schedule.js';
 import {candidatesAtSeasonEnd} from './trade-history.js';
 import {buildJobOffers,createBoardExpectations} from './board-expectations.js';
+import {advanceCoachingStaffSeason} from './coaching-staff.js';
 
 export const seasonLabelForYear=year=>`${year}–${String(year+1).slice(-2)}`;
 
@@ -53,13 +54,14 @@ export function advanceCalendarSeason(career,teams){
     ?{...universe.board,seasonLabel,unemployed:true,
       jobOffers:universe.board.jobOffers?.length?universe.board.jobOffers:buildJobOffers(nextState,firedFromUid)}
     :createBoardExpectations(nextState);
-  return {
+  const nextWithBoard = {
     ...nextState,
     universe:{
       ...nextState.universe,
       board:preservedBoard
     }
   };
+  return advanceCoachingStaffSeason(nextWithBoard);
 }
 
 export function careerForCalendarSeason(career,label){

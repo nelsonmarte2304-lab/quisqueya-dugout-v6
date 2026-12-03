@@ -179,15 +179,17 @@ export function renderFreeAgency({career,agencyQuery,agencyPlayerUid,agencyOffer
         </label>
       </div>
       <div class="scroll-table"><table class="table import-pool-table" aria-label="Importados internacionales disponibles">
-        <thead><tr><th>Jugador</th><th>País</th><th>Pos</th><th>B/L</th><th>Trayectoria</th><th>OVR</th><th>Salario ref.</th>${career?'<th>Negociar</th>':''}</tr></thead>
+        <thead><tr><th>Jugador</th><th>País</th><th>Pos</th><th>B/L</th><th>Trayectoria</th><th>Cláusula · Pujas</th><th>OVR</th><th>Salario ref.</th>${career?'<th>Negociar</th>':''}</tr></thead>
         <tbody>${filteredIntl.map(item=>{
           const ovrTier=item.ovr>=80?'ovr-elite':item.ovr>=75?'ovr-star':'ovr-base';
+          const compCount=(item.competingTeamUids??[]).length;
           return `<tr>
           <th scope="row">${esc(item.name)}</th>
           <td>${esc(item.flag)} ${esc(item.country)}</td>
           <td>${positionChip(item.pos,esc)}</td>
           <td><span class="bt-chip">${esc(item.b)}/${esc(item.t)}</span></td>
           <td class="small">${esc(item.bg)}</td>
+          <td class="small">${esc(item.winterClauseLabel??'Temporada completa')}${compCount?` · <span class="tag">${compCount} club(es) interesado(s)</span>`:''}</td>
           <td><span class="import-ovr-cell ${ovrTier}">${ratingBadge(item.ovr,esc)}</span></td>
           <td>${esc(money.format(item.ask))}</td>
           ${career?`<td><button type="button" class="button primary" data-act="import-open" data-id="${esc(item.uid)}" ${careerSaving?'disabled':''}>Negociar contrato</button></td>`:''}

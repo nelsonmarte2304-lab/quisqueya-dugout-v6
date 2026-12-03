@@ -277,7 +277,7 @@ test('B14.55-3: Charla individual actualiza moral y estado de forma, entra al mo
 test('B14.55-4: Rueda de Prensa Post-Partido se dispara en partidos clave y pregunta con periodistas reales LIDOM', () => {
   const career = makeCareer({ teamId: 'licey' });
 
-  // 1. Partido normal (sin clásico, sin racha, sin remontada 9no, sin decisiones polémicas) -> null
+  // 1. Partido normal ahora genera rueda de prensa variada (2-3 preguntas con banco amplio)
   const normalGame = makeFinishedGame(career, {
     gameId: 'g_normal',
     date: '2026-10-18',
@@ -286,7 +286,9 @@ test('B14.55-4: Rueda de Prensa Post-Partido se dispara en partidos clave y preg
     awayScore: 2,
     homeScore: 4
   });
-  assert.equal(detectPostGamePressTrigger(career, normalGame, { stage: 'calendar-round' }), null);
+  const normalEvent = detectPostGamePressTrigger(career, normalGame, { stage: 'calendar-round' });
+  assert.ok(normalEvent);
+  assert.ok(normalEvent.totalQuestions >= 2 && normalEvent.totalQuestions <= 3);
 
   // 2. Clásico vs Águilas -> @LuichySanchez
   const classicGame = makeFinishedGame(career, {
@@ -395,7 +397,12 @@ test('B14.55-5: Respuestas en Rueda de Prensa impactan moral, barra de Directiva
   const resBack = resolvePostGamePressConference(queued.career, 'respaldar_jugador');
   assert.ok(resBack.playerMorale > initialPitcherMorale, 'Respaldar al jugador debe subir su moral');
   assert.ok(resBack.socialPostsAdded >= 2, 'Debe generar posts automáticos en Twt LIDOM');
-  assert.equal(readPostGamePressState(resBack.career).pending, null);
+  assert.equal(readPostGamePressState(resBack.career).pending?.questionIndex, 2);
+  let finishCareer = resBack.career;
+  while(readPostGamePressState(finishCareer).pending){
+    finishCareer = resolvePostGamePressConference(finishCareer, 'autocritica').career;
+  }
+  assert.equal(readPostGamePressState(finishCareer).pending, null);
   assert.equal(validateState(resBack.career, { catalog, decisions }).ok, true);
 
   const feedPosts = readSocialFeed(resBack.career).posts;

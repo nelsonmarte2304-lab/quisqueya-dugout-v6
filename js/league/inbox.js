@@ -1,5 +1,11 @@
 import {playerAgeInSeason} from './player-ages.js';
 import {
+  classifyTradePlayerTier,
+  computeTeamNeeds,
+  isCoherentAiTrade,
+  playerNeedGroups
+} from './trade-intelligence.js';
+import {
   canRunAiTrades,
   clubPayrollFits,
   executeClubTrade,
@@ -183,17 +189,30 @@ export function generateIncomingTradeOffer(career, currentDate){
   const injured = activeInjuredSet(career, currentDate);
   const seasonLabel = career.universe.seasonLabel;
   const pendingPairs = new Set(
-    pendingOffers.map(m => `${m.tradeOffer.rivalOfferedUids?.[0]}:${m.tradeOffer.userRequestedUids?.[0]}`)
+    pendingOffers.map(m => `${(m.tradeOffer.rivalOfferedUids ?? []).join('+')}:${(m.tradeOffer.userRequestedUids ?? []).join('+')}`)
   );
 
+  const ownNeeds = computeTeamNeeds(career, ownUid);
+  const ownNeedSet = new Set((ownNeeds.needs ?? []).map(n => n.group));
+  const ownSurplusSet = new Set((ownNeeds.surplus ?? []).map(s => s.group));
   const untouchables = new Set(Array.isArray(ownTeam.untouchablePlayerUids) ? ownTeam.untouchablePlayerUids : []);
   const ownPool = (ownTeam.candidatePlayerUids ?? [])
     .filter(uid => !injured.has(uid) && !untouchables.has(uid) && !isImportPlayer(career.players[uid]))
     .map(uid => {
       const player = career.players[uid];
-      const ovr = tradePlayerOvr(uid);
-      if(!player || player.retired || ovr === null || ovr < 60) return null;
-      return { uid, player, ovr, isProspect: isProspectPlayer(player, seasonLabel) };
+      const ovr = tradePlayerOvr(uid, career);
+      if(!player || player.retired || ovr === null || ovr < 60 || ovr > 79) return null;
+      const tier = classifyTradePlayerTier(career, uid, ownUid);
+      if(tier.isStarOrAce) return null;
+      const needGroups = playerNeedGroups(player, ovr);
+      return {
+        uid,
+        player,
+        ovr,
+        isProspect: isProspectPlayer(player, seasonLabel),
+        needGroups,
+        inSurplus: needGroups.some(g => ownSurplusSet.has(g)) ? 1 : 0
+      };
     })
     .filter(Boolean);
 
@@ -203,67 +222,144 @@ export function generateIncomingTradeOffer(career, currentDate){
   const rivals = Object.values(career.teams).filter(t => t && t.teamUid !== ownUid);
   const candidates = [];
 
+  const pushCandidate = (rival, rivalPicks, userPicks, rivalNeedSet, bonus = 0) => {
+    const rUids = rivalPicks.map(x => x.uid);
+    const uUids = userPicks.map(x => x.uid);
+    if(pendingPairs.has(`${rUids.join('+')}:${uUids.join('+')}`)) return false;
+    const afterRival = [...rival.candidatePlayerUids.filter(u => !rUids.includes(u)), ...uUids];
+    const afterOwn = [...ownTeam.candidatePlayerUids.filter(u => !uUids.includes(u)), ...rUids];
+    if(!hasSafePostTradeDepth(rival.candidatePlayerUids, afterRival, career.players)) return false;
+    if(!hasSafePostTradeDepth(ownTeam.candidatePlayerUids, afterOwn, career.players)) return false;
+    if(!isCoherentAiTrade(career, rival, ownTeam, rUids, uUids)) return false;
+    if(!clubPayrollFits(career, rival, ownTeam, rUids, uUids)) return false;
+
+    const rCoversOwn = rivalPicks.some(r => r.needGroups.some(g => ownNeedSet.has(g))) ? 5 : 0;
+    const uCoversRival = userPicks.some(u => u.needGroups.some(g => rivalNeedSet.has(g))) ? 5 : 0;
+    const surplusBonus = rivalPicks.reduce((s, r) => s + r.inSurplus * 2, 0);
+    const rAvg = rivalPicks.reduce((s, r) => s + r.ovr, 0) / rivalPicks.length;
+    const uAvg = userPicks.reduce((s, u) => s + u.ovr, 0) / userPicks.length;
+    const score = 14 + bonus + rCoversOwn + uCoversRival + surplusBonus
+      - Math.abs(rAvg - uAvg) * 1.4
+      + (hashSeed(`${seed}:${rUids.join('+')}:${uUids.join('+')}`) % 5);
+    candidates.push({ rival, rivalPicks, userPicks, score });
+    return true;
+  };
+
   for(const rival of rivals){
+    const rivalNeeds = computeTeamNeeds(career, rival.teamUid);
+    const rivalNeedSet = new Set((rivalNeeds.needs ?? []).map(n => n.group));
+    const rivalSurplusSet = new Set((rivalNeeds.surplus ?? []).map(s => s.group));
     const rivalPool = (rival.candidatePlayerUids ?? [])
       .filter(uid => !injured.has(uid) && !isImportPlayer(career.players[uid]))
       .map(uid => {
         const player = career.players[uid];
-        const ovr = tradePlayerOvr(uid);
-        if(!player || player.retired || ovr === null || ovr < 65 || ovr > 88) return null;
-        return { uid, player, ovr };
+        const ovr = tradePlayerOvr(uid, career);
+        if(!player || player.retired || ovr === null || ovr < 62 || ovr > 79) return null;
+        const tier = classifyTradePlayerTier(career, uid, rival.teamUid);
+        if(tier.isStarOrAce) return null;
+        const needGroups = playerNeedGroups(player, ovr);
+        const inSurplus = needGroups.some(g => rivalSurplusSet.has(g)) ? 1 : 0;
+        return {
+          uid,
+          player,
+          ovr,
+          isProspect: isProspectPlayer(player, seasonLabel),
+          needGroups,
+          inSurplus
+        };
       })
       .filter(Boolean)
-      .sort((a, b) => b.ovr - a.ovr || a.uid.localeCompare(b.uid))
-      .slice(0, 16);
+      .sort((a, b) => b.inSurplus - a.inSurplus || Math.abs(a.ovr - 71) - Math.abs(b.ovr - 71) || a.uid.localeCompare(b.uid))
+      .slice(0, 18);
 
-    for(const rPick of rivalPool){
-      const matchingOwn = ownPool.filter(uPick => {
-        if(pendingPairs.has(`${rPick.uid}:${uPick.uid}`)) return false;
-        const diff = Math.abs(uPick.ovr - rPick.ovr);
-        if(diff <= 4) return true;
-        return uPick.isProspect && uPick.ovr >= rPick.ovr - 6;
-      });
-      for(const uPick of matchingOwn.slice(0, 6)){
-        const afterRival = [...rival.candidatePlayerUids.filter(u => u !== rPick.uid), uPick.uid];
-        const afterOwn = [...ownTeam.candidatePlayerUids.filter(u => u !== uPick.uid), rPick.uid];
-        if(!hasSafePostTradeDepth(rival.candidatePlayerUids, afterRival, career.players)) continue;
-        if(!hasSafePostTradeDepth(ownTeam.candidatePlayerUids, afterOwn, career.players)) continue;
-        if(!clubPayrollFits(career, rival, ownTeam, [rPick.uid], [uPick.uid])) continue;
+    const rivalDepth = rivalPool.filter(r => r.ovr >= 62 && r.ovr <= 71);
+    const ownDepth = ownPool.filter(u => u.ovr >= 61 && u.ovr <= 71);
+    const rot = seed % Math.max(1, ownPool.length);
+    const rotatedOwn = [...ownPool.slice(rot), ...ownPool.slice(0, rot)];
+    const rotDepth = seed % Math.max(1, ownDepth.length);
+    const rotatedOwnDepth = [...ownDepth.slice(rotDepth), ...ownDepth.slice(0, rotDepth)];
 
-        const score = 20 - Math.abs(uPick.ovr - rPick.ovr) * 2 + (hashSeed(`${seed}:${rPick.uid}:${uPick.uid}`) % 7);
-        candidates.push({ rival, rPick, uPick, score });
-        if(candidates.length >= 18) break;
+    // 1) Paquetes variados LIDOM: 2x1, 1x2, 2x2 y 3x2 (con rotación por fecha para no repetir jugadores)
+    let pkgAdded = 0;
+    const rRot = seed % Math.max(1, rivalPool.length);
+    const rotatedRival = [...rivalPool.slice(rRot), ...rivalPool.slice(0, rRot)];
+    for(const rLead of rotatedRival.filter(r => r.ovr >= 68).slice(0, 10)){
+      const rComp = rivalDepth.find(x => x.uid !== rLead.uid && x.player.listedPosition !== rLead.player.listedPosition) ?? rivalDepth.find(x => x.uid !== rLead.uid);
+      const rComp2 = rivalDepth.find(x => x.uid !== rLead.uid && x.uid !== rComp?.uid);
+
+      // 2x1: Rival envía 2 piezas (rol + profundidad/prospecto) por 1 regular del usuario
+      const uTarget = rotatedOwn.find(u => u.ovr >= rLead.ovr + 1 && u.ovr <= Math.min(79, rLead.ovr + 6) && u.needGroups.some(g => rivalNeedSet.has(g)))
+        ?? rotatedOwn.find(u => u.ovr >= rLead.ovr && u.ovr <= Math.min(79, rLead.ovr + 5));
+      if(rComp && uTarget && pushCandidate(rival, [rLead, rComp], [uTarget], rivalNeedSet, 12)){
+        pkgAdded++;
       }
-      if(candidates.length >= 18) break;
+
+      // 2x2: Paquete equilibrado de 2 por 2
+      const uLead = rotatedOwn.find(u => u.ovr >= 68 && u.ovr <= 78 && Math.abs(u.ovr - rLead.ovr) <= 3);
+      const uComp = uLead ? rotatedOwnDepth.find(x => x.uid !== uLead.uid && x.player.listedPosition !== uLead.player.listedPosition) : null;
+      if(rComp && uLead && uComp && pushCandidate(rival, [rLead, rComp], [uLead, uComp], rivalNeedSet, 12)){
+        pkgAdded++;
+      }
+
+      // 1x2: Rival envía 1 pieza sólida por 2 del usuario (titular/rol + joven)
+      if(uLead && uComp && rLead.ovr >= 72 && pushCandidate(rival, [rLead], [uLead, uComp], rivalNeedSet, 12)){
+        pkgAdded++;
+      }
+
+      // 3x2: Paquete amplio de profundidad
+      if(rComp && rComp2 && uLead && uComp && rLead.ovr <= 74 && pushCandidate(rival, [rLead, rComp, rComp2], [uLead, uComp], rivalNeedSet, 11)){
+        pkgAdded++;
+      }
+      if(pkgAdded >= 5) break;
+    }
+
+    // 2) Respaldo 1x1 solo con menor prioridad cuando no apliquen paquetes
+    for(const rPick of rivalPool.slice(0, 8)){
+      const matchingOwn = ownPool.filter(uPick => {
+        const diff = Math.abs(uPick.ovr - rPick.ovr);
+        if(diff <= 3) return true;
+        return uPick.isProspect && uPick.ovr >= rPick.ovr - 5;
+      });
+      for(const uPick of matchingOwn.slice(0, 3)){
+        pushCandidate(rival, [rPick], [uPick], rivalNeedSet, 0);
+        if(candidates.length >= 24) break;
+      }
+      if(candidates.length >= 24) break;
     }
   }
 
   if(!candidates.length) return null;
   candidates.sort((a, b) => b.score - a.score);
   const chosen = candidates[seed % Math.min(4, candidates.length)];
-  const { rival, rPick, uPick } = chosen;
-  const prospectNote = uPick.isProspect && Math.abs(uPick.ovr - rPick.ovr) > 4
-    ? ` (prospecto joven con proyección)`
+  const { rival, rivalPicks, userPicks } = chosen;
+  const rLead = rivalPicks[0];
+  const uLead = userPicks[0];
+  const rNames = rivalPicks.map(x => `${x.player.name} (${x.player.listedPosition}, OVR ${x.ovr})`).join(' + ');
+  const uNames = userPicks.map(x => `${x.player.name} (${x.player.listedPosition}, OVR ${x.ovr})`).join(' + ');
+  const rShort = rivalPicks.map(x => x.player.name).join(' + ');
+  const uShort = userPicks.map(x => x.player.name).join(' + ');
+  const prospectNote = userPicks.some(u => u.isProspect) && rivalPicks.length !== userPicks.length
+    ? ` (paquete estilo LIDOM)`
     : '';
 
   return {
-    id: `msg_trade_${currentDate}_${rival.teamUid}_${rPick.uid}`,
+    id: `msg_trade_${currentDate}_${rival.teamUid}_${rivalPicks.map(x => x.uid).join('_')}`,
     date: currentDate,
     category: 'trade_offer',
     priority: 'urgent',
     sender: `Gerencia · ${rival.name}`,
-    subject: `Oferta oficial de cambio: ${rPick.player.name} por ${uPick.player.name}`,
-    body: `${rival.name} se ha comunicado formalmente con tu oficina para proponer un traspaso directo: te ofrecen a ${rPick.player.name} (${rPick.player.listedPosition}, OVR ${rPick.ovr}) a cambio de ${uPick.player.name} (${uPick.player.listedPosition}, OVR ${uPick.ovr})${prospectNote}. Puedes aceptar de inmediato, rechazar o contraofertar en el Mercado.`,
+    subject: `Oferta oficial de cambio (${rivalPicks.length}x${userPicks.length}): ${rShort} por ${uShort}`,
+    body: `${rival.name} se ha comunicado formalmente con tu oficina para proponer un traspaso: te ofrecen ${rNames} a cambio de ${uNames}${prospectNote}. Puedes aceptar de inmediato, rechazar o contraofertar en el Mercado.`,
     read: false,
     resolved: false,
     tradeOffer: {
       rivalTeamUid: rival.teamUid,
       rivalName: rival.name,
-      rivalOfferedUids: [rPick.uid],
-      userRequestedUids: [uPick.uid],
-      rivalOvr: rPick.ovr,
-      userOvr: uPick.ovr,
-      isProspect: uPick.isProspect,
+      rivalOfferedUids: rivalPicks.map(x => x.uid),
+      userRequestedUids: userPicks.map(x => x.uid),
+      rivalOvr: rLead.ovr,
+      userOvr: uLead.ovr,
+      isProspect: userPicks.some(x => x.isProspect),
       status: 'pending'
     }
   };

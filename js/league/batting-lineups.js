@@ -4,11 +4,13 @@ import {careerProgressionForPlayer} from './career-progression.js';
 import {rosterPlanningCalendar} from './roster-planning.js';
 import {teamForRosterDate} from './reentry-membership.js';
 import {positionFamiliarity} from './player-bt-positions.js';
+import {realLidomBatterBonus} from './lidom-real-lineups.js';
+import {tradePlayerOvr} from './trade-evaluation.js';
 
 const defaultOrder=['CF','2B','RF','DH','1B','LF','3B','SS','C'];
 const outfield=new Set(['LF','CF','RF']);
 const infield=new Set(['1B','2B','3B','SS']);
-const defenseRatingOrder=['fielding','batting','conditioning'];
+const defenseRatingOrder=['batting','fielding','conditioning'];
 const dhRatingOrder=['batting','conditioning'];
 
 export function battingLineupForDate(team,date){
@@ -79,7 +81,7 @@ function compareLineupRatings(left,right,order){
   return 0;
 }
 
-function fillLineup(lineup,daily,players,ratings,depthChartOrder=null){
+function fillLineup(lineup,daily,players,ratings,depthChartOrder=null,teamUid=''){
   const used=new Set(lineup.map(slot=>slot.playerUid));
   const candidates=daily.map(uid=>players[uid]).sort((a,b)=>a.name.localeCompare(b.name,'es')||a.playerUid.localeCompare(b.playerUid));
   const assigned=new Map();
@@ -89,19 +91,20 @@ function fillLineup(lineup,daily,players,ratings,depthChartOrder=null){
     const available=candidates.filter(player=>!used.has(player.playerUid)&&eligible(player,position));
     const customOrder=Array.isArray(depthChartOrder?.[position])?depthChartOrder[position]:[];
     const orderMap=customOrder.length?new Map(customOrder.map((uid,idx)=>[uid,idx])):null;
-    if(ratings||orderMap){
-      const order=position==='DH'?dhRatingOrder:defenseRatingOrder;
-      available.sort((a,b)=>{
-        if(orderMap){
-          const ia=orderMap.has(a.playerUid)?orderMap.get(a.playerUid):9999;
-          const ib=orderMap.has(b.playerUid)?orderMap.get(b.playerUid):9999;
-          if(ia!==ib)return ia-ib;
-        }
-        return ratings?compareLineupRatings(ratings.get(a.playerUid),ratings.get(b.playerUid),order):0;
-      });
-    }
+    const order=position==='DH'?dhRatingOrder:defenseRatingOrder;
+    available.sort((a,b)=>{
+      if(orderMap){
+        const ia=orderMap.has(a.playerUid)?orderMap.get(a.playerUid):9999;
+        const ib=orderMap.has(b.playerUid)?orderMap.get(b.playerUid):9999;
+        if(ia!==ib)return ia-ib;
+      }
+      const scoreA=(tradePlayerOvr(a.playerUid)??65)+(teamUid?realLidomBatterBonus(teamUid,a):0);
+      const scoreB=(tradePlayerOvr(b.playerUid)??65)+(teamUid?realLidomBatterBonus(teamUid,b):0);
+      if(scoreB!==scoreA)return scoreB-scoreA;
+      return ratings?compareLineupRatings(ratings.get(a.playerUid),ratings.get(b.playerUid),order):0;
+    });
     const topByDepth=orderMap&&available[0]&&orderMap.has(available[0].playerUid)?available[0]:null;
-    const exact=position==='DH'&&ratings?null:available.find(candidate=>candidate.listedPosition===position);
+    const exact=position==='DH'&&ratings?null:available.find(candidate=>candidate.listedPosition===position&&(tradePlayerOvr(candidate.playerUid)??65)>=(tradePlayerOvr(available[0]?.playerUid)??65)-3);
     const player=topByDepth??exact??available[0];
     if(player){
       assigned.set(position,player.playerUid);
@@ -136,7 +139,7 @@ export function editBattingLineup(career,date,action){
   if(action.type==='fill'){
     const eligible=daily.filter(uid=>!injuryForDay(team,uid,date,career)&&!excludedStarters.has(uid));
     const ratings=action.useCareerRatings?lineupCareerRatings(career,eligible,date):null;
-    next=fillLineup(previous,eligible,career.players,ratings,team.depthChartOrder);
+    next=fillLineup(previous,eligible,career.players,ratings,team.depthChartOrder,teamUid);
   }else{
     const index=previous.findIndex(slot=>slot.position===action.position);
     if(index<0)throw Error('La posición de la alineación es inválida.');

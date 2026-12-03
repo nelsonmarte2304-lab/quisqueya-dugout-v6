@@ -84,19 +84,28 @@ export function evaluateBorderlinePitch(pitch, calledOutcome, homeUmpire = null,
   };
 }
 
-export function shouldAutoTriggerAbs(evaluation, { count = { balls: 0, strikes: 0 }, isUserTeam = false, remainingChallenges = 0, absZoneReadBonus = 0, rolls = [] } = {}) {
+export function shouldAutoTriggerAbs(evaluation, { count = { balls: 0, strikes: 0 }, isUserTeam = false, remainingChallenges = 0, absZoneReadBonus = 0, playerVision = 50, rolls = [] } = {}) {
   if (!evaluation?.borderline || remainingChallenges <= 0) return false;
   const triggerRoll = Number.isFinite(rolls?.[4]) ? rolls[4] : 0.5;
   const highLeverage = (evaluation.calledOutcome === 'CALLED_STRIKE' && count?.strikes === 2)
     || (evaluation.calledOutcome === 'BALL' && count?.balls === 3);
+  const visionNorm = clamp((Number.isFinite(playerVision) ? playerVision : 50) - 50, -30, 49) / 50;
 
-  let prob = highLeverage ? 0.38 : 0.18;
-  // Los jugadores piden el reto por su cuenta (bateador o receptor), sin intervención del dirigente.
+  // Los jugadores piden el reto por su cuenta según la situación y su visión/disciplina de zona.
   void isUserTeam;
-  if (evaluation.overturned && absZoneReadBonus > 0) {
-    prob = Math.min(0.75, prob + absZoneReadBonus * 0.8);
-  } else if (!evaluation.overturned && absZoneReadBonus > 0) {
-    prob = Math.max(0.04, prob - absZoneReadBonus * 0.35);
+  let prob;
+  if (evaluation.overturned) {
+    prob = (highLeverage ? 0.68 : 0.48) + visionNorm * 0.22;
+    if (absZoneReadBonus > 0) {
+      prob += absZoneReadBonus * 0.6;
+    }
+    prob = clamp(prob, 0.25, 0.92);
+  } else {
+    prob = (highLeverage ? 0.11 : 0.05) - visionNorm * 0.04;
+    if (absZoneReadBonus > 0) {
+      prob -= absZoneReadBonus * 0.3;
+    }
+    prob = clamp(prob, 0.02, 0.22);
   }
   return triggerRoll < prob;
 }

@@ -16,7 +16,9 @@ export const IMPORT_ROLES = Object.freeze({
 
 export const IMPORT_EXIT_CLAUSES = Object.freeze({
   FULL_SEASON: { id: 'FULL_SEASON', label: 'Temporada completa (Oct–Ene)' },
-  MLB_OUT_DEC: { id: 'MLB_OUT_DEC', label: 'Cláusula de salida MLB (Hasta dic.)' }
+  THIRTY_DAY: { id: 'THIRTY_DAY', label: 'Contrato de 30 días (Renovable)' },
+  MLB_OUT_DEC: { id: 'MLB_OUT_DEC', label: 'Cláusula de salida MLB (Hasta dic.)' },
+  ASIA_MEX_OUT: { id: 'ASIA_MEX_OUT', label: 'Cláusula de salida Asia / México' }
 });
 
 const IMPORT_SEED_POOL = Object.freeze([
@@ -72,7 +74,9 @@ export function generateInternationalImportPool(career){
       bateo: item.b,
       lanzamiento: item.t,
       posicionesSecundarias: item.sec,
-      competingTeamUids: compTeams
+      competingTeamUids: compTeams,
+      winterClauseLabel: (IMPORT_EXIT_CLAUSES[item.prefClause]?.label ?? 'Temporada completa'),
+      durationDays: item.prefClause === 'THIRTY_DAY' ? 30 : 90
     };
   });
 }
@@ -246,6 +250,7 @@ export function signInternationalImport(career, importUid, terms = {}, { teamUid
     perSeasonPesos: finalTerms.perSeasonPesos,
     promisedRole: finalTerms.promisedRole,
     exitClause: finalTerms.exitClause,
+    signedDate: date || career.universe.currentDate || career.universe?.rosterCalendar?.[0]?.date || '2026-10-16',
     performanceBonusPesos: finalTerms.performanceBonusPesos
   };
 
@@ -387,4 +392,87 @@ export function validatedInternationalImportSignings(state, catalog, year){
     owners.set(playerUid, teamUid);
   }
   return { owners };
+}
+
+export function processDailyImportContracts(career, currentDate){
+  if(!career?.universe || !currentDate) return { career, alerts: [] };
+  const signings = Array.isArray(career.universe.internationalImportSignings)
+    ? career.universe.internationalImportSignings
+    : [];
+  const ownUid = career.manager?.currentTeamUid;
+  const alerts = [];
+  let nextCareer = career;
+  const existingMsgs = new Set((career.universe.inbox?.messages ?? []).map(m => m.id));
+
+  for(const s of signings){
+    if(s.teamUid !== ownUid) continue;
+    const player = career.players?.[s.playerUid];
+    if(!player || player.retired) continue;
+    const contract = career.teams?.[s.teamUid]?.rosterContracts?.[s.playerUid]?.at(-1);
+    const clause = contract?.exitClause ?? player.importProfile?.exitClause ?? player.importProfile?.prefClause ?? 'FULL_SEASON';
+    const signedAt = contract?.signedDate || s.practiceThrough || career.universe.currentDate || career.universe?.rosterCalendar?.[0]?.date || '2026-10-16';
+    const daysElapsed = Math.max(0, Math.round((Date.parse(currentDate) - Date.parse(signedAt)) / 86400000));
+
+    if(clause === 'THIRTY_DAY' && daysElapsed >= 25 && daysElapsed <= 32){
+      const msgId = `msg_imp_30d_${s.playerUid}`;
+      if(!existingMsgs.has(msgId)){
+        alerts.push({ playerUid: s.playerUid, kind: 'THIRTY_DAY_RENEWAL' });
+        nextCareer = {
+          ...nextCareer,
+          universe: {
+            ...nextCareer.universe,
+            inbox: {
+              ...(nextCareer.universe.inbox ?? { messages: [] }),
+              messages: [
+                {
+                  id: msgId,
+                  date: currentDate,
+                  category: 'contracts',
+                  priority: 'urgent',
+                  sender: 'Agencia Internacional',
+                  subject: `Contrato de 30 días por vencer: ${player.name}`,
+                  body: `El contrato invernal de 30 días de ${player.name} está próximo a vencer (${daysElapsed}/30 días). Puedes renovarlo o buscar un nuevo refuerzo en el pool.`,
+                  read: false,
+                  resolved: false
+                },
+                ...(nextCareer.universe.inbox?.messages ?? [])
+              ]
+            }
+          }
+        };
+      }
+    }
+
+    if((clause === 'MLB_OUT_DEC' || clause === 'ASIA_MEX_OUT') && currentDate >= '2026-12-10'){
+      const msgId = `msg_imp_exit_${s.playerUid}`;
+      if(!existingMsgs.has(msgId)){
+        alerts.push({ playerUid: s.playerUid, kind: clause });
+        const dest = clause === 'ASIA_MEX_OUT' ? 'Asia / México' : 'MLB';
+        nextCareer = {
+          ...nextCareer,
+          universe: {
+            ...nextCareer.universe,
+            inbox: {
+              ...(nextCareer.universe.inbox ?? { messages: [] }),
+              messages: [
+                {
+                  id: msgId,
+                  date: currentDate,
+                  category: 'contracts',
+                  priority: 'urgent',
+                  sender: 'Representante Internacional',
+                  subject: `Alerta de cláusula de salida (${dest}): ${player.name}`,
+                  body: `${player.name} recibió sondeos desde ${dest} y podría activar su cláusula de salida en 5 días. Prepara un reemplazo en el mercado de importados.`,
+                  read: false,
+                  resolved: false
+                },
+                ...(nextCareer.universe.inbox?.messages ?? [])
+              ]
+            }
+          }
+        };
+      }
+    }
+  }
+  return { career: nextCareer, alerts };
 }

@@ -10,7 +10,8 @@ import {
 import {
   classifyTradePlayerTier,
   computeTeamNeeds,
-  playerNeedGroups
+  playerNeedGroups,
+  tradeContextMultiplier
 } from './trade-intelligence.js';
 import {
   draftPickOwnerById,
@@ -149,7 +150,7 @@ export function toggleUntouchablePlayer(career, playerUid){
   };
 }
 
-function playerAssetValue(career, uid, targetNeeds = [], ownerTeamUid = null){
+function playerAssetValue(career, uid, targetNeeds = [], ownerTeamUid = null, receivingTeamUid = null){
   const p = career?.players?.[uid];
   if(!p || p.retired) return 0;
   const ovr = tradePlayerOvr(uid, career) ?? 60;
@@ -162,7 +163,8 @@ function playerAssetValue(career, uid, targetNeeds = [], ownerTeamUid = null){
   const ageBonus = age <= 24 ? 1.5 : age >= 34 ? -1.5 : 0;
   const tierInfo = classifyTradePlayerTier(career, uid, ownerTeamUid);
   const starPremium = tierInfo.isStarOrAce ? (ovr >= 85 ? 8.0 : 5.5) : 0;
-  return Math.round((base + needBonus + ageBonus + starPremium) * 10) / 10;
+  const ctxMult = tradeContextMultiplier(career, uid, receivingTeamUid);
+  return Math.round((base + needBonus + ageBonus + starPremium) * ctxMult * 10) / 10;
 }
 
 function computePackagePayroll(career, team, rival, offeredPlayerUids, requestedPlayerUids){
@@ -280,12 +282,12 @@ export function evaluatePreliminaryStance(career, proposal){
   const rivalNeeds = rivalNeedsInfo.needs;
 
   const offeredValue = Math.round((
-    offeredPlayerUids.reduce((s, uid) => s + playerAssetValue(career, uid, rivalNeeds, ownUid), 0)
+    offeredPlayerUids.reduce((s, uid) => s + playerAssetValue(career, uid, rivalNeeds, ownUid, rivalTeamUid), 0)
     + offeredPickIds.reduce((s, id) => s + draftPickValue(career, id), 0)
   ) * 10) / 10;
 
   const requestedValue = Math.round((
-    requestedPlayerUids.reduce((s, uid) => s + playerAssetValue(career, uid, ownNeeds, rivalTeamUid), 0)
+    requestedPlayerUids.reduce((s, uid) => s + playerAssetValue(career, uid, ownNeeds, rivalTeamUid, ownUid), 0)
     + requestedPickIds.reduce((s, id) => s + draftPickValue(career, id), 0)
   ) * 10) / 10;
 

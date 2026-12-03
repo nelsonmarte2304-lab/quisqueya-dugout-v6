@@ -88,6 +88,17 @@ export const DOMINICAN_MEDIA_OUTLETS = Object.freeze([
     bg: '#0e7490',
     accent: '#a5f3fc',
     text: '#ffffff'
+  },
+  {
+    id: 'el_caribe',
+    name: 'El Caribe',
+    short: 'EC',
+    handle: '@ElCaribeDO',
+    city: 'Santo Domingo',
+    tagline: 'Periodismo deportivo dominicano y cobertura LIDOM',
+    bg: '#0097a7',
+    accent: '#a5f3fc',
+    text: '#ffffff'
   }
 ]);
 
@@ -231,6 +242,20 @@ export const LIDOM_X_PROFILES = Object.freeze([
     accent: '#67e8f9',
     text: '#ffffff',
     outletId: 'periodico_hoy'
+  },
+  {
+    id: 'el_caribe_deportes',
+    name: 'El Caribe Deportes',
+    handle: '@ElCaribeDO',
+    badge: 'gold',
+    role: 'Sección Deportiva · Periódico El Caribe',
+    category: 'medio',
+    teamUid: null,
+    initials: 'EC',
+    bg: '#0b3b75',
+    accent: '#38bdf8',
+    text: '#ffffff',
+    outletId: 'el_caribe'
   },
   {
     id: 'x_licey',

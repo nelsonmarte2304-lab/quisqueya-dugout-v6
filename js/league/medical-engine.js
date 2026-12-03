@@ -1,5 +1,6 @@
 import {RULES} from '../core/rules.js';
 import {readManagerProfile} from '../core/manager-profile.js';
+import {coachingStaffBonuses} from './coaching-staff.js';
 import {pruneBattingLineups} from './batting-lineups.js';
 import {findNextDepthChartReplacement} from './depth-chart.js';
 import {playerMlbPermissionUsage} from './mlb-permissions.js';
@@ -318,14 +319,14 @@ function buildAutoEvent(player,teamUid,date,seedStr){
 export function dailyInjuryTriggerChance(career,teamUid,playedCount=0){
   const base=playedCount>0?0.12:0.04;
   if(!career||teamUid!==career.manager?.currentTeamUid)return base;
-  const mult=readManagerProfile(career).modifiers.injuryRiskMultiplier??1;
+  const mult=(readManagerProfile(career).modifiers.injuryRiskMultiplier??1)*(1-(coachingStaffBonuses(career,teamUid).injuryRiskReduction??0));
   return Math.round(base*mult*10000)/10000;
 }
 
 export function aggravationTriggerChance(career,teamUid){
   const base=0.22;
   if(!career||teamUid!==career.manager?.currentTeamUid)return base;
-  const mult=readManagerProfile(career).modifiers.injuryRiskMultiplier??1;
+  const mult=(readManagerProfile(career).modifiers.injuryRiskMultiplier??1)*(1-(coachingStaffBonuses(career,teamUid).injuryRiskReduction??0));
   return Math.round(base*mult*10000)/10000;
 }
 

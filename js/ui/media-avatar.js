@@ -7,6 +7,8 @@ const DATA_URL_RE = /^(?:data:image\/(webp|png);base64,[A-Za-z0-9+/]+={0,2}|\.\/
 const DEFAULT_MEDIA_AVATARS = Object.freeze({
   cdn_deportes: './assets/media/cdn_deportes.png',
   diario_libre: './assets/media/diario_libre.png',
+  el_caribe: './assets/media/el_caribe.png',
+  el_caribe_deportes: './assets/media/el_caribe.png',
   el_nuevo_diario: './assets/media/el_nuevo_diario.jpg',
   espn_deportes: './assets/media/espn_deportes.png',
   listin_diario: './assets/media/listin_diario.jpg',
