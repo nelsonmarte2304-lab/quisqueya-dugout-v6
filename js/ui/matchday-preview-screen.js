@@ -59,7 +59,7 @@ export function renderMatchdayPreview({preview,career,logos={},playerPhotos={},s
   const dailyBatterSet=new Set((preview.dailyBatterUids??[]).map(uid=>String(uid).trim()).filter(Boolean));
   const ready=validation?.ready&&canStart&&!saving;
   const ownSideLabel=preview.ownSide==='home'?'Local':'Visitante';
-  const parkInfo=parkFactorsForTeam(preview.homeTeam?.teamUid??career?.manager?.currentTeamUid);
+  const parkInfo=parkFactorsForTeam(header?.homeTeam?.teamUid??preview.homeTeam?.teamUid??career?.manager?.currentTeamUid);
 
   return `<div class="stack matchday-screen">
     <section class="card matchday-hero" aria-labelledby="matchday-preview-title">

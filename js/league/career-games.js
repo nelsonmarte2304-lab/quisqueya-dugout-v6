@@ -236,6 +236,20 @@ export function playCareerRound(career,date,reviewByUid){
   return updated;
 }
 
+export async function playCareerRoundAsync(career,date,reviewByUid){
+  const round=career?.universe.rosterCalendar?.find(day=>day.date===date);
+  if(!round)throw Error('Elige una jornada con partidos en el calendario actual.');
+  const results=careerSeasonResults(career);
+  const pending=round.games.map(game=>datedFixture(round,game)).filter(game=>!results.has(careerMatchId(game)));
+  if(!pending.length)throw Error('Esta jornada ya está completa.');
+  let updated=career;
+  for(const fixture of pending){
+    updated=simulateFixture(updated,prepareFixture(updated,fixture,reviewByUid));
+    await new Promise(resolve=>setTimeout(resolve,0));
+  }
+  return updated;
+}
+
 export function simulatePostRegularGame(career,fixture,reviewByUid,played){
   if(played){
     if(played.match?.status!=='FINISHED'||played.match.matchId!==careerMatchId(fixture)

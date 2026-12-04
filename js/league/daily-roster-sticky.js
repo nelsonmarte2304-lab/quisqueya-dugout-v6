@@ -90,21 +90,24 @@ function activateScheduledStarterSurgically(career, team, clubForDate, dailyList
   }
 
   const spIsImport = rosterConditionReference(players[scheduledSpUid], reviewByUid?.get(scheduledSpUid)).condition === 'Importado';
-  const currentImports = rosterReferenceCounts(next, players, reviewByUid).imports;
-  const needsImportSlot = spIsImport && currentImports >= RULES.dailyImportsMax;
-  const needsRosterSlot = next.length >= RULES.dailyRosterMax;
 
-  // Si el abridor anterior está activo hoy (y lanzó ayer o el cupo está lleno), lo desactivamos primero sin tocar bateadores
-  if(prevStarterUid && prevStarterUid !== scheduledSpUid && next.includes(prevStarterUid) && (!needsImportSlot || rosterConditionReference(players[prevStarterUid], reviewByUid?.get(prevStarterUid)).condition === 'Importado')){
+  // Desactivar primero al abridor del día anterior (sin tocar bateadores)
+  if(prevStarterUid && prevStarterUid !== scheduledSpUid && next.includes(prevStarterUid)){
     const idx = next.indexOf(prevStarterUid);
     next.splice(idx, 1);
     starterDeactivated = prevStarterUid;
-  }else if(needsRosterSlot || needsImportSlot){
+  }
+
+  // Si aún falta cupo de roster diario o de importados, liberar espacio con otro lanzador
+  let currentImports = rosterReferenceCounts(next, players, reviewByUid).imports;
+  const needsImportSlot = spIsImport && currentImports >= RULES.dailyImportsMax;
+  const needsRosterSlot = next.length >= RULES.dailyRosterMax;
+  if(needsRosterSlot || needsImportSlot){
     const dropUid = findPitcherToDeactivate(career, clubForDate, next, targetDate, scheduledSpUid, prevStarterUid, needsImportSlot);
     if(dropUid){
       const idx = next.indexOf(dropUid);
       next.splice(idx, 1);
-      starterDeactivated = dropUid;
+      if(!starterDeactivated) starterDeactivated = dropUid;
     }
   }
 

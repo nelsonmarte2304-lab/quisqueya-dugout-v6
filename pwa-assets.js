@@ -1,5 +1,5 @@
 self.QD_OFFLINE = {
-  "revision": "40a422b44abff23a",
+  "revision": "83764cdf61a5967a",
   "files": [
     "assets/estadio-nocturno.png",
     "assets/logos/lidom_logo.jpg",

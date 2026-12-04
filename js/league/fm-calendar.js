@@ -1,4 +1,4 @@
-import {careerMatchId,careerSeasonResults,playCareerRound,recordCareerGame} from './career-games.js';
+import {careerMatchId,careerSeasonResults,playCareerRound,playCareerRoundAsync,recordCareerGame} from './career-games.js';
 import {dominicanWinterHoliday} from './dominican-winter-holidays.js';
 import {finalImportDraftView,simulateFinalImportTurns,startFinalImportDraft} from './final-import-draft.js';
 import {careerFinalSeries,playFinalGame,startFinalSeries} from './final-series.js';
@@ -612,6 +612,30 @@ export function completeRegularDayWithResult(career, date, reviewByUid, liveResu
   next = withCareerClock(next, nextDate);
   next = inheritDailyRosterForDate(next, nextDate, { reviewByUid }).career;
   next = syncPitcherEnergyState(next, nextDate);
+  const eventsStep = processDailyClubEvents(next, nextDate, { completedGames, reviewByUid });
+  next = eventsStep.career;
+  return { career: next, aiTrades: aiStep.executed, inboxAdded: eventsStep.addedCount };
+}
+
+export async function completeRegularDayWithResultAsync(career, date, reviewByUid, liveResult = null){
+  const prevCount = career?.universe?.games?.length ?? 0;
+  let next = career;
+  if(liveResult){
+    next = recordCareerGame(next, liveResult);
+  }
+  const results = careerSeasonResults(next);
+  const round = next.universe.rosterCalendar.find(d => d.date === date);
+  if(round && round.games.some(g => !results.has(careerMatchId({ ...g, date })))){
+    next = await playCareerRoundAsync(next, date, reviewByUid);
+  }
+  const completedGames = (next.universe?.games ?? []).slice(prevCount);
+  const aiStep = runAiTradeStep(next, { date });
+  next = aiStep.career;
+  const nextDate = addCalendarDays(date, 1);
+  next = withCareerClock(next, nextDate);
+  next = inheritDailyRosterForDate(next, nextDate, { reviewByUid }).career;
+  next = syncPitcherEnergyState(next, nextDate);
+  await new Promise(resolve => setTimeout(resolve, 0));
   const eventsStep = processDailyClubEvents(next, nextDate, { completedGames, reviewByUid });
   next = eventsStep.career;
   return { career: next, aiTrades: aiStep.executed, inboxAdded: eventsStep.addedCount };

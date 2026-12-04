@@ -122,6 +122,8 @@ function structuralFingerprint(state){
     trades:u.tradeHistory?.length??0,
     exp:u.contractExpirations?.length??0,
     sign:u.nativePoolSignings?.length??0,
+    sourceSha:state.source?.originalHtmlSha256??'',
+    approved:state.approvedDecisionSnapshot??null,
     teams:Object.entries(state.teams??{}).map(([uid,t])=>[
       uid,
       t?.candidatePlayerUids?.length??0,

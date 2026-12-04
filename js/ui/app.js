@@ -125,6 +125,7 @@ import {
   advanceFmDay,
   buildFmBarState,
   completeRegularDayWithResult,
+  completeRegularDayWithResultAsync,
   jumpOffseasonToMarch15,
   jumpOffseasonToRookieDraft,
   nextPendingRegularRound,
@@ -666,7 +667,7 @@ async function persistCompletedMatch({career,fixture,review,result,stage}){
     await paint();
     let next;
     if(stage==='calendar-round'){
-      const completed=completeRegularDayWithResult(career,fixture.date,review,result);
+      const completed=await completeRegularDayWithResultAsync(career,fixture.date,review,result);
       next=completed.career;
       if(completed.aiTrades.length)aiTradeNotice=` · Cambio IA: ${completed.aiTrades[0].headline}`;
     }else{
@@ -1123,7 +1124,7 @@ async function doAction(action,id,trigger){try{
         liveGame={fixture,stage,clubs:applied.clubs,session,career,review,choices:{
           approach:'NORMAL',target:'EDGE',pitchType:'AUTO',manageOwnBullpen:false,manageOwnSteals:false
         },speed:readLiveRadarSpeed(),tacticalTab:'bullpen',selectedDefRole:'',pendingAnimation:null,result:null};
-        saveLiveGameCheckpoint(liveGame);
+        liveCheckpointWarning=!saveLiveGameCheckpoint(liveGame);
       }
       matchdayPreview=null;
       matchdaySelectedPos='';
@@ -1135,6 +1136,10 @@ async function doAction(action,id,trigger){try{
       return;
     }
     const session=createCareerGameSession(career,applied);
+    while(session.state.status!=='FINISHED'){
+      session.advance('half');
+      await new Promise(resolve=>setTimeout(resolve,0));
+    }
     const result=session.advance('finish');
     await persistCompletedMatch({career,fixture,review,result,stage});
     return;
@@ -1318,7 +1323,7 @@ async function doAction(action,id,trigger){try{
       :null;
     const immediateFinish=action==='live-save'||(action==='live-advance'&&id==='finish');
     if(!game.result||!immediateFinish){
-      if(!game.saveChoices)saveLiveGameCheckpoint(game);
+      if(!game.saveChoices)liveCheckpointWarning=!saveLiveGameCheckpoint(game);
       await render();
       (app.querySelector('[data-act="live-save"]')
         ??app.querySelector(`[data-act="${action}"][data-id="${id}"]`)
