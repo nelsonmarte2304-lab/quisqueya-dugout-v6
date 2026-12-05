@@ -32,6 +32,10 @@ function isMondayIso(isoDate){
   return new Date(isoDate + 'T00:00:00Z').getUTCDay() === 1;
 }
 
+function isOnlineCareer(career){
+  return Boolean(career?.universe?.onlineLeague?.enabled);
+}
+
 function phaseLabelForWeek(round){
   if(isFinalDate(round)) return 'Serie Final';
   if(isRoundRobinDate(round)) return 'Round Robin';
@@ -92,7 +96,9 @@ export function mondayWeeklyRosterRequirement(career, currentDate){
     return { required: false, delivered: false, blocked: false };
   }
   const season = career.universe.seasonLabel;
-  const submission = career.universe.weeklyRosterSubmissions?.[season]?.[weekKey];
+  const submission = isOnlineCareer(career)
+    ? career.universe.weeklyRosterSubmissionsByTeam?.[ownUid]?.[season]?.[weekKey]
+    : career.universe.weeklyRosterSubmissions?.[season]?.[weekKey];
   const weeklyUids = team.rosterPlan?.weekly?.[weekKey] ?? [];
   const clubForWeek = teamForRosterDate(career, team, weekRound);
   const validComposition = Array.isArray(weeklyUids)
@@ -168,38 +174,77 @@ export function confirmWeeklyRosterDelivery(career, dateOrWeekKey){
   }
 
   const season = career.universe.seasonLabel;
-  const prevSubs = career.universe.weeklyRosterSubmissions ?? {};
-  const nextSeasonSubs = {
-    ...(prevSubs[season] ?? {}),
-    [weekKey]: {
-      deliveredAt: targetRound.week,
-      count: weeklyUids.length
-    }
+  const online = isOnlineCareer(career);
+  const entry = {
+    deliveredAt: targetRound.week,
+    count: weeklyUids.length
   };
 
-  const prevInbox = career.universe.inbox;
-  let nextInbox = prevInbox;
-  if(prevInbox && Array.isArray(prevInbox.messages)){
-    nextInbox = {
-      ...prevInbox,
-      messages: prevInbox.messages.map(m => (
-        m.mondayRosterWeekKey === weekKey
-          ? { ...m, read: true, resolved: true }
-          : m
-      ))
+  let universePatch;
+  if(online && ownUid){
+    const prevByTeam = career.universe.weeklyRosterSubmissionsByTeam ?? {};
+    const prevTeamSubs = prevByTeam[ownUid] ?? {};
+    const nextTeamSeasonSubs = {
+      ...(prevTeamSubs[season] ?? {}),
+      [weekKey]: entry
     };
-  }
-
-  const updated = {
-    ...career,
-    universe: {
+    const prevTeamInbox = career.universe.inboxByTeam?.[ownUid];
+    let nextInboxByTeam = career.universe.inboxByTeam;
+    if(prevTeamInbox && Array.isArray(prevTeamInbox.messages)){
+      nextInboxByTeam = {
+        ...prevTeamInbox ? (career.universe.inboxByTeam ?? {}) : {},
+        [ownUid]: {
+          ...prevTeamInbox,
+          messages: prevTeamInbox.messages.map(m => (
+            m.mondayRosterWeekKey === weekKey
+              ? { ...m, read: true, resolved: true }
+              : m
+          ))
+        }
+      };
+    }
+    universePatch = {
+      ...career.universe,
+      weeklyRosterSubmissionsByTeam: {
+        ...prevByTeam,
+        [ownUid]: {
+          ...prevTeamSubs,
+          [season]: nextTeamSeasonSubs
+        }
+      },
+      ...(nextInboxByTeam ? { inboxByTeam: nextInboxByTeam } : {})
+    };
+  }else{
+    const prevSubs = career.universe.weeklyRosterSubmissions ?? {};
+    const nextSeasonSubs = {
+      ...(prevSubs[season] ?? {}),
+      [weekKey]: entry
+    };
+    const prevInbox = career.universe.inbox;
+    let nextInbox = prevInbox;
+    if(prevInbox && Array.isArray(prevInbox.messages)){
+      nextInbox = {
+        ...prevInbox,
+        messages: prevInbox.messages.map(m => (
+          m.mondayRosterWeekKey === weekKey
+            ? { ...m, read: true, resolved: true }
+            : m
+        ))
+      };
+    }
+    universePatch = {
       ...career.universe,
       weeklyRosterSubmissions: {
         ...prevSubs,
         [season]: nextSeasonSubs
       },
       ...(nextInbox ? { inbox: nextInbox } : {})
-    }
+    };
+  }
+
+  const updated = {
+    ...career,
+    universe: universePatch
   };
   return generateSocialPostsForEvent(updated, {
     type: 'roster',

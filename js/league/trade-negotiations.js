@@ -378,12 +378,24 @@ export function evaluatePreliminaryStance(career, proposal){
   };
 }
 
+function isOnlineHumanTeam(career, teamUid){
+  return Boolean(career?.universe?.onlineLeague?.enabled
+    && (career.universe.onlineLeague.humanTeamUids ?? []).includes(teamUid));
+}
+
 export function probeRivalInterest(career, { rivalTeamUid, requestedPlayerUids = [], requestedPickIds = [] }){
   const ownUid = career?.manager?.currentTeamUid;
   const ownTeam = career?.teams?.[ownUid];
   const rival = career?.teams?.[rivalTeamUid];
   if(!ownTeam || !rival || ownUid === rivalTeamUid){
     throw Error('Selecciona una franquicia rival para sondear.');
+  }
+  if(isOnlineHumanTeam(career, rivalTeamUid)){
+    return {
+      offeredPlayerUids: [],
+      offeredPickIds: [],
+      explanation: `${rival.name} está dirigido por otro mánager humano en esta Liga Online. Envía tu propuesta para que ese mánager la acepte o rechace (la IA no responde por humanos).`
+    };
   }
   const reqPlayers = uniqueStrings(requestedPlayerUids);
   const reqPicks = uniqueStrings(requestedPickIds);
@@ -489,6 +501,9 @@ export function probeRivalInterest(career, { rivalTeamUid, requestedPlayerUids =
 export function submitTradeOffer(career, rawProposal, currentDate = ''){
   const ownUid = career?.manager?.currentTeamUid;
   const rivalTeamUid = rawProposal?.rivalTeamUid;
+  if(isOnlineHumanTeam(career, rivalTeamUid)){
+    throw Error('Esta franquicia pertenece a un mánager humano. La propuesta debe enviarse como Trade Humano.');
+  }
   const check = validateProposalSides(career, ownUid, rivalTeamUid, rawProposal);
   if(!check.ok) throw Error(check.reason);
 
@@ -630,6 +645,9 @@ export function resolveDueTradeNegotiations(career, currentDate){
   const inboxMessages = [];
   const nextList = list.map(neg => {
     if(neg.status !== 'pending' || !neg.responseDueDate || currentDate < neg.responseDueDate){
+      return neg;
+    }
+    if(isOnlineHumanTeam(career, neg.rivalTeamUid)){
       return neg;
     }
     changed = true;

@@ -4048,3 +4048,209 @@ tr.is-blocked{opacity:.58}
   gap: 8px;
   margin-top: 4px;
 }
+
+/* === Bloque 19: Modo Online (1v1, Draft Express y Carrera FM) === */
+.online-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.online-hero-card,
+.online-profile-bar,
+.online-room-banner,
+.online-fm-topbar,
+.online-live-scoreboard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.online-profile-info {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.online-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+
+.online-live-layout {
+  display: grid;
+  grid-template-columns: minmax(340px, 1.35fr) minmax(300px, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+  .online-live-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.online-stack,
+.online-form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.online-room-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.online-room-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.online-room-code-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 1.05rem;
+  letter-spacing: 0.12em;
+  background: rgba(249, 115, 22, 0.16);
+  border: 1px solid rgba(249, 115, 22, 0.45);
+  color: #fdba74;
+}
+
+.online-code-input {
+  text-transform: uppercase;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.14em;
+  font-weight: 700;
+}
+
+.online-check-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.online-pace-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.online-pace-card {
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.online-pace-card.is-selected {
+  border-color: #f97316;
+  box-shadow: 0 0 0 1px rgba(249, 115, 22, 0.45);
+}
+
+.online-chat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.online-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.online-chat-messages {
+  max-height: 220px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border-radius: 8px;
+  background: rgba(8, 14, 28, 0.65);
+}
+
+.online-chat-msg {
+  font-size: 0.88rem;
+  line-height: 1.35;
+}
+
+.online-chat-form {
+  display: flex;
+  gap: 8px;
+}
+
+.online-chat-form .control {
+  flex: 1;
+}
+
+.online-draft-pool {
+  max-height: 410px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.online-draft-roster {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.online-lock-strip {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.online-bullpen-mini {
+  max-height: 180px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 6px;
+}
+
+.online-score-teams {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.05rem;
+}
+
+.online-score-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.online-live-hud-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding: 10px 14px;
+}

@@ -301,8 +301,11 @@ function teamSurplusScore(counts, group){
 
 export function findAiTradeCandidates(career, { limit = 14 } = {}){
   if(!career?.teams || !career?.players) return [];
-  const managerTeamUid = career.manager?.currentTeamUid;
-  const aiClubs = Object.values(career.teams).filter(t => t && t.teamUid !== managerTeamUid);
+  const humanProtected = new Set([
+    career.manager?.currentTeamUid,
+    ...(career.universe?.onlineLeague?.humanTeamUids ?? [])
+  ].filter(Boolean));
+  const aiClubs = Object.values(career.teams).filter(t => t && !humanProtected.has(t.teamUid));
   if(aiClubs.length < 2) return [];
   const injured = activeInjuredPlayerUids(career);
   const recentlyTraded = tradedInCurrentSeasonUids(career);

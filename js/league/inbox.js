@@ -76,6 +76,19 @@ function activeInjuredSet(career, currentDate){
 }
 
 export function readInboxState(career){
+  const isOnline = Boolean(career?.universe?.onlineLeague?.enabled);
+  const teamUid = career?.manager?.currentTeamUid;
+  if(isOnline && teamUid){
+    const teamRaw = career?.universe?.inboxByTeam?.[teamUid];
+    if(teamRaw && Array.isArray(teamRaw.messages)){
+      return {
+        messages: teamRaw.messages,
+        lastTradeOfferDate: isIsoDate(teamRaw.lastTradeOfferDate) ? teamRaw.lastTradeOfferDate : '',
+        lastMorningDigestDate: isIsoDate(teamRaw.lastMorningDigestDate) ? teamRaw.lastMorningDigestDate : ''
+      };
+    }
+    return createWelcomeInbox(career);
+  }
   const raw = career?.universe?.inbox;
   return {
     messages: Array.isArray(raw?.messages) ? raw.messages : [],
@@ -93,13 +106,14 @@ export function urgentInboxMessages(career){
 }
 
 export function createWelcomeInbox(career, date = ''){
-  const ownTeam = career?.teams?.[career?.manager?.currentTeamUid];
+  const ownTeamUid = career?.manager?.currentTeamUid ?? 'club';
+  const ownTeam = career?.teams?.[ownTeamUid];
   const openingDate = isIsoDate(date) ? date : (career?.universe?.rosterCalendar?.[0]?.date ?? '2026-10-15');
   const managerName = career?.manager?.name ?? 'Dirigente';
   return {
     messages: [
       {
-        id: `msg_welcome_${career?.universe?.seasonLabel ?? '2026'}`,
+        id: `msg_welcome_${ownTeamUid}_${career?.universe?.seasonLabel ?? '2026'}`,
         date: openingDate,
         category: 'board',
         priority: 'normal',
@@ -120,6 +134,20 @@ function withInboxState(career, nextInbox){
     ...nextInbox,
     messages: nextInbox.messages.slice(0, MAX_INBOX_MESSAGES)
   };
+  const isOnline = Boolean(career?.universe?.onlineLeague?.enabled);
+  const teamUid = career?.manager?.currentTeamUid;
+  if(isOnline && teamUid){
+    return {
+      ...career,
+      universe: {
+        ...career.universe,
+        inboxByTeam: {
+          ...(career.universe?.inboxByTeam ?? {}),
+          [teamUid]: trimmed
+        }
+      }
+    };
+  }
   return {
     ...career,
     universe: {
@@ -127,6 +155,66 @@ function withInboxState(career, nextInbox){
       inbox: trimmed
     }
   };
+}
+
+export function appendInboxMessageToAllOnlineHumans(career, message){
+  if(!career?.universe || !message) return career;
+  const humanTeams = career.universe?.onlineLeague?.humanTeamUids;
+  if(!career.universe?.onlineLeague?.enabled || !Array.isArray(humanTeams) || !humanTeams.length){
+    return appendInboxMessage(career, message);
+  }
+  let next = career;
+  const origMgr = career.manager;
+  for(const tUid of humanTeams){
+    const scoped = { ...next, manager: { ...origMgr, currentTeamUid: tUid } };
+    const updated = appendInboxMessage(scoped, { ...message, id: `${message.id}_${tUid}` });
+    next = { ...updated, manager: origMgr };
+  }
+  return next;
+}
+
+export function syncOnlineGuestTeamDailyInbox(career, teamUid, currentDate, completedGames = []){
+  if(!career?.universe?.onlineLeague?.enabled || !teamUid || !isIsoDate(currentDate)) return career;
+  const mgrEntry = career.universe.onlineLeague.managersByTeamUid?.[teamUid];
+  const origMgr = career.manager;
+  const scoped = {
+    ...career,
+    manager: {
+      ...origMgr,
+      name: mgrEntry?.displayName ?? origMgr.name,
+      currentTeamUid: teamUid
+    }
+  };
+  const inbox = readInboxState(scoped);
+  const existingIds = new Set(inbox.messages.map(m => m.id));
+  const added = [];
+  for(const m of buildMedicalAndStaffMessages(scoped, currentDate, existingIds)){
+    const tagged = { ...m, id: `${m.id}_${teamUid}` };
+    if(!existingIds.has(tagged.id)){ existingIds.add(tagged.id); added.push(tagged); }
+  }
+  for(const g of completedGames){
+    const postMsg = buildPostGameCoachReport(scoped, g, currentDate);
+    if(postMsg){
+      const tagged = { ...postMsg, id: `${postMsg.id}_${teamUid}` };
+      if(!existingIds.has(tagged.id)){ existingIds.add(tagged.id); added.push(tagged); }
+    }
+  }
+  const preMsg = buildPreGameCoachReport(scoped, currentDate);
+  if(preMsg){
+    const tagged = { ...preMsg, id: `${preMsg.id}_${teamUid}` };
+    if(!existingIds.has(tagged.id)){ existingIds.add(tagged.id); added.push(tagged); }
+  }
+  const mondayMsg = buildMondayRosterInboxNotice(scoped, currentDate);
+  if(mondayMsg){
+    const tagged = { ...mondayMsg, id: `${mondayMsg.id}_${teamUid}` };
+    if(!existingIds.has(tagged.id)){ existingIds.add(tagged.id); added.push(tagged); }
+  }
+  if(!added.length) return career;
+  const saved = withInboxState(scoped, {
+    ...inbox,
+    messages: [...added, ...inbox.messages]
+  });
+  return { ...saved, manager: origMgr };
 }
 
 export function markInboxRead(career, messageId){
@@ -219,7 +307,10 @@ export function generateIncomingTradeOffer(career, currentDate){
   if(!ownPool.length) return null;
 
   const seed = hashSeed(`${career.careerUid}:${seasonLabel}:${currentDate}:incoming-trade:${inbox.messages.length}`);
-  const rivals = Object.values(career.teams).filter(t => t && t.teamUid !== ownUid);
+  const humanSet = career.universe?.onlineLeague?.enabled
+    ? new Set(career.universe.onlineLeague.humanTeamUids ?? [])
+    : null;
+  const rivals = Object.values(career.teams).filter(t => t && t.teamUid !== ownUid && !humanSet?.has(t.teamUid));
   const candidates = [];
 
   const pushCandidate = (rival, rivalPicks, userPicks, rivalNeedSet, bonus = 0) => {

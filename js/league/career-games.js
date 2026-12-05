@@ -197,6 +197,18 @@ export function prepareCareerGame(career,date,reviewByUid){
   return prepareFixture(career,fixture,reviewByUid);
 }
 
+export function prepareFixtureForOnline(career,fixture,reviewByUid){
+  if(!fixture?.homeTeamUid||!fixture?.awayTeamUid||!fixture?.date){
+    throw Error('Partido inválido para preparar duelo online.');
+  }
+  const alreadyPlayed=new Set();
+  const clubs=Object.fromEntries(sides.map(side=>{
+    const uid=fixture[`${side}TeamUid`];
+    return [side,prepareTeam(career,uid,fixture,reviewByUid,alreadyPlayed)];
+  }));
+  return {fixture,clubs};
+}
+
 function prepareFixture(career,fixture,reviewByUid){
   const results=careerSeasonResults(career);
   if(results.has(careerMatchId(fixture)))throw Error('Este partido ya tiene un resultado guardado.');

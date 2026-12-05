@@ -67,12 +67,35 @@ function clampPulse(val){
   return Math.max(0, Math.min(100, Math.round(val)));
 }
 
-export function readPostGamePressState(career){
-  const raw = career?.universe?.postGamePress;
+function isOnlineCareer(career){
+  return Boolean(career?.universe?.onlineLeague?.enabled);
+}
+
+export function readPostGamePressState(career, teamUid = career?.manager?.currentTeamUid){
+  const online = isOnlineCareer(career);
+  const raw = online && teamUid
+    ? career?.universe?.postGamePressByTeam?.[teamUid]
+    : career?.universe?.postGamePress;
   return {
     pending: raw?.pending && typeof raw.pending === 'object' ? raw.pending : null,
     history: Array.isArray(raw?.history) ? raw.history : [],
     resolvedIds: Array.isArray(raw?.resolvedIds) ? raw.resolvedIds : []
+  };
+}
+
+function writePostGamePressState(career, teamUid, nextState){
+  if(isOnlineCareer(career) && teamUid){
+    return {
+      ...career.universe,
+      postGamePressByTeam: {
+        ...(career.universe?.postGamePressByTeam ?? {}),
+        [teamUid]: nextState
+      }
+    };
+  }
+  return {
+    ...career.universe,
+    postGamePress: nextState
   };
 }
 
@@ -540,21 +563,20 @@ export function detectPostGamePressTrigger(career, completedGame, { stage = 'reg
 
 export function queuePostGamePressIfTriggered(career, completedGame, opts = {}){
   if(!career?.universe || !completedGame) return { career, event: null };
-  const state = readPostGamePressState(career);
+  const ownUid = career.manager?.currentTeamUid;
+  const state = readPostGamePressState(career, ownUid);
   const event = detectPostGamePressTrigger(career, completedGame, opts);
   if(!event || state.resolvedIds.includes(event.id)){
     return { career, event: null };
   }
+  const targetTeamUid = event.ownUid || ownUid;
   return {
     career: {
       ...career,
-      universe: {
-        ...career.universe,
-        postGamePress: {
-          ...state,
-          pending: event
-        }
-      }
+      universe: writePostGamePressState(career, targetTeamUid, {
+        ...state,
+        pending: event
+      })
     },
     event
   };
@@ -562,7 +584,8 @@ export function queuePostGamePressIfTriggered(career, completedGame, opts = {}){
 
 export function resolvePostGamePressConference(career, optionId, { event = null } = {}){
   if(!career?.universe) throw Error('Abre una carrera activa para responder a la prensa.');
-  const state = readPostGamePressState(career);
+  const targetTeamUid = event?.ownUid || career.manager?.currentTeamUid;
+  const state = readPostGamePressState(career, targetTeamUid);
   const activeEvent = event ?? state.pending;
   if(!activeEvent) throw Error('No hay una rueda de prensa post-partido pendiente.');
   const option = activeEvent.options?.find(o => o.id === optionId);
@@ -654,22 +677,31 @@ export function resolvePostGamePressConference(career, optionId, { event = null 
       }
     : null;
 
+  const nextPressState = {
+    pending: nextPending,
+    history: [historyItem, ...state.history].slice(0, 24),
+    resolvedIds: nextPending
+      ? state.resolvedIds
+      : [...new Set([...state.resolvedIds, activeEvent.id])].slice(-80)
+  };
+  const resolvedTeamUid = activeEvent.ownUid || targetTeamUid;
+  const universeWithPostGame = writePostGamePressState(next, resolvedTeamUid, nextPressState);
+
   next = {
     ...next,
     universe: {
-      ...next.universe,
+      ...universeWithPostGame,
       pressCenter: {
         ...next.universe.pressCenter,
         pulse: nextPulse,
         conferences: [...pressState.conferences, conferenceEntry].slice(-24)
       },
-      postGamePress: {
-        pending: nextPending,
-        history: [historyItem, ...state.history].slice(0, 24),
-        resolvedIds: nextPending
-          ? state.resolvedIds
-          : [...new Set([...state.resolvedIds, activeEvent.id])].slice(-80)
-      }
+      ...(isOnlineCareer(next) && resolvedTeamUid ? {
+        pressCenterByTeam: {
+          ...(next.universe?.pressCenterByTeam ?? {}),
+          [resolvedTeamUid]: { pulse: nextPulse }
+        }
+      } : {})
     }
   };
 
@@ -721,17 +753,16 @@ export function resolvePostGamePressConference(career, optionId, { event = null 
 
 export function skipPostGamePress(career){
   if(!career?.universe) return career;
-  const state = readPostGamePressState(career);
+  const ownUid = career.manager?.currentTeamUid;
+  const state = readPostGamePressState(career, ownUid);
   if(!state.pending) return career;
+  const targetTeamUid = state.pending.ownUid || ownUid;
   return {
     ...career,
-    universe: {
-      ...career.universe,
-      postGamePress: {
-        ...state,
-        pending: null,
-        resolvedIds: [...new Set([...state.resolvedIds, state.pending.id])].slice(-80)
-      }
-    }
+    universe: writePostGamePressState(career, targetTeamUid, {
+      ...state,
+      pending: null,
+      resolvedIds: [...new Set([...state.resolvedIds, state.pending.id])].slice(-80)
+    })
   };
 }

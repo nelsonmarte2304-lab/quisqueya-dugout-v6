@@ -344,6 +344,7 @@ const CATEGORY_META = Object.freeze({
 
 function hasPendingAction(msg){
   return msg?.tradeOffer?.status === 'pending'
+    || msg?.onlineTrade?.status === 'pending_partner'
     || msg?.playerMeeting?.status === 'pending'
     || (msg?.firingEvent && msg.firingEvent.status !== 'accepted' && msg.firingEvent.status !== 'ended')
     || msg?.indisciplineEvent?.status === 'pending'
@@ -459,6 +460,24 @@ export function renderInboxScreen({ career, selectedId = '', filter = 'all', sav
             ${String(selected.body ?? '').split('\n').map(line => `<p>${esc(line)}</p>`).join('')}
           </div>`}
           ${selected.category === 'trade_offer' ? renderTradeOfferAction(career, selected, { saving, canMutate, logos }, esc) : ''}
+          ${selected.onlineTrade ? `<div class="inbox-trade-card">
+            <div class="inbox-trade-columns">
+              <div class="inbox-trade-side">
+                <h4>Recibes de ${esc(selected.onlineTrade.fromTeamName || selected.onlineTrade.fromTeamUid)}</h4>
+                <p>${esc(selected.onlineTrade.offeredNames)}</p>
+              </div>
+              <div class="inbox-trade-side">
+                <h4>Entregas</h4>
+                <p>${esc(selected.onlineTrade.requestedNames)}</p>
+              </div>
+            </div>
+            ${selected.onlineTrade.status === 'pending_partner'
+              ? `<div class="button-row" style="margin-top:10px">
+                  <button type="button" class="button primary" data-act="online-trade-accept" data-id="${esc(selected.onlineTrade.tradeId)}">✓ Aceptar cambio</button>
+                  <button type="button" class="button ghost" data-act="online-trade-reject" data-id="${esc(selected.onlineTrade.tradeId)}">✕ Rechazar</button>
+                </div>`
+              : `<span class="tag">${esc(selected.onlineTrade.status === 'completed' || selected.onlineTrade.status === 'executed' ? 'Cambio aceptado y ejecutado' : selected.onlineTrade.status === 'pending_commissioner' ? 'Pendiente de aprobación del Comisionado' : selected.onlineTrade.status === 'vetoed' ? 'Cambio vetado por el Comisionado' : 'Cambio rechazado')}</span>`}
+          </div>` : ''}
           ${selected.category === 'trade_negotiation' && selected.negotiationId ? `<div class="button-row" style="margin-top:12px"><button type="button" class="button primary" data-act="neg-open-inbox" data-id="${esc(selected.negotiationId)}">Ir a Negociaciones Activas →</button></div>` : ''}
           ${selected.category === 'player' ? renderPlayerMeetingAction(career, selected, { saving, canMutate }, esc) : ''}
           ${selected.firingEvent ? renderFiringEventAction(selected, { saving, canMutate, logos }, esc) : ''}

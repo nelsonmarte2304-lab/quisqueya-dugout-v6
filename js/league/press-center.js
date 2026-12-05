@@ -56,10 +56,15 @@ function clampPulse(val){
 
 export function readPressState(career){
   const raw = career?.universe?.pressCenter;
+  const ownUid = career?.manager?.currentTeamUid;
+  const onlinePulse = career?.universe?.onlineLeague?.enabled && ownUid
+    ? career?.universe?.pressCenterByTeam?.[ownUid]?.pulse
+    : null;
+  const pulseSource = onlinePulse ?? raw?.pulse;
   const pulse = {
-    fans: Number.isFinite(raw?.pulse?.fans) ? clampPulse(raw.pulse.fans) : DEFAULT_PRESS_PULSE.fans,
-    clubhouse: Number.isFinite(raw?.pulse?.clubhouse) ? clampPulse(raw.pulse.clubhouse) : DEFAULT_PRESS_PULSE.clubhouse,
-    media: Number.isFinite(raw?.pulse?.media) ? clampPulse(raw.pulse.media) : DEFAULT_PRESS_PULSE.media
+    fans: Number.isFinite(pulseSource?.fans) ? clampPulse(pulseSource.fans) : DEFAULT_PRESS_PULSE.fans,
+    clubhouse: Number.isFinite(pulseSource?.clubhouse) ? clampPulse(pulseSource.clubhouse) : DEFAULT_PRESS_PULSE.clubhouse,
+    media: Number.isFinite(pulseSource?.media) ? clampPulse(pulseSource.media) : DEFAULT_PRESS_PULSE.media
   };
   const conferences = Array.isArray(raw?.conferences) ? raw.conferences : [];
   const awardNotes = Array.isArray(raw?.awardNotes) ? raw.awardNotes : [];
@@ -555,6 +560,8 @@ export function submitPressConference(career, { topic = 'jornada', answers = {},
   };
 
   const conferences = [...current.conferences, entry].slice(-24);
+  const ownUid = career.manager.currentTeamUid;
+  const isOnline = Boolean(career.universe?.onlineLeague?.enabled);
   const updatedCareer = adjustTeamMorale({
     ...career,
     universe: {
@@ -563,9 +570,15 @@ export function submitPressConference(career, { topic = 'jornada', answers = {},
         ...career.universe.pressCenter,
         pulse: nextPulse,
         conferences
-      }
+      },
+      ...(isOnline && ownUid ? {
+        pressCenterByTeam: {
+          ...(career.universe?.pressCenterByTeam ?? {}),
+          [ownUid]: { pulse: nextPulse }
+        }
+      } : {})
     }
-  }, career.manager.currentTeamUid, moraleDelta);
+  }, ownUid, moraleDelta);
   const nextWithSocial = generateSocialPostsForEvent(updatedCareer, { type: 'conference', conference: entry });
   return {
     career: nextWithSocial,

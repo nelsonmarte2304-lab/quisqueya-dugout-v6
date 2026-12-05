@@ -1,7 +1,7 @@
 import {addCalendarDays,buildFmBarState,buildFmMonthGrid,resolveCurrentCareerDate} from '../league/fm-calendar.js';
 import {teamLogo} from './team-logos.js';
 
-export function renderFmCalendarBar({ career, saving = false, canMutate = false, liveOpen = false, logos }, esc){
+export function renderFmCalendarBar({ career, saving = false, canMutate = false, liveOpen = false, logos, onlineBar = null }, esc){
   const bar = buildFmBarState(career);
   if(!bar) return '';
   const blockedByMonday = !!bar.mondayGate?.blocked;
@@ -11,23 +11,28 @@ export function renderFmCalendarBar({ career, saving = false, canMutate = false,
   return `<section class="fm-bar" aria-label="Reloj diario y avance de temporada">
     <div class="fm-bar-top">
       <div class="fm-date-block">
-        <span class="fm-phase-pill">${esc(bar.phaseLabel)}</span>
+        <span class="fm-phase-pill">${onlineBar ? `🌐 LIGA ONLINE (${esc(onlineBar.roomCode)}) · ` : ''}${esc(bar.phaseLabel)}</span>
         <strong class="fm-current-date">${esc(bar.formattedDate)}</strong>
         <span class="fm-status-sub">${esc(bar.statusTitle)}</span>
       </div>
       <div class="fm-actions">
+        ${onlineBar ? `<button type="button" class="button ghost" data-act="nav" data-id="online">
+          💬 Sala Online / Pujas / Prensa
+        </button>` : ''}
         ${blockedByMonday ? `<button type="button" class="button primary fm-monday-btn" data-act="roster-date" data-id="${esc(bar.mondayGate.firstRoundDate)}" ${saving || liveOpen ? 'disabled' : ''}>
           Preparar roster semanal
         </button>` : ''}
         ${todayMatch ? `<button type="button" class="button ghost fm-prep-btn" data-act="roster-date" data-id="${esc(bar.currentDate)}" ${saving || liveOpen ? 'disabled' : ''}>
           Alineación de hoy
         </button>` : ''}
-        ${bar.secondaryAction ? `<button type="button" class="button fm-secondary-btn" data-act="${esc(bar.secondaryAction.act)}" ${disabled}>
+        ${!onlineBar && bar.secondaryAction ? `<button type="button" class="button fm-secondary-btn" data-act="${esc(bar.secondaryAction.act)}" ${disabled}>
           ${esc(bar.secondaryAction.label)}
         </button>` : ''}
-        ${bar.primaryAction ? `<button type="button" class="button primary fm-continue-btn" data-act="${esc(bar.primaryAction.act)}" ${disabled}>
+        ${onlineBar ? `<button type="button" class="button ${onlineBar.amReady ? 'ghost' : 'primary'} fm-continue-btn" data-act="online-career-continue">
+          ${onlineBar.amReady ? `✓ Listo (${onlineBar.readyCount}/${onlineBar.totalCount})` : `Continuar ▶ (${onlineBar.readyCount}/${onlineBar.totalCount} listos)`}${onlineBar.countdownSec !== null ? ` · ⏱️ ${onlineBar.countdownSec}s` : ''}
+        </button>` : (bar.primaryAction ? `<button type="button" class="button primary fm-continue-btn" data-act="${esc(bar.primaryAction.act)}" ${disabled}>
           ${saving ? 'Avanzando…' : esc(bar.primaryAction.label)}
-        </button>` : ''}
+        </button>` : '')}
       </div>
     </div>
 

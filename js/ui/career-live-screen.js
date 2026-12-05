@@ -456,7 +456,7 @@ function renderDefenseTab({decisions,match,teamUid,career,playerPhotos,selectedD
   </div>`;
 }
 
-export function renderCareerLive({fixture,session,teamUid,choices,saving,result,teamLogos,homeSponsor=null,sponsorLogos={},boxOpen=false,speed='normal',career=null,playerPhotos={},tacticalTab='bullpen',selectedDefRole='',absDismissedSeq=null},escape){
+export function renderCareerLive({fixture,session,teamUid,choices,saving,result,teamLogos,homeSponsor=null,sponsorLogos={},boxOpen=false,speed='normal',career=null,playerPhotos={},tacticalTab='bullpen',selectedDefRole='',absDismissedSeq=null,onlineMeta=null},escape){
   const match=session.state;
   const batting=match.half==='TOP'?'away':'home',fielding=batting==='away'?'home':'away';
   const names=new Map(Object.values(match.teams).flatMap(team=>[...team.initialLineup,...team.lineup,...team.pitchingStaff])
@@ -528,8 +528,30 @@ export function renderCareerLive({fixture,session,teamUid,choices,saving,result,
     </div>
     <div class="button-row live-game-navigation"><button type="button" class="button" id="live-box-toggle" data-act="live-box"
       aria-expanded="${boxOpen}" aria-controls="live-box-panel" ${disabled}>Box Score en vivo</button>
-    <button type="button" class="button ghost" data-act="live-calendar" ${disabled}>Volver al calendario</button>
-    <button type="button" class="button ghost" data-act="live-abandon" ${disabled}>Abandonar partido</button></div>
+    ${onlineMeta?`
+      ${!onlineMeta.isSpectator&&!onlineMeta.activePause&&(onlineMeta.pausesLeft?.[onlineMeta.viewerRole]??0)>0
+        ?`<button type="button" class="button ghost" data-act="online-match-pause">⏸️ Pausa Táctica (${onlineMeta.pausesLeft[onlineMeta.viewerRole]})</button>`:''}
+      ${!onlineMeta.isSpectator&&onlineMeta.activePause?.side===onlineMeta.viewerRole
+        ?'<button type="button" class="button primary" data-act="online-match-resume">▶ Reanudar Partido</button>':''}
+      <button type="button" class="button ghost" data-act="online-chat-drawer-toggle">💬 Chat del partido (${onlineMeta.chatCount??0})</button>
+      <button type="button" class="button ghost" data-act="online-leave-room">Salir de la sala</button>
+    `:`<button type="button" class="button ghost" data-act="live-calendar" ${disabled}>Volver al calendario</button>
+    <button type="button" class="button ghost" data-act="live-abandon" ${disabled}>Abandonar partido</button>`}</div>
+    ${onlineMeta?`<div class="card online-live-hud-bar" role="status">
+      <div class="online-score-meta">
+        <span class="tag good">🌐 ${escape(onlineMeta.roomName??'DUELO ONLINE')}</span>
+        ${!onlineMeta.isSpectator && (onlineMeta.viewerRole==='home'||onlineMeta.viewerRole==='away')
+          ?`<span class="tag good">🏟️ Tu club: ${escape(match.teams[onlineMeta.viewerRole]?.short??match.teams[onlineMeta.viewerRole]?.name??'')} (${onlineMeta.viewerRole==='home'?'Local':'Visitante'})</span>`:''}
+        <span class="tag ${onlineMeta.secondsLeft<=6?'warn':'good'}">⏱️ ${onlineMeta.activePause?'PAUSA TÁCTICA':'Reloj'}: ${onlineMeta.secondsLeft}s</span>
+        <span class="tag">Ritmo: ${escape(onlineMeta.paceLabel??onlineMeta.paceMode)}</span>
+        ${onlineMeta.seriesLabel?`<span class="tag">${escape(onlineMeta.seriesLabel)}</span>`:''}
+        ${onlineMeta.isSpectator?'<span class="tag warn">👁️ MODO ESPECTADOR</span>':''}
+      </div>
+      <div class="online-score-meta">
+        <span class="tag ${onlineMeta.locked?.fielding?'good':''}">🧤 Defensa: ${onlineMeta.locked?.fielding?'✓ Orden sellada':'Eligiendo en secreto...'}</span>
+        <span class="tag ${onlineMeta.locked?.batting?'good':''}">🏏 Ofensiva: ${onlineMeta.locked?.batting?'✓ Orden sellada':'Eligiendo en secreto...'}</span>
+      </div>
+    </div>`:''}
     <section class="card live-score pbrd-scoreboard-wrap" aria-labelledby="live-title">
       <div class="pbrd-top-meta">
         <div class="team-identity">
@@ -620,17 +642,21 @@ export function renderCareerLive({fixture,session,teamUid,choices,saving,result,
         <div class="button-row">
           ${saving?'':'<button type="button" class="button primary" data-act="live-save">Guardar resultado y ver Box Score</button>'}
         </div>
+      </section>`:onlineMeta?.isSpectator?`<section class="card live-mobile-tactics" id="live-tactical-controls" aria-labelledby="live-controls-title">
+        <h2 class="section-title" id="live-controls-title">👁️ Transmisión en Vivo (Modo Espectador)</h2>
+        <p class="small subtext">Estás viendo el partido en tiempo real con la estética completa de Quisqueya Dugout. Las decisiones de ambos managers permanecen ocultas hasta que ambos confirman.</p>
+        ${recentPitchSequence(match,escape,decisions,absAnimation,name)}
       </section>`:`<section class="card live-mobile-tactics" id="live-tactical-controls" aria-labelledby="live-controls-title">
         <h2 class="section-title" id="live-controls-title">${ownAtBat?'Tu equipo al bate':'Tu equipo a la defensa'}</h2>
         ${situation?`<aside class="live-situation ${situation.urgent?'urgent':''}" aria-label="Situación del partido">
           <strong>${escape(situation.title)}</strong><p>${escape(situation.detail)}</p>
         </aside>`:''}
         <label class="field"><span>${ownAtBat?'Enfoque al bate':'Zona de lanzamiento'}</span>
-          <select class="control" id="live-strategy" data-strategy="${strategy}">
+          <select class="control" id="live-strategy" data-strategy="${strategy}" ${onlineMeta?.myLocked?'disabled':''}>
             ${options.map(([value,label])=>`<option value="${value}" ${choices[strategy]===value?'selected':''}>${label}</option>`).join('')}
           </select>
         </label>
-        ${ownAtBat?'':`<label class="field"><span>Tipo de pitcheo</span><select class="control" id="live-pitch-type" data-strategy="pitchType">
+        ${ownAtBat?'':`<label class="field"><span>Tipo de pitcheo</span><select class="control" id="live-pitch-type" data-strategy="pitchType" ${onlineMeta?.myLocked?'disabled':''}>
           ${['AUTO',...pitches].map(code=>`<option value="${escape(code)}" ${choices.pitchType===code?'selected':''}>${escape(pitchNames[code]??code)}</option>`).join('')}
         </select></label>`}
         ${!ownAtBat&&defensiveFormations.length?`<div class="live-defense-formations" role="group" aria-label="Formación defensiva táctica">
@@ -645,7 +671,15 @@ export function renderCareerLive({fixture,session,teamUid,choices,saving,result,
           </div>`).join('')}
         </div>`:''}
         <div class="button-row live-advance">
-          ${advance('pitch',ownAtBat?'Siguiente lanzamiento':'Lanzar',true)}${advance('play','Siguiente jugada')}
+          ${onlineMeta
+            ?`<button type="button" class="button primary" data-act="online-match-lock" ${onlineMeta.myLocked?'disabled':''}>
+                ${onlineMeta.myLocked
+                  ?'🔒 Orden confirmada en secreto · Esperando al rival...'
+                  :(onlineMeta.paceMode==='pitch'?(ownAtBat?'Confirmar enfoque (secreto)':'Confirmar lanzamiento (secreto)')
+                    :onlineMeta.paceMode==='inning'?'Confirmar media entrada'
+                    :'Confirmar orden del turno (secreto)')}
+              </button>`
+            :`${advance('pitch',ownAtBat?'Siguiente lanzamiento':'Lanzar',true)}${advance('play','Siguiente jugada')}`}
         </div>
         ${recentPitchSequence(match,escape,decisions,absAnimation,name)}
         <div class="live-tactics">
@@ -660,15 +694,15 @@ export function renderCareerLive({fixture,session,teamUid,choices,saving,result,
             </div>
           </div>
           ${take||pitchAround?`<div class="button-row">
-            ${take?'<button type="button" class="button" data-act="live-call" data-id="TAKE">Tomar lanzamiento</button>':''}
-            ${hitAndRun?'<button type="button" class="button" data-act="live-call" data-id="HIT_AND_RUN">Bateo y corrido <small>(Hit and run)</small></button>':''}
-            ${pitchAround?'<button type="button" class="button" data-act="live-pitch-around" aria-describedby="live-around-help">Pitcheo cuidadoso</button>':''}
+            ${take?`<button type="button" class="button ${onlineMeta&&choices.careerCall==='TAKE'?'primary':''}" data-act="live-call" data-id="TAKE" ${onlineMeta?.myLocked?'disabled':''}>Tomar lanzamiento</button>`:''}
+            ${hitAndRun?`<button type="button" class="button ${onlineMeta&&choices.careerCall==='HIT_AND_RUN'?'primary':''}" data-act="live-call" data-id="HIT_AND_RUN" ${onlineMeta?.myLocked?'disabled':''}>Bateo y corrido <small>(Hit and run)</small></button>`:''}
+            ${pitchAround?`<button type="button" class="button ${onlineMeta&&choices.careerDefense==='PITCH_AROUND'?'primary':''}" data-act="live-pitch-around" aria-describedby="live-around-help" ${onlineMeta?.myLocked?'disabled':''}>Pitcheo cuidadoso</button>`:''}
           </div>`:''}
           ${pitchAround?'<p class="small" id="live-around-help">Trabaja al borde y fuera de la zona durante el turno. Aumenta el riesgo de boleto.</p>':''}
           ${bunts.length?`<details class="live-fast"><summary>Toques</summary><div class="button-row">
-            ${bunts.map(call=>`<button type="button" class="button" data-act="live-call" data-id="${call}">${buntNames[call]}</button>`).join('')}
+            ${bunts.map(call=>`<button type="button" class="button ${onlineMeta&&choices.careerCall===call?'primary':''}" data-act="live-call" data-id="${call}" ${onlineMeta?.myLocked?'disabled':''}>${buntNames[call]}</button>`).join('')}
           </div></details>`:''}
-          ${steals.length?`<div class="button-row">${steals.map(base=>`<button type="button" class="button" data-act="live-steal" data-id="${base}">
+          ${steals.length?`<div class="button-row">${steals.map(base=>`<button type="button" class="button ${onlineMeta&&choices.stealBase===base?'primary':''}" data-act="live-steal" data-id="${base}" ${onlineMeta?.myLocked?'disabled':''}>
             Intentar robo de ${base==='SECOND'?'segunda':'tercera'}</button>`).join('')}</div>`:''}
 
           <section class="dugout-tactics-panel" aria-label="Panel Táctico de Dugout">
@@ -686,9 +720,9 @@ export function renderCareerLive({fixture,session,teamUid,choices,saving,result,
 
           ${intentionalWalk?renderLiveIntentionalWalk(match,batting,escape):''}
         </div>
-        <details class="live-fast live-fast-advance"><summary>Avanzar más rápido</summary><div class="button-row">
+        ${onlineMeta?'':`<details class="live-fast live-fast-advance"><summary>Avanzar más rápido</summary><div class="button-row">
           ${advance('turn','Completar turno')}${advance('half','Completar media entrada')}
-          ${advance('inning','Completar entrada')}${advance('finish','Simular hasta el final')}</div></details>
+          ${advance('inning','Completar entrada')}${advance('finish','Simular hasta el final')}</div></details>`}
       </section>`}
     </div>
     <div id="live-box-panel"${boxOpen?'':' hidden'}>${boxOpen?renderLiveBoxScore(match,escape):''}</div>
