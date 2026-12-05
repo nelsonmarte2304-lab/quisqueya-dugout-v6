@@ -160,7 +160,7 @@ import {withDefaultLeagueContracts} from '../league/default-contracts.js';
 import {readSupabaseConfig,saveSupabaseConfigOverride} from '../online/supabase-config.js';
 import {getOnlineClient} from '../online/supabase-client.js';
 import {loadActiveOnlineIdentity,signInOnlineManager,signUpOnlineManager} from '../online/auth.js';
-import {createOnlineRoom,findOrCreateQuickMatch1v1,joinOnlineRoomByCode,listMyOnlineCareerRooms,listPublicOnlineRooms,updateOnlineRoomSlot} from '../online/lobby-service.js';
+import {createOnlineRoom,deleteOrLeaveOnlineRoom,findOrCreateQuickMatch1v1,joinOnlineRoomByCode,listMyOnlineCareerRooms,listPublicOnlineRooms,updateOnlineRoomSlot} from '../online/lobby-service.js';
 import {connectToOnlineRoomSession} from '../online/online-session.js';
 import {withScopedTeamManager} from '../online/online-career-host.js';
 import {renderOnlineScreen} from './online-screen.js';
@@ -2615,6 +2615,23 @@ async function doAction(action,id,trigger){try{
         const room=await joinOnlineRoomByCode(cli,onlineIdentity.profile,id,{asSpectator:action==='online-spectate-public'});
         await mountOnlineRoomSession(room);
         await setNotice(`Conectado a la sala ${room.room_code}.`);
+        return;
+      }
+      if(action==='online-delete-room'&&onlineIdentity){
+        const all=[...(onlineUiState.myCareerRooms??[]),...(onlineUiState.publicRooms??[])];
+        const target=all.find(r=>r.room_code===id);
+        const isOwner=target?target.host_user_id===onlineIdentity.user.id:true;
+        const promptMsg=isOwner
+          ?`¿Eliminar permanentemente la partida Online "${target?.name??id}" (${id}) para todos los participantes?`
+          :`¿Abandonar permanentemente la Carrera Online "${target?.name??id}" (${id})?`;
+        if(!confirm(promptMsg))return;
+        const res=await deleteOrLeaveOnlineRoom(cli,onlineIdentity.profile,id);
+        if(onlineRoomSession?.room?.room_code===id){
+          onlineRoomSession.disconnect();onlineRoomSession=null;
+          if(model.career?.universe?.onlineLeague?.enabled){model.career=null;model.rosterDirty=false;}
+        }
+        await refreshOnlineLobbyLists();
+        await setNotice(res.deleted?'Partida Online eliminada permanentemente.':'Has abandonado la Carrera Online.');
         return;
       }
       if(action==='online-leave-room'){

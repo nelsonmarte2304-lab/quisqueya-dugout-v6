@@ -215,7 +215,10 @@ function renderLobbyBrowser(identity, uiState, supabaseCfg, logos, esc) {
                     <strong>${esc(r.name)}</strong>
                     <span class="small subtext">Código <code>${esc(r.room_code)}</code> · ${(r.players ?? []).filter(p => p.role !== 'spectator').length}/6 managers</span>
                   </div>
-                  <button type="button" class="button primary small-btn" data-act="online-join-public" data-id="${esc(r.room_code)}">Reanudar</button>
+                  <div class="button-row">
+                    <button type="button" class="button primary small-btn" data-act="online-join-public" data-id="${esc(r.room_code)}">Reanudar</button>
+                    <button type="button" class="button ghost small-btn" data-act="online-delete-room" data-id="${esc(r.room_code)}">${r.host_user_id === profile.user_id ? '🗑️ Eliminar' : 'Abandonar'}</button>
+                  </div>
                 </div>`).join('')}
               </div>`
             : '<p class="small subtext">Tus ligas online creadas o unidas aparecerán aquí para continuar cualquier día.</p>'}
@@ -241,6 +244,9 @@ function renderLobbyBrowser(identity, uiState, supabaseCfg, logos, esc) {
                     ? `<button type="button" class="button primary small-btn" data-act="online-join-public" data-id="${esc(r.room_code)}">Unirse</button>`
                     : ''}
                   <button type="button" class="button ghost small-btn" data-act="online-spectate-public" data-id="${esc(r.room_code)}">👁️ Espectar</button>
+                  ${r.host_user_id === profile.user_id
+                    ? `<button type="button" class="button ghost small-btn" data-act="online-delete-room" data-id="${esc(r.room_code)}">🗑️ Eliminar</button>`
+                    : ''}
                 </div>
               </div>`;
             }).join('')}

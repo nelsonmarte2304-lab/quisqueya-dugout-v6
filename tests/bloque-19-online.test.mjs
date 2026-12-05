@@ -6,6 +6,7 @@ import { createInMemoryHub, createLoopbackSupabaseClient } from '../js/online/su
 import { signInOnlineManager, signUpOnlineManager } from '../js/online/auth.js';
 import {
   createOnlineRoom,
+  deleteOrLeaveOnlineRoom,
   findOrCreateQuickMatch1v1,
   joinOnlineRoomByCode,
   listMyOnlineCareerRooms,
@@ -798,4 +799,28 @@ test('B19 (14): Auditoría Online — currentTeamUid en trades, mensajes exactos
   // Simulamos un room_sync con activeFixtures vacío desde el Host y validamos que Guest no queda atrapado
   dG.disconnect();
   dH.disconnect();
+});
+
+test('B19 (15): Eliminar o abandonar partida Online desde el Lobby (Host borra sala/carrera; miembro sale limpio)', async () => {
+  const hub = createInMemoryHub();
+  const cliHost = createLoopbackSupabaseClient({ hub });
+  const cliGuest = createLoopbackSupabaseClient({ hub });
+  const hId = await signUpOnlineManager(cliHost, { email: 'h8@lidom.do', password: 'password123', displayName: 'Host8' });
+  const gId = await signUpOnlineManager(cliGuest, { email: 'g8@lidom.do', password: 'password123', displayName: 'Guest8' });
+
+  const room = await createOnlineRoom(cliHost, hId.profile, { name: 'Liga Borrable', mode: 'career', teamUid: 'team_licey', isPublic: true });
+  await joinOnlineRoomByCode(cliGuest, gId.profile, room.room_code, { preferredTeamUid: 'team_aguilas' });
+
+  // El Guest abandona la carrera: desaparece de su lista pero el Host la conserva
+  const leftRes = await deleteOrLeaveOnlineRoom(cliGuest, gId.profile, room.room_code);
+  assert.equal(leftRes.left, true);
+  assert.equal(leftRes.deleted, false);
+  assert.equal((await listMyOnlineCareerRooms(cliGuest, gId.profile.user_id)).length, 0);
+  assert.equal((await listMyOnlineCareerRooms(cliHost, hId.profile.user_id)).length, 1);
+
+  // El Host elimina la partida: desaparece de online_rooms y online_careers
+  const delRes = await deleteOrLeaveOnlineRoom(cliHost, hId.profile, room.room_code);
+  assert.equal(delRes.deleted, true);
+  assert.equal((await listMyOnlineCareerRooms(cliHost, hId.profile.user_id)).length, 0);
+  assert.equal((await listPublicOnlineRooms(cliHost)).some(r => r.room_code === room.room_code), false);
 });

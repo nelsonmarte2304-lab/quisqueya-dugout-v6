@@ -236,3 +236,31 @@ export async function findOrCreateQuickMatch1v1(client, profile, {
   });
   return { room: created, matchedExisting: false };
 }
+
+export async function deleteOrLeaveOnlineRoom(client, profile, rawCode) {
+  if (!profile?.user_id) throw new Error('Debes iniciar sesión para gestionar salas.');
+  const roomCode = normalizeRoomCode(rawCode);
+  if (!roomCode) throw new Error('Código de sala inválido.');
+
+  const found = await client.db.select('online_rooms', { room_code: `eq.${roomCode}`, limit: 1 });
+  if (found.error) throw found.error;
+  const room = found.data?.[0];
+  if (!room) return { deleted: true, left: false, roomCode };
+
+  if (room.host_user_id === profile.user_id) {
+    const del = await client.db.remove('online_rooms', { room_code: `eq.${roomCode}` });
+    if (del.error) throw del.error;
+    await client.db.remove('online_careers', { room_code: `eq.${roomCode}` }).catch(() => {});
+    return { deleted: true, left: false, roomCode };
+  }
+
+  const nextPlayers = (room.players ?? []).filter(p => p.userId !== profile.user_id);
+  const nextMemberIds = (room.member_user_ids ?? []).filter(uid => uid !== profile.user_id);
+  const upd = await client.db.update('online_rooms', { room_code: `eq.${roomCode}` }, {
+    players: nextPlayers,
+    member_user_ids: nextMemberIds,
+    updated_at: new Date().toISOString()
+  });
+  if (upd.error) throw upd.error;
+  return { deleted: false, left: true, roomCode };
+}
