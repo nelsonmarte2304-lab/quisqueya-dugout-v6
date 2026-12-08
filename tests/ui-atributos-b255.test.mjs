@@ -17,7 +17,7 @@ test('B2.5.5 aplicación completa: carga JSON físico, crea exhibición, botón,
   const click=(act,id)=>handlers.click({target:{closest:()=>({dataset:{act,id}})}});
   click('nav','lab');await pause();
   assert.match(app.innerHTML,/Atributos físicos de SIMULACIÓN/);
-  assert.match(app.innerHTML,/444 \/ 444/);
+  assert.match(app.innerHTML,/462 \/ 462/);
   click('lab-scout-new');await pause();
   assert.match(app.innerHTML,/Velocidad del bateador/);
   assert.match(app.innerHTML,/Poder de contacto/);

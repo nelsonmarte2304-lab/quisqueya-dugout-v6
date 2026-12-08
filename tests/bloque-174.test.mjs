@@ -116,7 +116,7 @@ test('B17.4 (3): Simulación rápida con opciones de delegación y presets en ca
   assert.equal(resolveCurrentCareerDate(sim.career), '2026-10-20');
 });
 
-test('B17.4 (4): Todos los 444 jugadores del catálogo tienen edad real en temporada 2026-27', () => {
+test('B17.4 (4): Todos los 462 jugadores del catálogo tienen edad real en temporada 2026-27', () => {
   const career = makeCareer('licey');
   for(const p of catalog.players){
     const age = playerAgeInSeason(p, career);

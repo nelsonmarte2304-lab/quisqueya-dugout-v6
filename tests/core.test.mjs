@@ -10,7 +10,7 @@ const catalog=read('catalogo_v6_base.json'),decisions=read('approved/decisiones_
 const fresh=()=>createCareer({managerName:'Dirigente de prueba',teamId:'licey',catalog,decisions});
 const copy=s=>structuredClone(s);
 test('hay exactamente seis franquicias de origen',()=>assert.equal(catalog.teams.length,6));
-test('el registro actualizado conserva las 381 entradas originales y suma las altas PlayBall RD (444)',()=>assert.equal(catalog.players.length,444));
+test('el registro actualizado conserva las 381 entradas originales y suma las altas PlayBall RD (462)',()=>assert.equal(catalog.players.length,462));
 test('los UID de jugadores de origen son únicos',()=>assert.equal(new Set(catalog.players.map(p=>p.playerUid)).size,catalog.players.length));
 test('las franquicias tienen identificadores permanentes y únicos',()=>assert.equal(new Set(catalog.teams.map(t=>t.teamUid)).size,6));
 test('la base no inventa ratings faltantes',()=>{const p=catalog.players.find(p=>p.legacyRatings===null);assert.ok(p);assert.equal(p.careerRatings,null);});
@@ -45,7 +45,7 @@ test('el manifiesto coincide con las fuentes y conserva los 214 pitchers origina
  const manifest=read('legacy/manifiesto_fuentes.json');const rows=read('legacy/roster_semanal_fuente_3_3.json');
  const sourceCount=Object.values(rows).flat().filter(v=>v.split('|').at(-1)==='P').length;
  const catalogCount=catalog.players.filter(p=>p.type==='P'&&p.listedPosition==='P').length;
- assert.equal(sourceCount,214);assert.equal(manifest.registeredSourcePitchers,sourceCount);assert.equal(catalogCount,248);
+ assert.equal(sourceCount,214);assert.equal(manifest.registeredSourcePitchers,sourceCount);assert.equal(catalogCount,257);
 });
 test('la política no inventa valores en jugadores sin rating heredado',()=>{
  const policy=read('simulation/politica_atributos.json');
@@ -59,8 +59,8 @@ test('CareerStore.save exige fuentes protegidas aun si no se pasa por interfaz',
  const store=new CareerStore(null);
  await assert.rejects(store.save(fresh()),/catálogo y decisiones protegidas son obligatorios/);
 });
-test('nueva carrera mantiene exactamente 444 identidades referenciables',()=>{
+test('nueva carrera mantiene exactamente 462 identidades referenciables',()=>{
  const s=fresh();
- assert.equal(Object.keys(s.players).length,444);
- assert.equal(Object.values(s.teams).reduce((a,t)=>a+t.candidatePlayerUids.length,0),444);
+ assert.equal(Object.keys(s.players).length,462);
+ assert.equal(Object.values(s.teams).reduce((a,t)=>a+t.candidatePlayerUids.length,0),462);
 });

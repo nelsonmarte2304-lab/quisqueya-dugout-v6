@@ -6,7 +6,7 @@ import {reconciledRatings} from '../js/league/career-reconciled-ratings.js';
 
 test('B10.11 muestra los 381 OVR originales de la valoración externa',()=>{
   const source=JSON.parse(fs.readFileSync(new URL('../data/references/conciliacion_atributos_b1010.json',import.meta.url)));
-  assert.equal(Object.keys(preferredRatings.profiles).length,444);
+  assert.equal(Object.keys(preferredRatings.profiles).length,462);
   let matched=0;
   for(const [uid,profile] of Object.entries(preferredRatings.profiles)){
     const row=source.snapshot.find(entry=>entry.uid===uid);

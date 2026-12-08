@@ -2994,6 +2994,114 @@
       "legacyRole": "MRP",
       "unverifiedIdentityLink": false,
       "ambiguousHistoricalName": false
+    },
+    "pl_b338a19453492ab16720": {
+      "name": "Dario Agrazal",
+      "teamId": "aguilas",
+      "classification": "RELIEVER_REFERENCE",
+      "source": "PLAYBALL_RD_2026_12",
+      "confidence": "MEDIUM",
+      "historicalStarts": 1,
+      "historicalGames": 30,
+      "legacyRole": "MRP",
+      "unverifiedIdentityLink": false,
+      "ambiguousHistoricalName": false
+    },
+    "pl_7cac7bcc2aa296c20b4d": {
+      "name": "Osvaldo Bido",
+      "teamId": "aguilas",
+      "classification": "RELIEVER_REFERENCE",
+      "source": "PLAYBALL_RD_2026_12",
+      "confidence": "MEDIUM",
+      "historicalStarts": 1,
+      "historicalGames": 30,
+      "legacyRole": "MRP",
+      "unverifiedIdentityLink": false,
+      "ambiguousHistoricalName": false
+    },
+    "pl_5016809226070ffffad0": {
+      "name": "Art Warren",
+      "teamId": "escogido",
+      "classification": "RELIEVER_REFERENCE",
+      "source": "PLAYBALL_RD_2026_12",
+      "confidence": "MEDIUM",
+      "historicalStarts": 1,
+      "historicalGames": 30,
+      "legacyRole": "MRP",
+      "unverifiedIdentityLink": false,
+      "ambiguousHistoricalName": false
+    },
+    "pl_9e76088a397910f7a5d1": {
+      "name": "Matt Foster",
+      "teamId": "escogido",
+      "classification": "RELIEVER_REFERENCE",
+      "source": "PLAYBALL_RD_2026_12",
+      "confidence": "MEDIUM",
+      "historicalStarts": 1,
+      "historicalGames": 30,
+      "legacyRole": "MRP",
+      "unverifiedIdentityLink": false,
+      "ambiguousHistoricalName": false
+    },
+    "pl_e3a1a3a88485eb430504": {
+      "name": "Juan Burgos",
+      "teamId": "estrellas",
+      "classification": "RELIEVER_REFERENCE",
+      "source": "PLAYBALL_RD_2026_12",
+      "confidence": "MEDIUM",
+      "historicalStarts": 1,
+      "historicalGames": 30,
+      "legacyRole": "MRP",
+      "unverifiedIdentityLink": false,
+      "ambiguousHistoricalName": false
+    },
+    "pl_7cb4c73c1a50c242db96": {
+      "name": "Brooks Hall",
+      "teamId": "gigantes",
+      "classification": "RELIEVER_REFERENCE",
+      "source": "PLAYBALL_RD_2026_12",
+      "confidence": "MEDIUM",
+      "historicalStarts": 1,
+      "historicalGames": 30,
+      "legacyRole": "MRP",
+      "unverifiedIdentityLink": false,
+      "ambiguousHistoricalName": false
+    },
+    "pl_a7a08e72ff0967c391c3": {
+      "name": "Domingo Gonzalez",
+      "teamId": "gigantes",
+      "classification": "RELIEVER_REFERENCE",
+      "source": "PLAYBALL_RD_2026_12",
+      "confidence": "MEDIUM",
+      "historicalStarts": 1,
+      "historicalGames": 30,
+      "legacyRole": "MRP",
+      "unverifiedIdentityLink": false,
+      "ambiguousHistoricalName": false
+    },
+    "pl_d20aafe29a73dff08de6": {
+      "name": "Ryan Anderson",
+      "teamId": "gigantes",
+      "classification": "RELIEVER_REFERENCE",
+      "source": "PLAYBALL_RD_2026_12",
+      "confidence": "MEDIUM",
+      "historicalStarts": 1,
+      "historicalGames": 30,
+      "legacyRole": "MRP",
+      "unverifiedIdentityLink": false,
+      "ambiguousHistoricalName": false
+    },
+    "pl_dd0a47fc890faa340adc": {
+      "name": "Devin Smeltzer",
+      "teamId": "toros",
+      "classification": "RELIEVER_REFERENCE",
+      "source": "PLAYBALL_RD_2026_12",
+      "confidence": "MEDIUM",
+      "historicalStarts": 1,
+      "historicalGames": 30,
+      "legacyRole": "MRP",
+      "unverifiedIdentityLink": false,
+      "ambiguousHistoricalName": false
     }
   }
 }

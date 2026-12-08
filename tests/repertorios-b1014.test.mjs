@@ -10,13 +10,13 @@ const profile=name=>pitchers.find(player=>player.name===name).playerUid;
 const render=name=>renderExpandedRatings(profile(name),String);
 
 test('B10.14 vincula una ficha externa por UID de lanzador',()=>{
-  assert.equal(pitchers.length,248);
+  assert.equal(pitchers.length,257);
   assert.deepEqual(Object.keys(reportedRepertoires).sort(),pitchers.map(player=>player.playerUid).sort());
   assert.deepEqual(reportedRepertoireSummary.omitted,[]);
   const values=Object.values(reportedRepertoires);
   assert.equal(values.filter(row=>row.source==='playball').length,230);
   assert.equal(values.filter(row=>row.source==='mlb').length,3);
-  assert.equal(values.filter(row=>row.source==='estimated').length,15);
+  assert.equal(values.filter(row=>row.source==='estimated').length,24);
   assert.equal(values.filter(row=>row.protectedReference).length,2);
   assert.equal(values.flatMap(row=>row.rows??[]).filter(row=>row.peakMph===null).length,100);
 });

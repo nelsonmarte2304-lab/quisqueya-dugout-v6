@@ -135,7 +135,7 @@ test('B2510 acción de UI termina el encuentro completo y respeta el resultado',
 test('B2510 demuestra integridad y ausencia de cambios en datos fuente',()=>{
  const game=exhibition();assert.equal(game.scouting.defensivePositioningModel,'B258_POSITION_AWARE_ARM_INTACT_v1');
  assert(game.scouting.defensiveAlignments.home.assignments.every(a=>(a.penalty?.armPct??0)===0));
- assert.equal(catalog.players.length,444);
+ assert.equal(catalog.players.length,462);
  assert.equal(physical.gameplayEnabled,false);assert.equal(positions.gameplayEnabled,false);
 });
 

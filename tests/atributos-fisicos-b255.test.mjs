@@ -118,7 +118,7 @@ test('B2.5.5 acción rápida y UI muestra atributos reales del modelo de simulac
  const model={labMatch:make(),catalog,scoutingData:scouting,physicalData:physical};
  await handleLabAction(model,'lab-contact-auto');
  const html=renderLabScreen(model);assert.match(html,/Atributos físicos de SIMULACIÓN/);
- assert.match(html,/444 \/ 444/);assert.match(html,/Velocidad de salida/);assert.match(html,/Ángulo de salida/);
+ assert.match(html,/462 \/ 462/);assert.match(html,/Velocidad de salida/);assert.match(html,/Ángulo de salida/);
  assert.match(html,/Defensor provisional/);
  assert.match(html,/B256_POSITIONED_PROVISIONAL|TRAYECTORIA \+ POSICIONES PROVISIONALES/);
  assert.match(html,/data-act="lab-contact-auto"/);

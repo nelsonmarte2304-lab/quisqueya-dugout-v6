@@ -9,7 +9,7 @@
     "historicalRegularSeason": "c234e86d355569fb7da9f981dcd2cbd54c228e53b86c82b13286fa6624e9a6aa"
   },
   "sourceCoverage": {
-    "canonicalPlayers": 444,
+    "canonicalPlayers": 462,
     "historicalIdentificationsWithBatting": 120,
     "historicSeasonsAvailable": "2015-16 to 2025-26, regular season only",
     "sourceRows": 4660
@@ -26206,6 +26206,1050 @@
           "confidence": 0.25,
           "evidence": [
             "PlayBall RD 2026"
+          ]
+        }
+      },
+      "historicalEvidence": {
+        "status": "VINCULADO",
+        "playerId": null,
+        "recentSeasons": [],
+        "weightedPA": 0,
+        "weightedSB": 0,
+        "weightedCS": 0,
+        "weightedTriples": 0
+      }
+    },
+    "pl_b338a19453492ab16720": {
+      "name": "Dario Agrazal",
+      "teamId": "aguilas",
+      "position": "P",
+      "type": "P",
+      "protectedDecision": false,
+      "values": {
+        "speed": {
+          "value": 49,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        },
+        "glove": {
+          "value": 58,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        },
+        "reach": {
+          "value": 55,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        },
+        "arm": {
+          "value": 64,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        },
+        "power": {
+          "value": 55,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        }
+      },
+      "historicalEvidence": {
+        "status": "VINCULADO",
+        "playerId": null,
+        "recentSeasons": [],
+        "weightedPA": 0,
+        "weightedSB": 0,
+        "weightedCS": 0,
+        "weightedTriples": 0
+      }
+    },
+    "pl_7cac7bcc2aa296c20b4d": {
+      "name": "Osvaldo Bido",
+      "teamId": "aguilas",
+      "position": "P",
+      "type": "P",
+      "protectedDecision": false,
+      "values": {
+        "speed": {
+          "value": 49,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        },
+        "glove": {
+          "value": 58,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        },
+        "reach": {
+          "value": 55,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        },
+        "arm": {
+          "value": 64,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        },
+        "power": {
+          "value": 55,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        }
+      },
+      "historicalEvidence": {
+        "status": "VINCULADO",
+        "playerId": null,
+        "recentSeasons": [],
+        "weightedPA": 0,
+        "weightedSB": 0,
+        "weightedCS": 0,
+        "weightedTriples": 0
+      }
+    },
+    "pl_4f1b385ca6d11543c844": {
+      "name": "Ezequiel Duran",
+      "teamId": "aguilas",
+      "position": "SS",
+      "type": "H",
+      "protectedDecision": false,
+      "values": {
+        "speed": {
+          "value": 66,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        },
+        "glove": {
+          "value": 56,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        },
+        "reach": {
+          "value": 56,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        },
+        "arm": {
+          "value": 62,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        },
+        "power": {
+          "value": 67,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        }
+      },
+      "historicalEvidence": {
+        "status": "VINCULADO",
+        "playerId": null,
+        "recentSeasons": [],
+        "weightedPA": 0,
+        "weightedSB": 0,
+        "weightedCS": 0,
+        "weightedTriples": 0
+      }
+    },
+    "pl_4411f8dc10f23f1f9674": {
+      "name": "Wenceel Pérez",
+      "teamId": "aguilas",
+      "position": "RF",
+      "type": "H",
+      "protectedDecision": false,
+      "values": {
+        "speed": {
+          "value": 54,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        },
+        "glove": {
+          "value": 57,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        },
+        "reach": {
+          "value": 57,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        },
+        "arm": {
+          "value": 63,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        },
+        "power": {
+          "value": 63,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        }
+      },
+      "historicalEvidence": {
+        "status": "VINCULADO",
+        "playerId": null,
+        "recentSeasons": [],
+        "weightedPA": 0,
+        "weightedSB": 0,
+        "weightedCS": 0,
+        "weightedTriples": 0
+      }
+    },
+    "pl_5016809226070ffffad0": {
+      "name": "Art Warren",
+      "teamId": "escogido",
+      "position": "P",
+      "type": "P",
+      "protectedDecision": false,
+      "values": {
+        "speed": {
+          "value": 49,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        },
+        "glove": {
+          "value": 58,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        },
+        "reach": {
+          "value": 55,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        },
+        "arm": {
+          "value": 64,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        },
+        "power": {
+          "value": 55,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        }
+      },
+      "historicalEvidence": {
+        "status": "VINCULADO",
+        "playerId": null,
+        "recentSeasons": [],
+        "weightedPA": 0,
+        "weightedSB": 0,
+        "weightedCS": 0,
+        "weightedTriples": 0
+      }
+    },
+    "pl_9e76088a397910f7a5d1": {
+      "name": "Matt Foster",
+      "teamId": "escogido",
+      "position": "P",
+      "type": "P",
+      "protectedDecision": false,
+      "values": {
+        "speed": {
+          "value": 49,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        },
+        "glove": {
+          "value": 58,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        },
+        "reach": {
+          "value": 55,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        },
+        "arm": {
+          "value": 64,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        },
+        "power": {
+          "value": 55,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        }
+      },
+      "historicalEvidence": {
+        "status": "VINCULADO",
+        "playerId": null,
+        "recentSeasons": [],
+        "weightedPA": 0,
+        "weightedSB": 0,
+        "weightedCS": 0,
+        "weightedTriples": 0
+      }
+    },
+    "pl_e3a1a3a88485eb430504": {
+      "name": "Juan Burgos",
+      "teamId": "estrellas",
+      "position": "P",
+      "type": "P",
+      "protectedDecision": false,
+      "values": {
+        "speed": {
+          "value": 49,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        },
+        "glove": {
+          "value": 58,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        },
+        "reach": {
+          "value": 55,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        },
+        "arm": {
+          "value": 64,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        },
+        "power": {
+          "value": 55,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        }
+      },
+      "historicalEvidence": {
+        "status": "VINCULADO",
+        "playerId": null,
+        "recentSeasons": [],
+        "weightedPA": 0,
+        "weightedSB": 0,
+        "weightedCS": 0,
+        "weightedTriples": 0
+      }
+    },
+    "pl_a5aae49c6227206f8f6a": {
+      "name": "Adrian De Leon",
+      "teamId": "estrellas",
+      "position": "C",
+      "type": "H",
+      "protectedDecision": false,
+      "values": {
+        "speed": {
+          "value": 37,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        },
+        "glove": {
+          "value": 52,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        },
+        "reach": {
+          "value": 52,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        },
+        "arm": {
+          "value": 59,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        },
+        "power": {
+          "value": 47,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        }
+      },
+      "historicalEvidence": {
+        "status": "VINCULADO",
+        "playerId": null,
+        "recentSeasons": [],
+        "weightedPA": 0,
+        "weightedSB": 0,
+        "weightedCS": 0,
+        "weightedTriples": 0
+      }
+    },
+    "pl_248aaed5c795e0f526dd": {
+      "name": "Carlos Martínez",
+      "teamId": "estrellas",
+      "position": "C",
+      "type": "H",
+      "protectedDecision": false,
+      "values": {
+        "speed": {
+          "value": 38,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        },
+        "glove": {
+          "value": 53,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        },
+        "reach": {
+          "value": 53,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        },
+        "arm": {
+          "value": 60,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        },
+        "power": {
+          "value": 48,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        }
+      },
+      "historicalEvidence": {
+        "status": "VINCULADO",
+        "playerId": null,
+        "recentSeasons": [],
+        "weightedPA": 0,
+        "weightedSB": 0,
+        "weightedCS": 0,
+        "weightedTriples": 0
+      }
+    },
+    "pl_7cb4c73c1a50c242db96": {
+      "name": "Brooks Hall",
+      "teamId": "gigantes",
+      "position": "P",
+      "type": "P",
+      "protectedDecision": false,
+      "values": {
+        "speed": {
+          "value": 49,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        },
+        "glove": {
+          "value": 58,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        },
+        "reach": {
+          "value": 55,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        },
+        "arm": {
+          "value": 64,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        },
+        "power": {
+          "value": 55,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        }
+      },
+      "historicalEvidence": {
+        "status": "VINCULADO",
+        "playerId": null,
+        "recentSeasons": [],
+        "weightedPA": 0,
+        "weightedSB": 0,
+        "weightedCS": 0,
+        "weightedTriples": 0
+      }
+    },
+    "pl_a7a08e72ff0967c391c3": {
+      "name": "Domingo Gonzalez",
+      "teamId": "gigantes",
+      "position": "P",
+      "type": "P",
+      "protectedDecision": false,
+      "values": {
+        "speed": {
+          "value": 49,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        },
+        "glove": {
+          "value": 58,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        },
+        "reach": {
+          "value": 55,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        },
+        "arm": {
+          "value": 64,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        },
+        "power": {
+          "value": 55,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        }
+      },
+      "historicalEvidence": {
+        "status": "VINCULADO",
+        "playerId": null,
+        "recentSeasons": [],
+        "weightedPA": 0,
+        "weightedSB": 0,
+        "weightedCS": 0,
+        "weightedTriples": 0
+      }
+    },
+    "pl_d20aafe29a73dff08de6": {
+      "name": "Ryan Anderson",
+      "teamId": "gigantes",
+      "position": "P",
+      "type": "P",
+      "protectedDecision": false,
+      "values": {
+        "speed": {
+          "value": 49,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        },
+        "glove": {
+          "value": 58,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        },
+        "reach": {
+          "value": 55,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        },
+        "arm": {
+          "value": 64,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        },
+        "power": {
+          "value": 55,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        }
+      },
+      "historicalEvidence": {
+        "status": "VINCULADO",
+        "playerId": null,
+        "recentSeasons": [],
+        "weightedPA": 0,
+        "weightedSB": 0,
+        "weightedCS": 0,
+        "weightedTriples": 0
+      }
+    },
+    "pl_a9abf214ce8d23ff508f": {
+      "name": "Gary Sánchez",
+      "teamId": "gigantes",
+      "position": "C",
+      "type": "H",
+      "protectedDecision": false,
+      "values": {
+        "speed": {
+          "value": 41,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        },
+        "glove": {
+          "value": 57,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        },
+        "reach": {
+          "value": 57,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        },
+        "arm": {
+          "value": 63,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        },
+        "power": {
+          "value": 68,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        }
+      },
+      "historicalEvidence": {
+        "status": "VINCULADO",
+        "playerId": null,
+        "recentSeasons": [],
+        "weightedPA": 0,
+        "weightedSB": 0,
+        "weightedCS": 0,
+        "weightedTriples": 0
+      }
+    },
+    "pl_a4e52bb16780238e8f44": {
+      "name": "Derlin Figueroa",
+      "teamId": "gigantes",
+      "position": "1B",
+      "type": "H",
+      "protectedDecision": false,
+      "values": {
+        "speed": {
+          "value": 38,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        },
+        "glove": {
+          "value": 53,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        },
+        "reach": {
+          "value": 53,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        },
+        "arm": {
+          "value": 51,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        },
+        "power": {
+          "value": 57,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        }
+      },
+      "historicalEvidence": {
+        "status": "VINCULADO",
+        "playerId": null,
+        "recentSeasons": [],
+        "weightedPA": 0,
+        "weightedSB": 0,
+        "weightedCS": 0,
+        "weightedTriples": 0
+      }
+    },
+    "pl_92fd7c9a950af87ea99d": {
+      "name": "Korey Lee",
+      "teamId": "licey",
+      "position": "C",
+      "type": "H",
+      "protectedDecision": false,
+      "values": {
+        "speed": {
+          "value": 39,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        },
+        "glove": {
+          "value": 55,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        },
+        "reach": {
+          "value": 55,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        },
+        "arm": {
+          "value": 62,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        },
+        "power": {
+          "value": 65,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        }
+      },
+      "historicalEvidence": {
+        "status": "VINCULADO",
+        "playerId": null,
+        "recentSeasons": [],
+        "weightedPA": 0,
+        "weightedSB": 0,
+        "weightedCS": 0,
+        "weightedTriples": 0
+      }
+    },
+    "pl_dd0a47fc890faa340adc": {
+      "name": "Devin Smeltzer",
+      "teamId": "toros",
+      "position": "P",
+      "type": "P",
+      "protectedDecision": false,
+      "values": {
+        "speed": {
+          "value": 49,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        },
+        "glove": {
+          "value": 58,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        },
+        "reach": {
+          "value": 55,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        },
+        "arm": {
+          "value": 64,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        },
+        "power": {
+          "value": 55,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        }
+      },
+      "historicalEvidence": {
+        "status": "VINCULADO",
+        "playerId": null,
+        "recentSeasons": [],
+        "weightedPA": 0,
+        "weightedSB": 0,
+        "weightedCS": 0,
+        "weightedTriples": 0
+      }
+    },
+    "pl_713427c3eeb7fd772fee": {
+      "name": "Braxton Fulford",
+      "teamId": "toros",
+      "position": "C",
+      "type": "H",
+      "protectedDecision": false,
+      "values": {
+        "speed": {
+          "value": 39,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        },
+        "glove": {
+          "value": 54,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        },
+        "reach": {
+          "value": 54,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        },
+        "arm": {
+          "value": 61,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        },
+        "power": {
+          "value": 50,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        }
+      },
+      "historicalEvidence": {
+        "status": "VINCULADO",
+        "playerId": null,
+        "recentSeasons": [],
+        "weightedPA": 0,
+        "weightedSB": 0,
+        "weightedCS": 0,
+        "weightedTriples": 0
+      }
+    },
+    "pl_c913b09fd46a024124ce": {
+      "name": "Jordan Beck",
+      "teamId": "toros",
+      "position": "RF",
+      "type": "H",
+      "protectedDecision": false,
+      "values": {
+        "speed": {
+          "value": 54,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        },
+        "glove": {
+          "value": 57,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        },
+        "reach": {
+          "value": 57,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        },
+        "arm": {
+          "value": 63,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
+          ]
+        },
+        "power": {
+          "value": 67,
+          "sourceClass": "COMPOSITE_PROXY",
+          "confidence": 0.25,
+          "evidence": [
+            "PlayBall RD Dic 2026"
           ]
         }
       },

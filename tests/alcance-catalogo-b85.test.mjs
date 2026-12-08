@@ -16,10 +16,10 @@ const escape=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;')
 
 test('B8.5 informa la cobertura de cada campo y distingue revisión ausente de revisión pendiente',()=>{
   const html=renderCatalogScope({catalog,decisions,reviewByUid,reviewDate:revision.corte},escape);
-  assert.match(html,/444 jugadores de 6 franquicias/);
-  assert.match(html,/País de nacimiento<\/th><td>328 documentados<\/td><td>116<\/td>/);
-  assert.match(html,/Nacionalidad publicada<\/th><td>59 documentadas<\/td><td>385<\/td>/);
-  assert.match(html,/Condición LIDOM<\/th><td>198 documentadas · 116 heredadas<\/td><td>130<\/td>/);
+  assert.match(html,/462 jugadores de 6 franquicias/);
+  assert.match(html,/País de nacimiento<\/th><td>328 documentados<\/td><td>134<\/td>/);
+  assert.match(html,/Nacionalidad publicada<\/th><td>59 documentadas<\/td><td>403<\/td>/);
+  assert.match(html,/Condición LIDOM<\/th><td>198 documentadas · 134 heredadas<\/td><td>130<\/td>/);
   assert.match(html,/Sauryn Lao<\/strong> · 87 mph/);
   assert.match(html,/Deury Carrasco<\/strong> · 6 lanzamientos/);
   const unavailable=renderCatalogScope({catalog,decisions,reviewByUid:new Map()},escape);
@@ -38,19 +38,19 @@ test('B8.5 la ficha indica el país documentado sin inferir nacionalidad y conse
   assert.ok(html.includes(review.nacimientoFuentes[0]));
 });
 
-test('B10.1 inventaría a los 444 jugadores y mantiene separadas las dos familias de atributos',()=>{
+test('B10.1 inventaría a los 462 jugadores y mantiene separadas las dos familias de atributos',()=>{
   const inventory=attributeInventory(catalog);
-  assert.deepEqual(inventory.totals,{total:444,complete:87,partial:0,missing:357});
-  assert.deepEqual(inventory.pitchers,{total:248,complete:59,partial:0,missing:189});
-  assert.deepEqual(inventory.positionPlayers,{total:196,complete:28,partial:0,missing:168});
+  assert.deepEqual(inventory.totals,{total:462,complete:96,partial:0,missing:366});
+  assert.deepEqual(inventory.pitchers,{total:257,complete:68,partial:0,missing:189});
+  assert.deepEqual(inventory.positionPlayers,{total:205,complete:28,partial:0,missing:177});
   const rows=inventory.franchises.flatMap(group=>group.players);
-  assert.equal(rows.length,444);
-  assert.equal(new Set(rows.map(row=>row.player.playerUid)).size,444);
+  assert.equal(rows.length,462);
+  assert.equal(new Set(rows.map(row=>row.player.playerUid)).size,462);
   assert.equal(catalog.players.filter(player=>player.careerRatings||player.effectiveRatings).length,0);
   const html=renderCatalogScope({catalog,decisions,reviewByUid,reviewDate:revision.corte},escape);
   assert.match(html,/aria-label="Cobertura de atributos heredados"/);
-  assert.equal([...html.matchAll(/data-act="detail" data-id=/g)].length,444);
-  assert.match(html,/<summary>Tigres del Licey · 69 jugadores · 18 completas · 0 parciales · 51 sin valores<\/summary>/);
+  assert.equal([...html.matchAll(/data-act="detail" data-id=/g)].length,462);
+  assert.match(html,/<summary>Tigres del Licey · 70 jugadores · 18 completas · 0 parciales · 52 sin valores<\/summary>/);
 });
 
 test('B10.1 clasifica los datos parciales por campos válidos y conserva la referencia original',()=>{

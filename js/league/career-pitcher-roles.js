@@ -248,7 +248,16 @@ const roles=Object.freeze({
   pl_4b7ce5a6809440c5bba9:'RP',
   pl_8cdea7e2cb7b40480405:'RP',
   pl_387ea107a33c28e33ac9:'RP',
-  pl_c0af22d15bc43e921d72:'RP'
+  pl_c0af22d15bc43e921d72:'RP',
+  pl_b338a19453492ab16720:'RP',
+  pl_7cac7bcc2aa296c20b4d:'RP',
+  pl_5016809226070ffffad0:'RP',
+  pl_9e76088a397910f7a5d1:'RP',
+  pl_e3a1a3a88485eb430504:'RP',
+  pl_7cb4c73c1a50c242db96:'RP',
+  pl_a7a08e72ff0967c391c3:'RP',
+  pl_d20aafe29a73dff08de6:'RP',
+  pl_dd0a47fc890faa340adc:'RP'
 });
 
 const labels={SP:'Abridor',RP:'Relevista',CP:'Cerrador'};
