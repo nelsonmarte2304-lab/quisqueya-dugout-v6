@@ -21,11 +21,11 @@ const decisions=read('approved/decisiones_protegidas.json');
 const review=new Map(read('revision_roster_b35.json').jugadores.map(r=>[r.id,r]));
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-test('B17.3 (1): Topes oficiales 50 Semanal / 28 Diario y cero eliminaciones en el catálogo (462 jugadores)',()=>{
+test('B17.3 (1): Topes oficiales 50 Semanal / 28 Diario y cero eliminaciones en el catálogo (480 jugadores)',()=>{
   assert.equal(RULES.weeklyRosterMax,50);
   assert.equal(RULES.dailyRosterMax,28);
-  assert.equal(catalog.players.length,462);
-  assert.equal(new Set(catalog.players.map(p=>p.playerUid)).size,462);
+  assert.equal(catalog.players.length,480);
+  assert.equal(new Set(catalog.players.map(p=>p.playerUid)).size,480);
   assert.ok(SUPPORTED_CATALOG_HASHES.has(catalog.generatedCatalogSha256),'Hash del catálogo actualizado debe estar soportado');
 
   for(const t of catalog.teams){

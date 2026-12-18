@@ -1,6 +1,6 @@
 {
   "name": "quisqueya-dugout-v6",
-  "version": "6.0.0-block17.19.2",
+  "version": "6.0.0-block17.19.3",
   "private": true,
   "type": "module",
   "main": "electron/main.cjs",

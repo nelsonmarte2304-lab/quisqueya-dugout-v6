@@ -33,6 +33,7 @@ import {
 import { appendOnlineChatMessage, publishHumanPressDeclaration } from './online-chat-press.js';
 import { editBattingLineup } from '../league/batting-lineups.js';
 import { editDatedRoster } from '../league/roster-planning.js';
+import { syncCatalogImportStatus } from '../storage/migrations.js';
 import { editStartingPitcher } from '../league/starting-rotation.js';
 import { resolveCurrentCareerDate } from '../league/fm-calendar.js';
 
@@ -73,6 +74,7 @@ export async function connectToOnlineRoomSession({
   let lastPatchSeqByTeam = {};
   let persistInFlight = null;
   let persistQueued = false;
+  let pendingCatalogSyncPersist = false;
   let loadInFlight = null;
   let expectedHostDateIso = '';
   let patchPersistTimer = null;
@@ -102,7 +104,12 @@ export async function connectToOnlineRoomSession({
       if (curLocalDate && rowDate && rowDate < curLocalDate) {
         return false;
       }
-      onlineCareer = row.career_snapshot;
+      const rawSnapshot = row.career_snapshot;
+      const syncedSnapshot = catalog ? syncCatalogImportStatus(rawSnapshot, catalog) : rawSnapshot;
+      onlineCareer = syncedSnapshot;
+      if (syncedSnapshot !== rawSnapshot && isHost()) {
+        pendingCatalogSyncPersist = true;
+      }
       marketQueue = row.market_queue ?? marketQueue;
       chatLog = row.chat_log ?? chatLog;
       lastCloudUpdatedAt = row.updated_at || lastCloudUpdatedAt;
@@ -205,6 +212,11 @@ export async function connectToOnlineRoomSession({
     }, delayMs);
     patchPersistTimer?.unref?.();
   };
+
+  if (pendingCatalogSyncPersist) {
+    pendingCatalogSyncPersist = false;
+    schedulePersistCareerToCloud(500);
+  }
 
   const broadcastMatchSnapshotsFromHost = fixtureId => {
     const meta = liveHosts.get(fixtureId);

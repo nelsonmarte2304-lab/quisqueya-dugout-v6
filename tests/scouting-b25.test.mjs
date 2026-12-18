@@ -25,14 +25,14 @@ test('381 identidades exactas y sin añadidos del visor 384',()=>{
 });
 test('329 OVR originales, 51 nuevos, 1 pendiente: ningún OVR operativo',()=>{
   const cnt={};for(const p of scouting.players)cnt[p.ovrReview.status]=(cnt[p.ovrReview.status]||0)+1;
-  assert.deepEqual(cnt,{CSV_ORIGINAL_PROVISIONAL:392,T061_NUEVO_PROVISIONAL:51,SIN_OVR:1});
+  assert.deepEqual(cnt,{CSV_ORIGINAL_PROVISIONAL:428,T061_NUEVO_PROVISIONAL:51,SIN_OVR:1});
   assert.equal(scouting.players.find(p=>p.name==='José Cruz'&&p.teamId==='estrellas').ovrReview.value,null);
   assert.equal(scouting.gameplayEnabled,false);
   assert.equal(JSON.parse(readFileSync(join(root,'data/simulation/politica_atributos.json'),'utf8')).gameplayEnabled,false);
 });
 test('fuente canónica conservada con hash registrado',()=>{
   assert.equal(scouting.sources.catalogSha256,sha('data/catalogo_v6_base.json'));
-  assert.equal(catalog.generatedCatalogSha256,'b525d4107238ac49f27c3337f60273fe021043bf696d47a03e086d88f45280ee');
+  assert.equal(catalog.generatedCatalogSha256,'1d829d78964a7588aa16e35c776a275c21a316a9804062b65de6dda22a757ecd');
 });
 test('decisiones de Sauryn Lao y Deury Carrasco preservadas',()=>{
   assert.equal(decisions.players['Sauryn Lao'].approvedStatcastVelocityMph,87);

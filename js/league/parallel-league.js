@@ -7,7 +7,7 @@ import {buildRookieDetailedAttributes} from './rookie-draft.js';
 import {tradePlayerOvr} from './trade-evaluation.js';
 
 export const PARALLEL_ROSTER_MAX = 25;
-export const BIG_ROSTER_RESERVE_MAX = 90;
+export const BIG_ROSTER_RESERVE_MAX = 115;
 export const PARALLEL_MAX_DEMOTE_AGE = 23;
 
 export const PARALLEL_FOCUSES = Object.freeze({

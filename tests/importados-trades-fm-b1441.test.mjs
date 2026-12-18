@@ -52,12 +52,12 @@ test('B14.41 (1): Auditoría de importados en las 6 franquicias y bloqueo 100% e
     };
   }
   assert.deepEqual(counts, {
-    licey: { imp: 15, nat: 54 },
-    aguilas: { imp: 18, nat: 62 },
-    escogido: { imp: 19, nat: 53 },
-    estrellas: { imp: 12, nat: 54 },
-    gigantes: { imp: 13, nat: 62 },
-    toros: { imp: 19, nat: 63 }
+    licey: { imp: 17, nat: 58 },
+    aguilas: { imp: 22, nat: 68 },
+    escogido: { imp: 22, nat: 53 },
+    estrellas: { imp: 14, nat: 56 },
+    gigantes: { imp: 17, nat: 68 },
+    toros: { imp: 22, nat: 63 }
   });
 
   // Casos clave auditados contra Playball RD y Digimetrix

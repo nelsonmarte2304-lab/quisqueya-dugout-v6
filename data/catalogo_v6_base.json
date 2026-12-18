@@ -192,7 +192,7 @@
       "esImportado": false,
       "nacionalidad": "República Dominicana",
       "tipoContrato": "Nativo",
-      "inLatestWeeklyRoster": true
+      "inLatestWeeklyRoster": false
     },
     {
       "playerUid": "pl_2ce6d97cdac362ee9dfb",
@@ -994,7 +994,7 @@
       "esImportado": false,
       "nacionalidad": "República Dominicana",
       "tipoContrato": "Nativo",
-      "inLatestWeeklyRoster": true
+      "inLatestWeeklyRoster": false
     },
     {
       "playerUid": "pl_3dd0439ed4eb5b69d2fe",
@@ -1034,7 +1034,7 @@
       "esImportado": false,
       "nacionalidad": "República Dominicana",
       "tipoContrato": "Nativo",
-      "inLatestWeeklyRoster": true
+      "inLatestWeeklyRoster": false
     },
     {
       "playerUid": "pl_f05d3410f744098fd13e",
@@ -1106,7 +1106,7 @@
       "esImportado": false,
       "nacionalidad": "República Dominicana",
       "tipoContrato": "Nativo",
-      "inLatestWeeklyRoster": true
+      "inLatestWeeklyRoster": false
     },
     {
       "playerUid": "pl_b9081b525c9fd042102a",
@@ -1295,7 +1295,7 @@
       "esImportado": false,
       "nacionalidad": "República Dominicana",
       "tipoContrato": "Nativo",
-      "inLatestWeeklyRoster": true
+      "inLatestWeeklyRoster": false
     },
     {
       "playerUid": "pl_16d29e5e8f11858c58b2",
@@ -1361,7 +1361,7 @@
       "esImportado": false,
       "nacionalidad": "República Dominicana",
       "tipoContrato": "Nativo",
-      "inLatestWeeklyRoster": false
+      "inLatestWeeklyRoster": true
     },
     {
       "playerUid": "pl_5cff82bbecd17f48fd4f",
@@ -1668,7 +1668,7 @@
       "esImportado": false,
       "nacionalidad": "República Dominicana",
       "tipoContrato": "Nativo",
-      "inLatestWeeklyRoster": false
+      "inLatestWeeklyRoster": true
     },
     {
       "playerUid": "pl_41c7d966411fece1eed7",
@@ -2333,7 +2333,7 @@
       "esImportado": false,
       "nacionalidad": "República Dominicana",
       "tipoContrato": "Nativo",
-      "inLatestWeeklyRoster": true
+      "inLatestWeeklyRoster": false
     },
     {
       "playerUid": "pl_f2af72b50c0b522837c5",
@@ -2411,7 +2411,7 @@
       "esImportado": false,
       "nacionalidad": "República Dominicana",
       "tipoContrato": "Nativo",
-      "inLatestWeeklyRoster": false
+      "inLatestWeeklyRoster": true
     },
     {
       "playerUid": "pl_a06dec3c81294d7a9a81",
@@ -2439,7 +2439,7 @@
       "esImportado": false,
       "nacionalidad": "República Dominicana",
       "tipoContrato": "Nativo",
-      "inLatestWeeklyRoster": true
+      "inLatestWeeklyRoster": false
     },
     {
       "playerUid": "pl_d565b51013fd763bb35d",
@@ -2487,7 +2487,7 @@
       "esImportado": false,
       "nacionalidad": "República Dominicana",
       "tipoContrato": "Nativo",
-      "inLatestWeeklyRoster": true
+      "inLatestWeeklyRoster": false
     },
     {
       "playerUid": "pl_4ee8eddd274ed8995898",
@@ -3069,7 +3069,7 @@
       "esImportado": false,
       "nacionalidad": "República Dominicana",
       "tipoContrato": "Nativo",
-      "inLatestWeeklyRoster": false
+      "inLatestWeeklyRoster": true
     },
     {
       "playerUid": "pl_f0039ff64203cf901898",
@@ -3525,7 +3525,7 @@
       "esImportado": false,
       "nacionalidad": "República Dominicana",
       "tipoContrato": "Nativo",
-      "inLatestWeeklyRoster": false
+      "inLatestWeeklyRoster": true
     },
     {
       "playerUid": "pl_6055504a14bdc7100f72",
@@ -3551,7 +3551,7 @@
       "esImportado": false,
       "nacionalidad": "República Dominicana",
       "tipoContrato": "Nativo",
-      "inLatestWeeklyRoster": true
+      "inLatestWeeklyRoster": false
     },
     {
       "playerUid": "pl_35515697af547a457255",
@@ -3707,7 +3707,7 @@
       "esImportado": false,
       "nacionalidad": "República Dominicana",
       "tipoContrato": "Nativo",
-      "inLatestWeeklyRoster": true
+      "inLatestWeeklyRoster": false
     },
     {
       "playerUid": "pl_da8ec03fc3713e445be6",
@@ -3760,7 +3760,7 @@
     {
       "playerUid": "pl_509f498288b989fb068a",
       "name": "Carlos Jimenez",
-      "sourceTeamId": "escogido",
+      "sourceTeamId": "licey",
       "listedPosition": "OF",
       "type": "B",
       "provenance": {
@@ -3782,7 +3782,7 @@
       "esImportado": false,
       "nacionalidad": "República Dominicana",
       "tipoContrato": "Nativo",
-      "inLatestWeeklyRoster": false
+      "inLatestWeeklyRoster": true
     },
     {
       "playerUid": "pl_490aa1229c3454797405",
@@ -3858,7 +3858,7 @@
       "esImportado": true,
       "nacionalidad": "Estados Unidos",
       "tipoContrato": "Importado",
-      "inLatestWeeklyRoster": false
+      "inLatestWeeklyRoster": true
     },
     {
       "playerUid": "pl_096c0582dda083e476d3",
@@ -3988,7 +3988,7 @@
       "esImportado": false,
       "nacionalidad": "República Dominicana",
       "tipoContrato": "Nativo",
-      "inLatestWeeklyRoster": true
+      "inLatestWeeklyRoster": false
     },
     {
       "playerUid": "pl_cf16c0a52355a5e67677",
@@ -4370,7 +4370,7 @@
       "esImportado": false,
       "nacionalidad": "República Dominicana",
       "tipoContrato": "Nativo",
-      "inLatestWeeklyRoster": false
+      "inLatestWeeklyRoster": true
     },
     {
       "playerUid": "pl_dc1875bc4eb2b48ed0aa",
@@ -4614,7 +4614,7 @@
       "esImportado": true,
       "nacionalidad": "Panamá",
       "tipoContrato": "Importado",
-      "inLatestWeeklyRoster": false
+      "inLatestWeeklyRoster": true
     },
     {
       "playerUid": "pl_a2eccfa2556df97a5ccc",
@@ -5137,7 +5137,7 @@
       "esImportado": false,
       "nacionalidad": "República Dominicana",
       "tipoContrato": "Nativo",
-      "inLatestWeeklyRoster": false
+      "inLatestWeeklyRoster": true
     },
     {
       "playerUid": "pl_8e45db0810cb65acd5ea",
@@ -5980,7 +5980,7 @@
       "esImportado": true,
       "nacionalidad": "Panamá",
       "tipoContrato": "Importado",
-      "inLatestWeeklyRoster": true
+      "inLatestWeeklyRoster": false
     },
     {
       "playerUid": "pl_c20981030b984e443b63",
@@ -6751,7 +6751,7 @@
       "esImportado": true,
       "nacionalidad": "Estados Unidos",
       "tipoContrato": "Importado",
-      "inLatestWeeklyRoster": true
+      "inLatestWeeklyRoster": false
     },
     {
       "playerUid": "pl_80b09919134a95b0e8c5",
@@ -7055,7 +7055,7 @@
       "esImportado": true,
       "nacionalidad": "Estados Unidos",
       "tipoContrato": "Importado",
-      "inLatestWeeklyRoster": true
+      "inLatestWeeklyRoster": false
     },
     {
       "playerUid": "pl_0a9f3b78bfbbd491934b",
@@ -7481,7 +7481,7 @@
       "esImportado": false,
       "nacionalidad": "República Dominicana",
       "tipoContrato": "Nativo",
-      "inLatestWeeklyRoster": false
+      "inLatestWeeklyRoster": true
     },
     {
       "playerUid": "pl_d0f3bb5fdb09bb89f03d",
@@ -7653,7 +7653,7 @@
       "esImportado": false,
       "nacionalidad": "República Dominicana",
       "tipoContrato": "Nativo",
-      "inLatestWeeklyRoster": false
+      "inLatestWeeklyRoster": true
     },
     {
       "playerUid": "pl_41297f98ed7d17a07f3a",
@@ -8150,7 +8150,7 @@
       "esImportado": false,
       "nacionalidad": "República Dominicana",
       "tipoContrato": "Nativo",
-      "inLatestWeeklyRoster": true
+      "inLatestWeeklyRoster": false
     },
     {
       "playerUid": "pl_7c823fe51f41164e0b20",
@@ -8254,7 +8254,7 @@
       "esImportado": true,
       "nacionalidad": "Cuba",
       "tipoContrato": "Importado",
-      "inLatestWeeklyRoster": true
+      "inLatestWeeklyRoster": false
     },
     {
       "playerUid": "pl_56b8cf5ff87711fdfb86",
@@ -8278,7 +8278,7 @@
       "esImportado": false,
       "nacionalidad": "República Dominicana",
       "tipoContrato": "Nativo",
-      "inLatestWeeklyRoster": true
+      "inLatestWeeklyRoster": false
     },
     {
       "playerUid": "pl_b1ec3897273c4812c296",
@@ -8377,7 +8377,7 @@
       "esImportado": false,
       "nacionalidad": "República Dominicana",
       "tipoContrato": "Nativo",
-      "inLatestWeeklyRoster": true
+      "inLatestWeeklyRoster": false
     },
     {
       "playerUid": "pl_511ec235c24a821b0082",
@@ -8561,7 +8561,7 @@
       "esImportado": true,
       "nacionalidad": "Estados Unidos",
       "tipoContrato": "Importado",
-      "inLatestWeeklyRoster": true
+      "inLatestWeeklyRoster": false
     },
     {
       "playerUid": "pl_6c54b28d64851b4cd411",
@@ -8919,7 +8919,7 @@
       "esImportado": false,
       "nacionalidad": "República Dominicana",
       "tipoContrato": "Nativo",
-      "inLatestWeeklyRoster": true
+      "inLatestWeeklyRoster": false
     },
     {
       "playerUid": "pl_9495d52714d03153fdaa",
@@ -9100,7 +9100,7 @@
       "esImportado": false,
       "nacionalidad": "República Dominicana",
       "tipoContrato": "Nativo",
-      "inLatestWeeklyRoster": true
+      "inLatestWeeklyRoster": false
     },
     {
       "playerUid": "pl_61db34e77343b970ea70",
@@ -9450,7 +9450,7 @@
       "esImportado": false,
       "nacionalidad": "República Dominicana",
       "tipoContrato": "Nativo",
-      "inLatestWeeklyRoster": false
+      "inLatestWeeklyRoster": true
     },
     {
       "playerUid": "pl_25f260bd77cd8279c95d",
@@ -10001,7 +10001,7 @@
       "esImportado": false,
       "nacionalidad": "República Dominicana",
       "tipoContrato": "Nativo",
-      "inLatestWeeklyRoster": false
+      "inLatestWeeklyRoster": true
     },
     {
       "playerUid": "pl_c661f0ad587fe0aae054",
@@ -10049,7 +10049,7 @@
       "esImportado": false,
       "nacionalidad": "República Dominicana",
       "tipoContrato": "Nativo",
-      "inLatestWeeklyRoster": true
+      "inLatestWeeklyRoster": false
     },
     {
       "playerUid": "pl_88aa200a377499c02bca",
@@ -10290,7 +10290,7 @@
       "esImportado": false,
       "nacionalidad": "República Dominicana",
       "tipoContrato": "Nativo",
-      "inLatestWeeklyRoster": false
+      "inLatestWeeklyRoster": true
     },
     {
       "playerUid": "pl_d4c4004cf5d7d0249d5c",
@@ -10362,7 +10362,7 @@
       "tipoContrato": "Importado",
       "nivelSistemaMLB": "Independiente",
       "parentOrg": "Charros de Jalisco (LMB)",
-      "inLatestWeeklyRoster": true
+      "inLatestWeeklyRoster": false
     },
     {
       "playerUid": "pl_0ebad7f0c93636254531",
@@ -10434,7 +10434,7 @@
       "tipoContrato": "Nativo",
       "nivelSistemaMLB": "Independiente",
       "parentOrg": "Bravos de León (LMB)",
-      "inLatestWeeklyRoster": true
+      "inLatestWeeklyRoster": false
     },
     {
       "playerUid": "pl_a155bdb36b050f832434",
@@ -10618,7 +10618,7 @@
       "tipoContrato": "Importado",
       "nivelSistemaMLB": "AAA",
       "parentOrg": "Colorado Rockies",
-      "inLatestWeeklyRoster": true
+      "inLatestWeeklyRoster": false
     },
     {
       "playerUid": "pl_4652fb721d0b7c25e5ba",
@@ -10945,7 +10945,7 @@
       "tipoContrato": "Importado",
       "nivelSistemaMLB": "Independiente",
       "parentOrg": "Tri-City ValleyCats",
-      "inLatestWeeklyRoster": true
+      "inLatestWeeklyRoster": false
     },
     {
       "playerUid": "pl_9de89e145a6e55498269",
@@ -11021,7 +11021,7 @@
       "tipoContrato": "Nativo",
       "nivelSistemaMLB": "MLB",
       "parentOrg": "Pittsburgh Pirates",
-      "inLatestWeeklyRoster": true
+      "inLatestWeeklyRoster": false
     },
     {
       "playerUid": "pl_4214df836b2720df2078",
@@ -11097,7 +11097,7 @@
       "tipoContrato": "Nativo",
       "nivelSistemaMLB": "AA",
       "parentOrg": "Cincinnati Reds",
-      "inLatestWeeklyRoster": true
+      "inLatestWeeklyRoster": false
     },
     {
       "playerUid": "pl_9406871821537e7874a0",
@@ -11461,7 +11461,7 @@
       "tipoContrato": "Importado",
       "nivelSistemaMLB": "Independiente",
       "parentOrg": "Fubon Guardians (CPBL)",
-      "inLatestWeeklyRoster": true
+      "inLatestWeeklyRoster": false
     },
     {
       "playerUid": "pl_003ec99ff438ff3b84a9",
@@ -11871,7 +11871,7 @@
       "tipoContrato": "Importado",
       "nivelSistemaMLB": "AAA",
       "parentOrg": "Seattle Mariners",
-      "inLatestWeeklyRoster": true
+      "inLatestWeeklyRoster": false
     },
     {
       "playerUid": "pl_d116a35b292fdb599570",
@@ -11943,7 +11943,7 @@
       "tipoContrato": "Nativo",
       "nivelSistemaMLB": "AA",
       "parentOrg": "Baltimore Orioles",
-      "inLatestWeeklyRoster": true
+      "inLatestWeeklyRoster": false
     },
     {
       "playerUid": "pl_8ea534b10247502978ae",
@@ -12642,7 +12642,7 @@
       "tipoContrato": "Importado",
       "nivelSistemaMLB": "Independiente",
       "parentOrg": "LMB",
-      "inLatestWeeklyRoster": true
+      "inLatestWeeklyRoster": false
     },
     {
       "playerUid": "pl_7cac7bcc2aa296c20b4d",
@@ -12756,7 +12756,7 @@
       "tipoContrato": "Nativo",
       "nivelSistemaMLB": "MLB",
       "parentOrg": "Detroit Tigers",
-      "inLatestWeeklyRoster": true
+      "inLatestWeeklyRoster": false
     },
     {
       "playerUid": "pl_5016809226070ffffad0",
@@ -13121,7 +13121,7 @@
       "tipoContrato": "Nativo",
       "nivelSistemaMLB": "A+",
       "parentOrg": "Kansas City Royals",
-      "inLatestWeeklyRoster": true
+      "inLatestWeeklyRoster": false
     },
     {
       "playerUid": "pl_92fd7c9a950af87ea99d",
@@ -13163,7 +13163,7 @@
     {
       "playerUid": "pl_dd0a47fc890faa340adc",
       "name": "Devin Smeltzer",
-      "sourceTeamId": "toros",
+      "sourceTeamId": "aguilas",
       "listedPosition": "P",
       "type": "P",
       "provenance": {
@@ -13270,9 +13270,680 @@
       "nivelSistemaMLB": "MLB",
       "parentOrg": "Colorado Rockies",
       "inLatestWeeklyRoster": true
+    },
+    {
+      "playerUid": "pl_ee56c3083d7d116e412c",
+      "name": "Sonny Fauci",
+      "sourceTeamId": "aguilas",
+      "listedPosition": "P",
+      "type": "P",
+      "provenance": {
+        "registry": "PLAYBALL_RD_2026_12_14",
+        "sourceRow": 463,
+        "ratings": "Atributos oficiales calibrados (Actualización PlayBall RD 14 Dic 2026)",
+        "nationality": "Estados Unidos"
+      },
+      "legacyRatings": {
+        "age": 26,
+        "nationality": "Importado",
+        "hand": "D",
+        "role": "SP",
+        "velRating": 89,
+        "controlRating": 71,
+        "movementRating": 76,
+        "staminaRating": 78,
+        "mlbRisk": false
+      },
+      "approvedDecisions": [],
+      "careerRatings": null,
+      "effectiveRatings": null,
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": [],
+      "esImportado": true,
+      "nacionalidad": "Estados Unidos",
+      "tipoContrato": "Importado",
+      "nivelSistemaMLB": "Independiente",
+      "parentOrg": "New Jersey Jackals",
+      "inLatestWeeklyRoster": true
+    },
+    {
+      "playerUid": "pl_a3b025cfe23762ee7d08",
+      "name": "Geraldo Perdomo",
+      "sourceTeamId": "aguilas",
+      "listedPosition": "SS",
+      "type": "H",
+      "provenance": {
+        "registry": "PLAYBALL_RD_2026_12_14",
+        "sourceRow": 464,
+        "ratings": "Atributos oficiales calibrados (Actualización PlayBall RD 14 Dic 2026)",
+        "nationality": "República Dominicana"
+      },
+      "legacyRatings": {
+        "age": 27,
+        "nationality": "Nativo",
+        "hand": "A",
+        "contactRating": 63,
+        "powerRating": 57,
+        "speedRating": 68,
+        "fieldingRating": 59,
+        "mlbRisk": true
+      },
+      "approvedDecisions": [],
+      "careerRatings": null,
+      "effectiveRatings": null,
+      "bateo": "A",
+      "lanzamiento": "D",
+      "posicionesSecundarias": [
+        "2B",
+        "3B"
+      ],
+      "esImportado": false,
+      "nacionalidad": "República Dominicana",
+      "tipoContrato": "Nativo",
+      "nivelSistemaMLB": "MLB",
+      "parentOrg": "Arizona Diamondbacks",
+      "inLatestWeeklyRoster": true
+    },
+    {
+      "playerUid": "pl_35d3ece0c7c73fa0608b",
+      "name": "Jose Cuas",
+      "sourceTeamId": "aguilas",
+      "listedPosition": "P",
+      "type": "P",
+      "provenance": {
+        "registry": "PLAYBALL_RD_2026_12_14",
+        "sourceRow": 465,
+        "ratings": "Atributos oficiales calibrados (Actualización PlayBall RD 14 Dic 2026)",
+        "nationality": "República Dominicana"
+      },
+      "legacyRatings": {
+        "age": 32,
+        "nationality": "Nativo",
+        "hand": "D",
+        "role": "MRP",
+        "velRating": 92,
+        "controlRating": 74,
+        "movementRating": 79,
+        "staminaRating": 32,
+        "mlbRisk": true
+      },
+      "approvedDecisions": [],
+      "careerRatings": null,
+      "effectiveRatings": null,
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": [],
+      "esImportado": false,
+      "nacionalidad": "República Dominicana",
+      "tipoContrato": "Nativo",
+      "nivelSistemaMLB": "MLB",
+      "parentOrg": "Kansas City Royals",
+      "inLatestWeeklyRoster": true
+    },
+    {
+      "playerUid": "pl_706d744b5fb47792a7e3",
+      "name": "Cavan Biggio",
+      "sourceTeamId": "aguilas",
+      "listedPosition": "RF",
+      "type": "H",
+      "provenance": {
+        "registry": "PLAYBALL_RD_2026_12_14",
+        "sourceRow": 466,
+        "ratings": "Atributos oficiales calibrados (Actualización PlayBall RD 14 Dic 2026)",
+        "nationality": "Estados Unidos"
+      },
+      "legacyRatings": {
+        "age": 31,
+        "nationality": "Importado",
+        "hand": "Z",
+        "contactRating": 57,
+        "powerRating": 61,
+        "speedRating": 53,
+        "fieldingRating": 55,
+        "mlbRisk": false
+      },
+      "approvedDecisions": [],
+      "careerRatings": null,
+      "effectiveRatings": null,
+      "bateo": "Z",
+      "lanzamiento": "D",
+      "posicionesSecundarias": [
+        "2B",
+        "1B",
+        "3B",
+        "LF"
+      ],
+      "esImportado": true,
+      "nacionalidad": "Estados Unidos",
+      "tipoContrato": "Importado",
+      "nivelSistemaMLB": "AAA",
+      "parentOrg": "Houston Astros",
+      "inLatestWeeklyRoster": true
+    },
+    {
+      "playerUid": "pl_83ffed9dff745cb73a65",
+      "name": "Edward Florentino",
+      "sourceTeamId": "aguilas",
+      "listedPosition": "CF",
+      "type": "H",
+      "provenance": {
+        "registry": "PLAYBALL_RD_2026_12_14",
+        "sourceRow": 467,
+        "ratings": "Atributos oficiales calibrados (Actualización PlayBall RD 14 Dic 2026)",
+        "nationality": "República Dominicana"
+      },
+      "legacyRatings": {
+        "age": 20,
+        "nationality": "Nativo",
+        "hand": "Z",
+        "contactRating": 54,
+        "powerRating": 62,
+        "speedRating": 64,
+        "fieldingRating": 53,
+        "mlbRisk": false
+      },
+      "approvedDecisions": [],
+      "careerRatings": null,
+      "effectiveRatings": null,
+      "bateo": "Z",
+      "lanzamiento": "D",
+      "posicionesSecundarias": [
+        "RF",
+        "LF",
+        "1B"
+      ],
+      "esImportado": false,
+      "nacionalidad": "República Dominicana",
+      "tipoContrato": "Nativo",
+      "nivelSistemaMLB": "A+",
+      "parentOrg": "Pittsburgh Pirates",
+      "inLatestWeeklyRoster": true
+    },
+    {
+      "playerUid": "pl_90c89ca49b767e659ae8",
+      "name": "Randy Berigüete",
+      "sourceTeamId": "escogido",
+      "listedPosition": "P",
+      "type": "P",
+      "provenance": {
+        "registry": "PLAYBALL_RD_2026_12_14",
+        "sourceRow": 468,
+        "ratings": "Atributos oficiales calibrados (Actualización PlayBall RD 14 Dic 2026)",
+        "nationality": "República Dominicana"
+      },
+      "legacyRatings": {
+        "age": 24,
+        "nationality": "Nativo",
+        "hand": "D",
+        "role": "MRP",
+        "velRating": 89,
+        "controlRating": 71,
+        "movementRating": 76,
+        "staminaRating": 32,
+        "mlbRisk": false
+      },
+      "approvedDecisions": [],
+      "careerRatings": null,
+      "effectiveRatings": null,
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": [],
+      "esImportado": false,
+      "nacionalidad": "República Dominicana",
+      "tipoContrato": "Nativo",
+      "nivelSistemaMLB": "Solo LIDOM",
+      "parentOrg": "Leones del Escogido",
+      "inLatestWeeklyRoster": true
+    },
+    {
+      "playerUid": "pl_3562e85dc61326c01a64",
+      "name": "Zach Plesac",
+      "sourceTeamId": "escogido",
+      "listedPosition": "P",
+      "type": "P",
+      "provenance": {
+        "registry": "PLAYBALL_RD_2026_12_14",
+        "sourceRow": 469,
+        "ratings": "Atributos oficiales calibrados (Actualización PlayBall RD 14 Dic 2026)",
+        "nationality": "Estados Unidos"
+      },
+      "legacyRatings": {
+        "age": 31,
+        "nationality": "Importado",
+        "hand": "D",
+        "role": "MRP",
+        "velRating": 91,
+        "controlRating": 73,
+        "movementRating": 78,
+        "staminaRating": 32,
+        "mlbRisk": false
+      },
+      "approvedDecisions": [],
+      "careerRatings": null,
+      "effectiveRatings": null,
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": [],
+      "esImportado": true,
+      "nacionalidad": "Estados Unidos",
+      "tipoContrato": "Importado",
+      "nivelSistemaMLB": "Independiente",
+      "parentOrg": "Charros de Jalisco (LMB)",
+      "inLatestWeeklyRoster": true
+    },
+    {
+      "playerUid": "pl_19e2ec004e21691dfe7b",
+      "name": "Nestor Cortes",
+      "sourceTeamId": "estrellas",
+      "listedPosition": "P",
+      "type": "P",
+      "provenance": {
+        "registry": "PLAYBALL_RD_2026_12_14",
+        "sourceRow": 470,
+        "ratings": "Atributos oficiales calibrados (Actualización PlayBall RD 14 Dic 2026)",
+        "nationality": "Cuba"
+      },
+      "legacyRatings": {
+        "age": 32,
+        "nationality": "Importado",
+        "hand": "Z",
+        "role": "SP",
+        "velRating": 96,
+        "controlRating": 78,
+        "movementRating": 83,
+        "staminaRating": 78,
+        "mlbRisk": true
+      },
+      "approvedDecisions": [],
+      "careerRatings": null,
+      "effectiveRatings": null,
+      "bateo": "D",
+      "lanzamiento": "Z",
+      "posicionesSecundarias": [],
+      "esImportado": true,
+      "nacionalidad": "Cuba",
+      "tipoContrato": "Importado",
+      "nivelSistemaMLB": "MLB",
+      "parentOrg": "Philadelphia Phillies",
+      "inLatestWeeklyRoster": true
+    },
+    {
+      "playerUid": "pl_f8b0cda289952a125eba",
+      "name": "Daniel Mengden",
+      "sourceTeamId": "gigantes",
+      "listedPosition": "P",
+      "type": "P",
+      "provenance": {
+        "registry": "PLAYBALL_RD_2026_12_14",
+        "sourceRow": 471,
+        "ratings": "Atributos oficiales calibrados (Actualización PlayBall RD 14 Dic 2026)",
+        "nationality": "Estados Unidos"
+      },
+      "legacyRatings": {
+        "age": 33,
+        "nationality": "Importado",
+        "hand": "D",
+        "role": "SP",
+        "velRating": 91,
+        "controlRating": 73,
+        "movementRating": 78,
+        "staminaRating": 78,
+        "mlbRisk": false
+      },
+      "approvedDecisions": [],
+      "careerRatings": null,
+      "effectiveRatings": null,
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": [],
+      "esImportado": true,
+      "nacionalidad": "Estados Unidos",
+      "tipoContrato": "Importado",
+      "nivelSistemaMLB": "Independiente",
+      "parentOrg": "Sultanes de Monterrey (LMB)",
+      "inLatestWeeklyRoster": true
+    },
+    {
+      "playerUid": "pl_673f9df06777b5bda01e",
+      "name": "Luken Baker",
+      "sourceTeamId": "gigantes",
+      "listedPosition": "1B",
+      "type": "H",
+      "provenance": {
+        "registry": "PLAYBALL_RD_2026_12_14",
+        "sourceRow": 472,
+        "ratings": "Atributos oficiales calibrados (Actualización PlayBall RD 14 Dic 2026)",
+        "nationality": "Estados Unidos"
+      },
+      "legacyRatings": {
+        "age": 29,
+        "nationality": "Importado",
+        "hand": "D",
+        "contactRating": 57,
+        "powerRating": 65,
+        "speedRating": 39,
+        "fieldingRating": 55,
+        "mlbRisk": false
+      },
+      "approvedDecisions": [],
+      "careerRatings": null,
+      "effectiveRatings": null,
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": [
+        "DH"
+      ],
+      "esImportado": true,
+      "nacionalidad": "Estados Unidos",
+      "tipoContrato": "Importado",
+      "nivelSistemaMLB": "Independiente",
+      "parentOrg": "Kansas City Monarchs",
+      "inLatestWeeklyRoster": true
+    },
+    {
+      "playerUid": "pl_339a932701cf57dcbad9",
+      "name": "Estamy Urena",
+      "sourceTeamId": "gigantes",
+      "listedPosition": "3B",
+      "type": "H",
+      "provenance": {
+        "registry": "PLAYBALL_RD_2026_12_14",
+        "sourceRow": 473,
+        "ratings": "Atributos oficiales calibrados (Actualización PlayBall RD 14 Dic 2026)",
+        "nationality": "República Dominicana"
+      },
+      "legacyRatings": {
+        "age": 27,
+        "nationality": "Nativo",
+        "hand": "D",
+        "contactRating": 53,
+        "powerRating": 57,
+        "speedRating": 52,
+        "fieldingRating": 53,
+        "mlbRisk": false
+      },
+      "approvedDecisions": [],
+      "careerRatings": null,
+      "effectiveRatings": null,
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": [
+        "2B",
+        "SS",
+        "1B"
+      ],
+      "esImportado": false,
+      "nacionalidad": "República Dominicana",
+      "tipoContrato": "Nativo",
+      "nivelSistemaMLB": "Solo LIDOM",
+      "parentOrg": "Gigantes del Cibao",
+      "inLatestWeeklyRoster": true
+    },
+    {
+      "playerUid": "pl_50c4eeec630029b252e4",
+      "name": "Kelvin Cáceres",
+      "sourceTeamId": "gigantes",
+      "listedPosition": "P",
+      "type": "P",
+      "provenance": {
+        "registry": "PLAYBALL_RD_2026_12_14",
+        "sourceRow": 474,
+        "ratings": "Atributos oficiales calibrados (Actualización PlayBall RD 14 Dic 2026)",
+        "nationality": "República Dominicana"
+      },
+      "legacyRatings": {
+        "age": 26,
+        "nationality": "Nativo",
+        "hand": "D",
+        "role": "MRP",
+        "velRating": 90,
+        "controlRating": 72,
+        "movementRating": 77,
+        "staminaRating": 32,
+        "mlbRisk": false
+      },
+      "approvedDecisions": [],
+      "careerRatings": null,
+      "effectiveRatings": null,
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": [],
+      "esImportado": false,
+      "nacionalidad": "República Dominicana",
+      "tipoContrato": "Nativo",
+      "nivelSistemaMLB": "AAA",
+      "parentOrg": "Los Angeles Angels",
+      "inLatestWeeklyRoster": true
+    },
+    {
+      "playerUid": "pl_d9a82455c8ee35f39485",
+      "name": "Leury García",
+      "sourceTeamId": "gigantes",
+      "listedPosition": "LF",
+      "type": "H",
+      "provenance": {
+        "registry": "PLAYBALL_RD_2026_12_14",
+        "sourceRow": 475,
+        "ratings": "Atributos oficiales calibrados (Actualización PlayBall RD 14 Dic 2026)",
+        "nationality": "República Dominicana"
+      },
+      "legacyRatings": {
+        "age": 35,
+        "nationality": "Nativo",
+        "hand": "A",
+        "contactRating": 56,
+        "powerRating": 50,
+        "speedRating": 65,
+        "fieldingRating": 55,
+        "mlbRisk": false
+      },
+      "approvedDecisions": [],
+      "careerRatings": null,
+      "effectiveRatings": null,
+      "bateo": "A",
+      "lanzamiento": "D",
+      "posicionesSecundarias": [
+        "CF",
+        "RF",
+        "2B",
+        "SS",
+        "3B"
+      ],
+      "esImportado": false,
+      "nacionalidad": "República Dominicana",
+      "tipoContrato": "Nativo",
+      "nivelSistemaMLB": "Solo LIDOM",
+      "parentOrg": "Gigantes del Cibao",
+      "inLatestWeeklyRoster": true
+    },
+    {
+      "playerUid": "pl_468c7af6024487f2c7fa",
+      "name": "Vladimir Guerrero Jr.",
+      "sourceTeamId": "licey",
+      "listedPosition": "1B",
+      "type": "H",
+      "provenance": {
+        "registry": "PLAYBALL_RD_2026_12_14",
+        "sourceRow": 476,
+        "ratings": "Atributos oficiales calibrados (Actualización PlayBall RD 14 Dic 2026)",
+        "nationality": "República Dominicana"
+      },
+      "legacyRatings": {
+        "age": 27,
+        "nationality": "Nativo",
+        "hand": "D",
+        "contactRating": 70,
+        "powerRating": 78,
+        "speedRating": 45,
+        "fieldingRating": 64,
+        "mlbRisk": true
+      },
+      "approvedDecisions": [],
+      "careerRatings": null,
+      "effectiveRatings": null,
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": [
+        "3B",
+        "DH"
+      ],
+      "esImportado": false,
+      "nacionalidad": "República Dominicana",
+      "tipoContrato": "Nativo",
+      "nivelSistemaMLB": "MLB",
+      "parentOrg": "Toronto Blue Jays",
+      "inLatestWeeklyRoster": true
+    },
+    {
+      "playerUid": "pl_0e34914ef8d85c93101d",
+      "name": "Enyel De Los Santos",
+      "sourceTeamId": "licey",
+      "listedPosition": "P",
+      "type": "P",
+      "provenance": {
+        "registry": "PLAYBALL_RD_2026_12_14",
+        "sourceRow": 477,
+        "ratings": "Atributos oficiales calibrados (Actualización PlayBall RD 14 Dic 2026)",
+        "nationality": "República Dominicana"
+      },
+      "legacyRatings": {
+        "age": 31,
+        "nationality": "Nativo",
+        "hand": "D",
+        "role": "MRP",
+        "velRating": 94,
+        "controlRating": 76,
+        "movementRating": 81,
+        "staminaRating": 32,
+        "mlbRisk": true
+      },
+      "approvedDecisions": [],
+      "careerRatings": null,
+      "effectiveRatings": null,
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": [],
+      "esImportado": false,
+      "nacionalidad": "República Dominicana",
+      "tipoContrato": "Nativo",
+      "nivelSistemaMLB": "MLB",
+      "parentOrg": "Houston Astros",
+      "inLatestWeeklyRoster": true
+    },
+    {
+      "playerUid": "pl_1160efdd7d800d996203",
+      "name": "José Marte",
+      "sourceTeamId": "licey",
+      "listedPosition": "P",
+      "type": "P",
+      "provenance": {
+        "registry": "PLAYBALL_RD_2026_12_14",
+        "sourceRow": 478,
+        "ratings": "Atributos oficiales calibrados (Actualización PlayBall RD 14 Dic 2026)",
+        "nationality": "República Dominicana"
+      },
+      "legacyRatings": {
+        "age": 30,
+        "nationality": "Nativo",
+        "hand": "D",
+        "role": "MRP",
+        "velRating": 91,
+        "controlRating": 73,
+        "movementRating": 78,
+        "staminaRating": 32,
+        "mlbRisk": false
+      },
+      "approvedDecisions": [],
+      "careerRatings": null,
+      "effectiveRatings": null,
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": [],
+      "esImportado": false,
+      "nacionalidad": "República Dominicana",
+      "tipoContrato": "Nativo",
+      "nivelSistemaMLB": "AAA",
+      "parentOrg": "New York Mets",
+      "inLatestWeeklyRoster": true
+    },
+    {
+      "playerUid": "pl_c2922b5ddaa8117fa330",
+      "name": "Lourdes Gurriel Jr.",
+      "sourceTeamId": "licey",
+      "listedPosition": "LF",
+      "type": "H",
+      "provenance": {
+        "registry": "PLAYBALL_RD_2026_12_14",
+        "sourceRow": 479,
+        "ratings": "Atributos oficiales calibrados (Actualización PlayBall RD 14 Dic 2026)",
+        "nationality": "Cuba"
+      },
+      "legacyRatings": {
+        "age": 33,
+        "nationality": "Importado",
+        "hand": "D",
+        "contactRating": 63,
+        "powerRating": 71,
+        "speedRating": 68,
+        "fieldingRating": 59,
+        "mlbRisk": true
+      },
+      "approvedDecisions": [],
+      "careerRatings": null,
+      "effectiveRatings": null,
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": [
+        "RF",
+        "1B",
+        "DH"
+      ],
+      "esImportado": true,
+      "nacionalidad": "Cuba",
+      "tipoContrato": "Importado",
+      "nivelSistemaMLB": "MLB",
+      "parentOrg": "Arizona Diamondbacks",
+      "inLatestWeeklyRoster": true
+    },
+    {
+      "playerUid": "pl_150b51492ee584b0ea9f",
+      "name": "Justin Courtney",
+      "sourceTeamId": "toros",
+      "listedPosition": "P",
+      "type": "P",
+      "provenance": {
+        "registry": "PLAYBALL_RD_2026_12_14",
+        "sourceRow": 480,
+        "ratings": "Atributos oficiales calibrados (Actualización PlayBall RD 14 Dic 2026)",
+        "nationality": "Estados Unidos"
+      },
+      "legacyRatings": {
+        "age": 30,
+        "nationality": "Importado",
+        "hand": "D",
+        "role": "SP",
+        "velRating": 90,
+        "controlRating": 72,
+        "movementRating": 77,
+        "staminaRating": 78,
+        "mlbRisk": false
+      },
+      "approvedDecisions": [],
+      "careerRatings": null,
+      "effectiveRatings": null,
+      "bateo": "D",
+      "lanzamiento": "D",
+      "posicionesSecundarias": [],
+      "esImportado": true,
+      "nacionalidad": "Estados Unidos",
+      "tipoContrato": "Importado",
+      "nivelSistemaMLB": "Independiente",
+      "parentOrg": "LMB",
+      "inLatestWeeklyRoster": true
     }
   ],
   "registryWarnings": [],
   "sourceOriginalSha256": "feab75bc793986a47354bebce844dd96035fe3f255f6476cd191d348578c88d2",
-  "generatedCatalogSha256": "1071a2e7e10ee0a7a1fb05a65682f21f9766dd2676b9824d1f320f26f1daac4c"
+  "generatedCatalogSha256": "1d829d78964a7588aa16e35c776a275c21a316a9804062b65de6dda22a757ecd"
 }
