@@ -428,6 +428,14 @@ function resolveMissedInfielder(event){
   return c.careerGroundFielder?.position??({LEFT:'3B',CENTER:'SS',RIGHT:'2B'}[c.sector]??'SS');
 }
 
+function resolveErrorType(event,onGround){
+  const detail=event.contact?.errorDetail;
+  if(detail==='THROWING_ERROR'||detail==='GROUND_BOBBLE'||detail==='DROPPED_FLY')return detail;
+  const seq=Number.isFinite(event.sequence)?Math.abs(event.sequence):1;
+  if(!onGround)return seq%4===0?'THROWING_ERROR':'DROPPED_FLY';
+  return seq%2===0?'THROWING_ERROR':'GROUND_BOBBLE';
+}
+
 function resolveBattedPoints(event,primaryRole){
   const c=event.contact??{};
   const outcome=event.outcome;
@@ -459,11 +467,36 @@ function resolveBattedPoints(event,primaryRole){
   }
 
   if(outcome==='FIELDING_ERROR'){
+    const errorType=resolveErrorType(event,onGround);
     const spot=DEFENDER_HOME[primaryRole]??DEFENDER_HOME.SS;
-    const landingPt={x:clamp(spot.x+jitter,120,680),y:clamp(spot.y+10,120,540)};
-    const awayDir=lerpPt(BASE_POINTS.home,landingPt,1.22);
-    const pickupPt={x:clamp(awayDir.x,90,710),y:clamp(awayDir.y,90,555)};
-    return {landingPt,pickupPt,hasBounce:true};
+    const landingPt={x:clamp(spot.x+jitter,120,680),y:clamp(spot.y,115,540)};
+    if(errorType==='THROWING_ERROR'){
+      // Clean field directly at the defender; error happens on the wild throw
+      return {landingPt,pickupPt:{...landingPt},hasBounce:false,errorType};
+    }
+    const dirX=landingPt.x-BASE_POINTS.home.x;
+    const dirY=landingPt.y-BASE_POINTS.home.y;
+    const len=Math.hypot(dirX,dirY)||1;
+    const nx=dirX/len,ny=dirY/len;
+    const perpX=-ny,perpY=nx;
+    const sideSign=alt===0?1:-1;
+    if(errorType==='DROPPED_FLY'){
+      // Ball pops straight out of the glove: short drop 16-24 px beside the fielder
+      const dropDist=18+(Math.abs(seq)%7);
+      const pickupPt={
+        x:clamp(landingPt.x+perpX*dropDist*sideSign+nx*6,95,705),
+        y:clamp(landingPt.y+perpY*dropDist*sideSign+ny*6,95,550)
+      };
+      return {landingPt,pickupPt,hasBounce:true,errorType};
+    }
+    // GROUND_BOBBLE: hits the glove at landingPt and deflects 28-42 px behind/aside
+    const deflDist=28+(Math.abs(seq)%15);
+    const latDist=sideSign*(12+(Math.abs(seq)%9));
+    const pickupPt={
+      x:clamp(landingPt.x+nx*deflDist+perpX*latDist,90,710),
+      y:clamp(landingPt.y+ny*deflDist+perpY*latDist,90,555)
+    };
+    return {landingPt,pickupPt,hasBounce:true,errorType};
   }
 
   if(isInfieldHit){
@@ -582,8 +615,52 @@ function resolvePrimaryFielder(event,following){
   return c.careerOutfieldFielder?.position??fromNotation??({LEFT:'LF',CENTER:'CF',RIGHT:'RF'}[c.sector]??'CF');
 }
 
-function buildFieldingThrows(event,following,pickupPt,primaryRole,pickupEnd){
+function buildFieldingThrows(event,following,pickupPt,primaryRole,pickupEnd,errorType=null){
   const throws=[];
+  if(event.outcome==='FIELDING_ERROR'){
+    const tStart=pickupEnd+0.03;
+    if(errorType==='THROWING_ERROR'){
+      const throwTo2B=primaryRole==='1B';
+      throws.push({
+        from:pickupPt,
+        to:throwTo2B?{x:445,y:248}:{x:586,y:446},
+        targetBase:throwTo2B?'second':'first',
+        startT:tStart,
+        endT:Math.min(0.92,tStart+0.24),
+        isOutThrow:false,
+        isRelay:false,
+        isWildThrow:true,
+        wildMissedBase:throwTo2B?'second':'first',
+        wildArchHigh:true
+      });
+      return throws;
+    }
+    if(errorType==='GROUND_BOBBLE'){
+      throws.push({
+        from:pickupPt,
+        to:{...BASE_POINTS.first},
+        targetBase:'first',
+        startT:tStart,
+        endT:Math.min(0.94,tStart+0.20),
+        isOutThrow:false,
+        isRelay:true,
+        isLateErrorThrow:true
+      });
+      return throws;
+    }
+    if(errorType==='DROPPED_FLY'){
+      throws.push({
+        from:pickupPt,
+        to:{...BASE_POINTS.second},
+        targetBase:'second',
+        startT:tStart,
+        endT:Math.min(0.95,tStart+0.20),
+        isOutThrow:false,
+        isRelay:true
+      });
+      return throws;
+    }
+  }
   const defense=following.find(ev=>ev.type==='DEFENSIVE_PLAY');
   const notation=defense?.notation?.match(/([1-9](?:-[1-9])+)/)?.[1];
   const tStart=pickupEnd+0.04;
@@ -675,7 +752,7 @@ function buildFieldingThrows(event,following,pickupPt,primaryRole,pickupEnd){
   return throws;
 }
 
-function buildFielderMoves(event,primaryRole,landingPt,pickupPt,hasBounce,throws,pitchEnd,landingT,pickupT,formationHomes=DEFENDER_HOME){
+function buildFielderMoves(event,primaryRole,landingPt,pickupPt,hasBounce,throws,pitchEnd,landingT,pickupT,formationHomes=DEFENDER_HOME,errorType=null){
   const moves={};
   const caught=CAUGHT_IN_AIR.has(event.outcome);
   const isError=event.outcome==='FIELDING_ERROR';
@@ -685,12 +762,38 @@ function buildFielderMoves(event,primaryRole,landingPt,pickupPt,hasBounce,throws
   const onGround=event.contact?.trajectory==='GROUND';
 
   if(!homeRun){
-    moves[primaryRole]={
-      from:{...(formationHomes[primaryRole]??DEFENDER_HOME[primaryRole])},
-      to:pickupPt,
-      startT:hasBounce?pitchEnd+0.06:pitchEnd+0.03,
-      endT:hasBounce?pickupT:landingT
-    };
+    const homePos={...(formationHomes[primaryRole]??DEFENDER_HOME[primaryRole])};
+    if(isError&&(errorType==='GROUND_BOBBLE'||errorType==='DROPPED_FLY')){
+      // Two-stage move: arrive at landingPt BEFORE landingT, then chase deflected pickupPt
+      const seg1Start=pitchEnd+0.02;
+      const seg1End=Math.max(seg1Start+0.06,landingT-0.02);
+      const seg2Start=landingT+0.06;
+      const seg2End=Math.max(seg2Start+0.08,pickupT);
+      moves[primaryRole]={
+        from:homePos,
+        to:pickupPt,
+        startT:seg1Start,
+        endT:seg2End,
+        segments:[
+          {from:homePos,to:landingPt,startT:seg1Start,endT:seg1End},
+          {from:landingPt,to:pickupPt,startT:seg2Start,endT:seg2End}
+        ]
+      };
+    }else if(isError&&errorType==='THROWING_ERROR'){
+      moves[primaryRole]={
+        from:homePos,
+        to:landingPt,
+        startT:pitchEnd+0.02,
+        endT:Math.max(pitchEnd+0.08,landingT-0.02)
+      };
+    }else{
+      moves[primaryRole]={
+        from:homePos,
+        to:pickupPt,
+        startT:hasBounce?pitchEnd+0.06:pitchEnd+0.03,
+        endT:hasBounce?pickupT:landingT
+      };
+    }
   }else{
     const ofRole={LEFT:'LF',CENTER:'CF',RIGHT:'RF'}[event.contact?.sector]??'CF';
     moves[ofRole]={
@@ -718,8 +821,25 @@ function buildFielderMoves(event,primaryRole,landingPt,pickupPt,hasBounce,throws
   }
 
   // Backup / base coverage
+  const wildThrow=throws.find(t=>t.isWildThrow);
+  if(wildThrow){
+    const cover=primaryRole==='1B'?'2B':'1B';
+    const baseKey=wildThrow.wildMissedBase==='second'?'second':'first';
+    const coverHome={...(formationHomes[cover]??DEFENDER_HOME[cover])};
+    const basePt={...BASE_POINTS[baseKey]};
+    moves[cover]??={
+      from:coverHome,
+      to:wildThrow.to,
+      startT:pitchEnd+0.04,
+      endT:Math.min(0.98,wildThrow.endT+0.08),
+      segments:[
+        {from:coverHome,to:basePt,startT:pitchEnd+0.04,endT:wildThrow.startT+0.02},
+        {from:basePt,to:wildThrow.to,startT:wildThrow.endT-0.04,endT:Math.min(0.98,wildThrow.endT+0.08)}
+      ]
+    };
+  }
   const throwTargets=new Set(throws.filter(t=>!t.isRelay).map(t=>t.targetBase).filter(Boolean));
-  if(throwTargets.has('first')||isInfieldHit){
+  if(throwTargets.has('first')||isInfieldHit||(isError&&errorType==='GROUND_BOBBLE')){
     const cover=primaryRole==='1B'?'P':'1B';
     moves[cover]??={from:{...(formationHomes[cover]??DEFENDER_HOME[cover])},to:{...BASE_POINTS.first},startT:pitchEnd+0.05,endT:landingT+0.08};
   }
@@ -977,7 +1097,12 @@ function resolveCallout(kind,decisive,following){
     if(o==='SINGLE')return {text:'HIT',tone:'green'};
     if(o==='DOUBLE_PLAY'||o==='LINE_DOUBLE_PLAY')return {text:'DOBLE PLAY',tone:'red'};
     if(o==='TRIPLE_PLAY')return {text:'TRIPLE PLAY',tone:'red'};
-    if(o==='FIELDING_ERROR')return {text:'ERROR',tone:'amber'};
+    if(o==='FIELDING_ERROR'){
+      const errType=resolveErrorType(decisive,decisive.contact?.trajectory==='GROUND');
+      if(errType==='THROWING_ERROR')return {text:'ERROR DE TIRO',tone:'amber'};
+      if(errType==='DROPPED_FLY')return {text:'ERROR · SE LE CAYÓ',tone:'amber'};
+      return {text:'ERROR DE FILDEO',tone:'amber'};
+    }
     if(o==='SAC_FLY')return {text:'SAC FLY',tone:'cyan'};
     if(o==='SAC_BUNT')return {text:'TOQUE SAC.',tone:'cyan'};
     if(o==='FIELDERS_CHOICE')return {text:'JUGADA SEL.',tone:'amber'};
@@ -1081,7 +1206,7 @@ export function buildRadarAnimationScript(beforeSnapshot,afterMatch,nameFn,optio
   if(decisive.type==='BALL_IN_PLAY'){
     const c=decisive.contact??{};
     const primaryRole=resolvePrimaryFielder(decisive,following);
-    const {landingPt,pickupPt,hasBounce}=resolveBattedPoints(decisive,primaryRole);
+    const {landingPt,pickupPt,hasBounce,errorType=null}=resolveBattedPoints(decisive,primaryRole);
     const homeRun=decisive.outcome==='HOME_RUN';
     const caught=CAUGHT_IN_AIR.has(decisive.outcome);
     const isHit=HIT_OUTCOMES.has(decisive.outcome);
@@ -1089,16 +1214,20 @@ export function buildRadarAnimationScript(beforeSnapshot,afterMatch,nameFn,optio
     const onGround=c.trajectory==='GROUND'||['GROUND_OUT','DOUBLE_PLAY','TRIPLE_PLAY','FIELDERS_CHOICE','SAC_BUNT'].includes(decisive.outcome);
     const shape=onGround?'GROUND':c.trajectory==='LINE'||decisive.outcome==='LINE_OUT'||decisive.outcome==='LINE_DOUBLE_PLAY'?'LINE':c.trajectory==='POPUP'||decisive.outcome==='INFIELD_FLY'?'POPUP':'FLY';
     const pitchEnd=hasBounce?0.20:0.22;
-    const landingT=hasBounce?(shape==='FLY'||shape==='POPUP'?0.52:0.48):(shape==='FLY'||shape==='POPUP'?0.64:0.6);
-    const pickupT=hasBounce?(decisive.outcome==='TRIPLE'?0.76:decisive.outcome==='DOUBLE'?0.72:0.68):landingT;
-    const throws=buildFieldingThrows(decisive,following,pickupPt,primaryRole,pickupT);
-    const fielderMoves=buildFielderMoves(decisive,primaryRole,landingPt,pickupPt,hasBounce,throws,pitchEnd,landingT,pickupT,formationHomes);
+    const isErr=decisive.outcome==='FIELDING_ERROR';
+    const landingT=isErr?(errorType==='THROWING_ERROR'?0.52:0.50):(hasBounce?(shape==='FLY'||shape==='POPUP'?0.52:0.48):(shape==='FLY'||shape==='POPUP'?0.64:0.6));
+    const pickupT=isErr?(errorType==='THROWING_ERROR'?0.54:0.72):(hasBounce?(decisive.outcome==='TRIPLE'?0.76:decisive.outcome==='DOUBLE'?0.72:0.68):landingT);
+    const throws=buildFieldingThrows(decisive,following,pickupPt,primaryRole,pickupT,errorType);
+    const fielderMoves=buildFielderMoves(decisive,primaryRole,landingPt,pickupPt,hasBounce,throws,pitchEnd,landingT,pickupT,formationHomes,errorType);
     const runnerPaths=buildBattedRunnerPaths(decisive,following,basesBefore,afterMatch,halfChanged,align.batter,battingLineup,nameFn,pitchEnd,landingT);
     const isMulti=homeRun||['DOUBLE','TRIPLE','DOUBLE_PLAY','TRIPLE_PLAY','LINE_DOUBLE_PLAY'].includes(decisive.outcome);
     const baseCallout=resolveCallout('BATTED',decisive,following);
     const calloutObj=isWalkOff
       ?(homeRun?{text:'¡WALK-OFF JONRÓN! ¡SE ACABÓ!',tone:'gold'}:{text:'¡WALK-OFF! ¡DEJADOS EN EL TERRENO!',tone:'gold'})
       :baseCallout;
+    const wildThrow=throws.find(t=>t.isWildThrow);
+    const calloutAnchor=errorType==='THROWING_ERROR'&&wildThrow?wildThrow.to:landingPt;
+    const calloutShowT=errorType==='THROWING_ERROR'&&wildThrow?wildThrow.endT-0.06:landingT;
     return {
       kind:'BATTED',
       baseDurationMs:isWalkOff?(homeRun?2850:2400):gameFinished?2050:(homeRun?2100:isMulti?2000:1850),
@@ -1116,14 +1245,15 @@ export function buildRadarAnimationScript(beforeSnapshot,afterMatch,nameFn,optio
         maxHeight:shape==='GROUND'?0:shape==='LINE'?12:shape==='POPUP'?95:homeRun?175:135,
         caught,
         homeRun,
-        isError:decisive.outcome==='FIELDING_ERROR',
+        isError:isErr,
+        errorType,
         bunt:!!c.bunt,
         primaryRole
       },
       fielderMoves,
       throws,
       runnerPaths,
-      callout:{...calloutObj,anchor:landingPt,showAtT:landingT},
+      callout:{...calloutObj,anchor:calloutAnchor,showAtT:calloutShowT},
       halfChanged,
       gameFinished,
       isWalkOff,
@@ -1367,6 +1497,21 @@ export function evaluateRadarFrame(script,rawT){
   let defenders=script.defenders.map(def=>{
     const move=script.fielderMoves?.[def.role];
     if(!move||t<move.startT)return {...def,x:def.homePos.x,y:def.homePos.y,active:false};
+    if(Array.isArray(move.segments)&&move.segments.length){
+      let segPos=move.segments[0].from;
+      let segActive=false;
+      for(const seg of move.segments){
+        if(t<seg.startT)break;
+        if(t<=seg.endT){
+          const u=easeOutCubic((t-seg.startT)/Math.max(0.001,seg.endT-seg.startT));
+          segPos=lerpPt(seg.from,seg.to,u);
+          segActive=true;
+          break;
+        }
+        segPos=seg.to;
+      }
+      return {...def,x:segPos.x,y:segPos.y,active:segActive||t<=move.endT};
+    }
     const u=easeOutCubic((t-move.startT)/Math.max(0.001,move.endT-move.startT));
     const pos=lerpPt(move.from,move.to,u);
     return {...def,x:pos.x,y:pos.y,active:true};
@@ -1442,7 +1587,7 @@ export function evaluateRadarFrame(script,rawT){
   }
 
   // Ball & Trails
-  let ball={visible:false,x:400,y:414,z:0,scale:1,shadowAlpha:0,mode:'none',trail:[],isRelay:false};
+  let ball={visible:false,x:400,y:414,z:0,scale:1,shadowAlpha:0,mode:'none',trail:[],isRelay:false,isWildThrow:false};
   const activeThrow=script.throws?.find(th=>t>=th.startT&&t<=th.endT+0.08);
 
   if(!script.pitch.skipPitch&&t<pitchEnd){
@@ -1455,7 +1600,7 @@ export function evaluateRadarFrame(script,rawT){
       trail.push({...quadPoint(p0,p1,p2,st),z:0});
     }
     const cur=trail.at(-1);
-    ball={visible:true,x:cur.x,y:cur.y,z:0,scale:0.95,shadowAlpha:0.25,mode:'pitch',trail,isRelay:false};
+    ball={visible:true,x:cur.x,y:cur.y,z:0,scale:0.95,shadowAlpha:0.25,mode:'pitch',trail,isRelay:false,isWildThrow:false};
   }else if(script.batted&&t>=pitchEnd&&(t<=flightEnd||(!script.batted.hasBounce&&!activeThrow&&t<=flightEnd+0.12))){
     const u=clamp((t-pitchEnd)/Math.max(0.001,flightEnd-pitchEnd),0,1);
     const {from,target,shape,maxHeight}=script.batted;
@@ -1478,34 +1623,53 @@ export function evaluateRadarFrame(script,rawT){
       shadowAlpha:cur.z>6?clamp(0.42-(cur.z/350),0.14,0.42):0.25,
       mode:shape==='GROUND'?'ground':shape==='LINE'?'line':'fly',
       trail,
-      isRelay:false
+      isRelay:false,
+      isWildThrow:false
     };
   }else if(script.batted?.hasBounce&&t>flightEnd&&t<=pickupEnd){
     const u=clamp((t-flightEnd)/Math.max(0.001,pickupEnd-flightEnd),0,1);
     const from=script.batted.target;
     const to=script.batted.pickupTarget??from;
-    const bounceH=script.batted.shape==='GROUND'?3:10;
+    const isBobbleErr=Boolean(script.batted.isError&&(script.batted.errorType==='GROUND_BOBBLE'||script.batted.errorType==='DROPPED_FLY'));
+    const isDroppedFly=script.batted.errorType==='DROPPED_FLY';
+    const bounceH=isDroppedFly?18:(script.batted.shape==='GROUND'?3:10);
     const trail=[];
     for(let i=7;i>=0;i--){
       const su=clamp(u-i*0.06,0,1);
       const pos=lerpPt(from,to,easeOutCubic(su));
-      const z=Math.abs(Math.sin(su*Math.PI*2))*bounceH*(1-su);
+      const z=isDroppedFly
+        ?Math.max(0,bounceH*(1-su)*(1-su)+Math.abs(Math.sin(su*Math.PI*2))*5*(1-su))
+        :Math.abs(Math.sin(su*Math.PI*2))*bounceH*(1-su);
       trail.push({...pos,z});
     }
     const cur=trail.at(-1);
-    ball={visible:true,x:cur.x,y:cur.y,z:cur.z,scale:1+(cur.z/175)*0.5,shadowAlpha:0.28,mode:'bounce',trail,isRelay:false};
+    ball={
+      visible:true,
+      x:cur.x,
+      y:cur.y,
+      z:cur.z,
+      scale:1+(cur.z/175)*0.5,
+      shadowAlpha:0.28,
+      mode:isBobbleErr?'bobble':'bounce',
+      trail,
+      isRelay:false,
+      isWildThrow:false
+    };
   }else if(activeThrow){
     const u=clamp((t-activeThrow.startT)/Math.max(0.001,activeThrow.endT-activeThrow.startT),0,1);
+    const isWild=Boolean(activeThrow.isWildThrow);
     const trail=[];
     for(let i=5;i>=0;i--){
       const su=clamp(u-i*0.07,0,1);
-      trail.push({...lerpPt(activeThrow.from,activeThrow.to,su),z:0});
+      const pos=lerpPt(activeThrow.from,activeThrow.to,su);
+      const z=isWild&&activeThrow.wildArchHigh?Math.sin(su*Math.PI)*22:0;
+      trail.push({...pos,z});
     }
     const cur=trail.at(-1);
-    ball={visible:true,x:cur.x,y:cur.y,z:0,scale:1,shadowAlpha:0.25,mode:'throw',trail,isRelay:!!activeThrow.isRelay};
+    ball={visible:true,x:cur.x,y:cur.y,z:cur.z,scale:1+(cur.z/175)*0.45,shadowAlpha:0.25,mode:'throw',trail,isRelay:!!activeThrow.isRelay,isWildThrow:isWild};
   }else if(script.batted&&t>flightEnd){
     const endPos=script.throws?.length?script.throws.at(-1).to:(script.batted.pickupTarget??script.batted.target);
-    ball={visible:!script.batted.homeRun,x:endPos.x,y:endPos.y,z:0,scale:1,shadowAlpha:0.25,mode:'rest',trail:[],isRelay:false};
+    ball={visible:!script.batted.homeRun,x:endPos.x,y:endPos.y,z:0,scale:1,shadowAlpha:0.25,mode:'rest',trail:[],isRelay:false,isWildThrow:false};
   }
 
   // Effects
@@ -1513,8 +1677,15 @@ export function evaluateRadarFrame(script,rawT){
     ?{x:BASE_POINTS.home.x,y:BASE_POINTS.home.y,progress:(t-pitchEnd)/0.12}:null;
   const catchRing=script.batted?.caught&&t>=flightEnd&&t<=flightEnd+0.18
     ?{x:script.batted.target.x,y:script.batted.target.y,progress:(t-flightEnd)/0.18}:null;
-  const bounceRing=script.batted?.hasBounce&&t>=flightEnd&&t<=flightEnd+0.20
-    ?{x:script.batted.target.x,y:script.batted.target.y,progress:(t-flightEnd)/0.20,isError:!!script.batted.isError}:null;
+  const wildThrowFx=script.throws?.find(th=>th.isWildThrow);
+  let bounceRing=null;
+  if(script.batted?.isError&&script.batted.errorType==='THROWING_ERROR'&&wildThrowFx&&t>=wildThrowFx.endT-0.06&&t<=wildThrowFx.endT+0.18){
+    const baseKey=wildThrowFx.wildMissedBase==='second'?'second':'first';
+    const mp=BASE_POINTS[baseKey]??wildThrowFx.to;
+    bounceRing={x:mp.x,y:mp.y,progress:clamp((t-(wildThrowFx.endT-0.06))/0.24,0,1),isError:true};
+  }else if(script.batted?.hasBounce&&t>=flightEnd&&t<=flightEnd+0.20){
+    bounceRing={x:script.batted.target.x,y:script.batted.target.y,progress:(t-flightEnd)/0.20,isError:!!script.batted.isError};
+  }
   const hrBurst=script.batted?.homeRun&&t>=flightEnd
     ?{x:script.batted.target.x,y:script.batted.target.y,progress:clamp((t-flightEnd)/0.34,0,1)}:null;
   const callout=script.callout&&t>=script.callout.showAtT
@@ -1983,13 +2154,17 @@ export function drawBallAndEffects(ctx,frame){
   if(ball.trail?.length>=2){
     ctx.save();
     ctx.lineCap='round';
-    if(ball.mode==='ground'||ball.mode==='bounce'){
+    if(ball.mode==='bobble'){
+      ctx.setLineDash([4,5]);
+      ctx.strokeStyle='rgba(251,146,60,0.92)';
+      ctx.lineWidth=2.8;
+    }else if(ball.mode==='ground'||ball.mode==='bounce'){
       ctx.setLineDash([4,6]);
       ctx.strokeStyle=ball.mode==='bounce'?'rgba(110,231,183,0.85)':'rgba(254,240,138,0.85)';
       ctx.lineWidth=2.5;
     }else if(ball.mode==='throw'){
-      ctx.strokeStyle=ball.isRelay?'rgba(125,211,252,0.55)':'rgba(56,189,248,0.92)';
-      ctx.lineWidth=ball.isRelay?2:3;
+      ctx.strokeStyle=ball.isWildThrow?'rgba(251,146,60,0.92)':ball.isRelay?'rgba(125,211,252,0.55)':'rgba(56,189,248,0.92)';
+      ctx.lineWidth=ball.isWildThrow?3.2:ball.isRelay?2:3;
     }else if(ball.mode==='pitch'){
       ctx.strokeStyle='rgba(224,242,254,0.75)';
       ctx.lineWidth=2.4;
@@ -2221,12 +2396,33 @@ export function applyLiveRadarSpeed(newSpeed){
   activeStartMs=now-progress*activeDurationMs;
 }
 
-export function mountLiveFieldRadar(root,liveGame){
+let lastRadarRoot=null;
+let lastRadarGame=null;
+let lastRadarScript=null;
+
+export function computeLiveRadarDurationMs(script,speed='normal',{isReplay=false}={}){
+  if(!script)return 0;
+  const effectiveSpeed=(isReplay&&speed==='instant')?'normal':speed;
+  if(effectiveSpeed==='instant')return 0;
+  const scale=RADAR_SPEEDS[effectiveSpeed]?.scale??1;
+  return Math.max(120,(script.baseDurationMs??0)*scale);
+}
+
+export function replayLastLiveFieldRadar(rootOverride=null,liveGameOverride=null){
+  const root=rootOverride??lastRadarRoot;
+  const liveGame=liveGameOverride??lastRadarGame;
+  const script=lastRadarScript??liveGame?.lastAnimation??null;
+  if(!root||!liveGame||!script)return false;
+  liveGame.pendingAnimation=script;
+  return mountLiveFieldRadar(root,liveGame,{isReplay:true});
+}
+
+export function mountLiveFieldRadar(root,liveGame,{isReplay=false}={}){
   cancelLiveFieldRadar();
   const canvas=root?.querySelector?.('#live-radar-canvas');
-  if(!canvas)return;
+  if(!canvas)return false;
   const ctx=canvas.getContext?.('2d');
-  if(!ctx)return;
+  if(!ctx)return false;
 
   const dpr=Math.min(globalThis.window?.devicePixelRatio||1,2);
   canvas.width=RADAR_WIDTH*dpr;
@@ -2235,21 +2431,29 @@ export function mountLiveFieldRadar(root,liveGame){
 
   const settled=JSON.parse(canvas.dataset.radar||'{}');
   const script=liveGame?.pendingAnimation??null;
+  lastRadarRoot=root;
+  lastRadarGame=liveGame;
+  if(script){
+    lastRadarScript=script;
+    if(liveGame)liveGame.lastAnimation=script;
+  }
   if(liveGame)liveGame.pendingAnimation=null;
   const speed=liveGame?.speed??'normal';
+  const effectiveSpeed=(isReplay&&speed==='instant')?'normal':speed;
+  const durationMs=computeLiveRadarDurationMs(script,speed,{isReplay});
 
   activeCtx=ctx;
   activeSettled=settled;
 
-  if(!script||speed==='instant'||typeof globalThis.requestAnimationFrame!=='function'){
+  if(!script||durationMs<=0||typeof globalThis.requestAnimationFrame!=='function'){
     activeScript=null;
     renderSettledFrame(ctx,settled);
-    return;
+    return false;
   }
 
   activeScript=script;
-  const scale=RADAR_SPEEDS[speed]?.scale??1;
-  activeDurationMs=Math.max(120,script.baseDurationMs*scale);
+  const scale=RADAR_SPEEDS[effectiveSpeed]?.scale??1;
+  activeDurationMs=durationMs;
   activeStartMs=globalThis.performance?.now?.()??Date.now();
 
   const step=now=>{
@@ -2286,4 +2490,5 @@ export function mountLiveFieldRadar(root,liveGame){
     }
   };
   activeRafId=globalThis.requestAnimationFrame(step);
+  return true;
 }

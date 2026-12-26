@@ -4,6 +4,7 @@ import {readFileSync} from 'node:fs';
 import {makeScoutingMatch} from '../js/engine/scouting-match.js';
 import {applyMatchAction,validateMatch,activeBatter,battingSide,fieldingSide} from '../js/engine/match-engine.js';
 import {MANAGER_AI_MODEL_B2514,adviseManagerB2514,managerProposalsB2514,managerAIEnabledB2514} from '../js/engine/manager-ai-b2514.js';
+import {canRemoveStartingDHB2517} from '../js/engine/advanced-substitutions-b2517.js';
 import {autoStepB2510,makeAutoSessionB2510,advanceAutoBatchB2510} from '../js/engine/auto-simulation-b2510.js';
 import {eligibleBenchForRoleB2513,availableBenchB2513} from '../js/engine/substitutions-b2513.js';
 import {renderLabScreen,handleLabAction} from '../js/ui/lab-screen.js';
@@ -14,6 +15,17 @@ const create=(home='licey',away='aguilas')=>makeScoutingMatch({matchId:`lab-b251
 const start=()=>applyMatchAction(create(),{type:'START_MATCH'});
 const toggle=(s,side,enabled=true)=>applyMatchAction(s,{type:'SET_MANAGER_AI_B2514',side,enabled});
 const HBP=s=>applyMatchAction(s,{type:'RESOLVE_PITCH',outcome:'HBP'});
+const advancePastStartingDH=s=>{
+  let cur=s;
+  for(let i=0;i<9;i++){
+    const side=battingSide(cur),bat=activeBatter(cur);
+    const role=cur.scouting.defensiveAlignments[side].playerRoles[bat.playerUid];
+    if(!(role==='DH'&&cur.scouting?.advancedSubB2517?.dh?.[side]?.active===true&&
+      bat.playerUid===cur.scouting.advancedSubB2517.dh[side].starterUid&&!canRemoveStartingDHB2517(cur,side)))break;
+    cur=HBP(cur);
+  }
+  return cur;
+};
 const bestPH=(s,side='away')=>{
  const role=s.scouting.defensiveAlignments[side].playerRoles[activeBatter(s).playerUid];
  return eligibleBenchForRoleB2513(s,side,role)[0];
@@ -47,7 +59,7 @@ test('guardados de B2513 sin módulo B2514 conservan las sustituciones y simulac
  assert.throws(()=>toggle(s,'away'),/no tiene la dirección/);
 });
 test('recomendación de PH usa atributos de bateo parciales y no OVR; IA solo actúa si habilitada',()=>{
- let s=start();s=HBP(HBP(HBP(s))); // el tercer bateador original es DH y debe completar su primera PAassert.equal(s.bases.second!==null,true);
+ let s=advancePastStartingDH(HBP(HBP(HBP(start())))); // avanzar hasta un bateador elegible para PH (no DH inicial protegido)
  const side=battingSide(s),batter=activeBatter(s).playerUid,uid=bestPH(s);assert(uid);
  const bench=s.scouting.batters[uid];for(const key of ['contacto','disciplina','evitar_ponches'])bench[key]=99;
  for(const key of ['contacto','disciplina','evitar_ponches'])s.scouting.batters[batter][key]=5;
@@ -118,7 +130,7 @@ test('partido completo con IA activada preserva integridad de carreras y anotaci
  assert.equal(s.scouting.managerAIB2514.enabled.home,true);assert.equal(s.scouting.managerAIB2514.enabled.away,true);
 });
 test('aceptar un consejo manual no se registra falsamente como sustitución automática',async()=>{
- let s=HBP(HBP(HBP(start()))); // evitar sustituir el DH titular antes de su primer turno
+ let s=advancePastStartingDH(HBP(HBP(HBP(start())))); // evitar sustituir el DH titular antes de su primer turno
  const side=battingSide(s),batter=activeBatter(s).playerUid,uid=bestPH(s);assert(uid);
  for(const key of ['contacto','disciplina','evitar_ponches']){
   s.scouting.batters[uid][key]=99;s.scouting.batters[batter][key]=5;

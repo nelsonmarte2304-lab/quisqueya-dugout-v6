@@ -13,6 +13,7 @@ import {DEMO_PITCH_TYPES} from '../engine/pitch-model.js';
 import {CAREER_BUNT_CALLS,canCallCareerBunt,canCallHitAndRun,canIssueCareerIntentionalWalk,
   canVisitCareerPitcher,careerMoundVisitStatus,validCareerGameTactics} from '../engine/career-game-tactics.js';
 import {autoStepB2510} from '../engine/auto-simulation-b2510.js';
+import {detectReviewablePlay,REPLAY_INITIAL_CHALLENGES,resolveReplayChallenge} from '../engine/replay-challenge.js';
 import {buildBoxScore} from '../scoring/box-score.js';
 import {FIELD_ROLES} from '../engine/defensive-alignment.js';
 import {battingLineupForDate,canBatAtPosition,editBattingLineup,lineupIsValid} from './batting-lineups.js';
@@ -102,9 +103,16 @@ function prepareTeam(career,teamUid,fixture,reviewByUid,alreadyPlayed){
   const club=plan.teams[teamUid];
   const unavailable=club.candidatePlayerUids.filter(uid=>alreadyPlayed.has(uid));
   if(unavailable.length){
-    const week=rosterForRound(club,fixture,plan).weeklyRosterUids;
-    for(const playerUid of unavailable.filter(uid=>week.includes(uid))){
-      plan=editDatedRoster(plan,plan.universe.rosterCalendar,date,{list:'weekly',playerUid,included:false},{bypassWeeklyLock:true});
+    if(usesReentryRoster(fixture)){
+      const daily=rosterForRound(club,fixture,plan).dailyRosterUids;
+      for(const playerUid of unavailable.filter(uid=>daily.includes(uid))){
+        plan=editDatedRoster(plan,plan.universe.rosterCalendar,date,{list:'daily',playerUid,included:false},{bypassWeeklyLock:true});
+      }
+    }else{
+      const week=rosterForRound(club,fixture,plan).weeklyRosterUids;
+      for(const playerUid of unavailable.filter(uid=>week.includes(uid))){
+        plan=editDatedRoster(plan,plan.universe.rosterCalendar,date,{list:'weekly',playerUid,included:false},{bypassWeeklyLock:true});
+      }
     }
     const before=plan.teams[teamUid];
     plan={...plan,teams:{...plan.teams,[teamUid]:{...before,
@@ -405,7 +413,7 @@ export function createCareerGameSession(career,{fixture,clubs,resumeState=null})
       ...(careerDynamicRatings?{careerDynamicRatings}:{}),
       ...(fixture.doubleheader?{isDoubleheader:true}:{})
     }
-    :{...createMatch({matchId:id,...teams,regulationInnings:fixture.regulationInnings??9}),rngState:matchSeed(id),
+    :{...createMatch({matchId:id,...teams,regulationInnings:fixture.regulationInnings??9,automaticRunnerExtras:!usesReentryRoster(fixture)}),rngState:matchSeed(id),
     careerOffense:repertoire?repertoire.offense:official?OFFICIAL_ATTRIBUTE_MODEL:expanded?EXPANDED_ATTRIBUTE_MODEL:calibrated?CAREER_ATTRIBUTE_MODEL:CAREER_OFFENSE_MODEL,
     careerPitchingDecisions:CAREER_PITCHING_DECISIONS_B93,
     careerUserTeamUid:teamUid,
@@ -416,6 +424,7 @@ export function createCareerGameSession(career,{fixture,clubs,resumeState=null})
     ...(careerDynamicRatings?{careerDynamicRatings}:{}),
     ...(fixture.doubleheader?{isDoubleheader:true}:{}),
     absChallenges:{home:ABS_INITIAL_CHALLENGES,away:ABS_INITIAL_CHALLENGES},
+    replayChallenges:{home:REPLAY_INITIAL_CHALLENGES,away:REPLAY_INITIAL_CHALLENGES},
     defensiveFormation:{infield:'NORMAL',outfield:'NORMAL'},
     ...(careerMorale?{careerMorale}:{}),
     ...(careerTactics?{careerTactics}:{}),
@@ -558,6 +567,8 @@ export function createCareerGameSession(career,{fixture,clubs,resumeState=null})
         defensiveFormation:normalizeFormationSetup(state.defensiveFormation),
         defensiveFormations:VALID_DEFENSIVE_FORMATIONS.map(id=>DEFENSIVE_FORMATIONS[id]),
         absChallenges:{...(state.absChallenges??{home:ABS_INITIAL_CHALLENGES,away:ABS_INITIAL_CHALLENGES})},
+        replayChallenges:{...(state.replayChallenges??{home:REPLAY_INITIAL_CHALLENGES,away:REPLAY_INITIAL_CHALLENGES})},
+        pendingReplayReview:ownSide?detectReviewablePlay(state):null,
         steals:ownAtBat()?careerStealOptions(state).map(play=>play.destination):[],
         pitches:ownInField()?pitches():[],substitutions:ownSide?careerBenchOptions(state,bench,teamUid):[],
         visit:ownInField()&&canVisitCareerPitcher(state),hitAndRun:ownAtBat()&&canCallHitAndRun(state),
@@ -582,6 +593,17 @@ export function createCareerGameSession(career,{fixture,clubs,resumeState=null})
       }
       if(type==='bullpen-sit'&&ownSide){
         return warmupController.sitDown(value);
+      }
+      if(type==='replay-challenge'&&ownSide){
+        state=resolveReplayChallenge(state,ownSide);
+        return result;
+      }
+      if(type==='relief-injury'&&ownInField()){
+        if(state.status==='PRE_GAME')state=applyMatchAction(state,{type:'START_MATCH'});
+        state=changeCareerPitcher(state,bullpens,value,{injuryExemption:true});
+        warmupController?.onPitcherEntered(value);
+        syncWarmupEvents(beforeLen);
+        return state.status==='FINISHED'?this.advance('finish'):null;
       }
       if(type==='relief'&&ownInField()){
         const warmupOutcome=warmupController?.onPitcherEntered(value)??null;
@@ -686,7 +708,16 @@ export function createCareerGameSession(career,{fixture,clubs,resumeState=null})
   };
 }
 
+const STANDINGS_CACHE=new WeakMap();
+
 export function careerStandings(career,season=career.universe.seasonLabel){
+  const gamesRef=career?.universe?.games;
+  if(Array.isArray(gamesRef)){
+    let bySeason=STANDINGS_CACHE.get(gamesRef);
+    if(!bySeason){bySeason=new Map();STANDINGS_CACHE.set(gamesRef,bySeason);}
+    const cached=bySeason.get(season);
+    if(cached)return cached;
+  }
   const rows=new Map(Object.values(career.teams).map(({teamUid,name})=>[teamUid,{teamUid,name,wins:0,losses:0,pct:null}]));
   for(const {match,season:label} of career.universe.games){
     if(label!==season)continue;
@@ -697,7 +728,9 @@ export function careerStandings(career,season=career.universe.seasonLabel){
       row.pct=row.wins/(row.wins+row.losses);
     }
   }
-  return [...rows.values()].sort((a,b)=>(b.pct??-1)-(a.pct??-1)||a.name.localeCompare(b.name,'es'));
+  const sorted=[...rows.values()].sort((a,b)=>(b.pct??-1)-(a.pct??-1)||a.name.localeCompare(b.name,'es'));
+  if(Array.isArray(gamesRef))STANDINGS_CACHE.get(gamesRef)?.set(season,sorted);
+  return sorted;
 }
 
 export function careerGameIssues(career){
@@ -732,7 +765,7 @@ export function careerGameIssues(career){
           ||match.status!=='FINISHED'||match.scouting!==undefined||match.matchId!==careerMatchId({...scheduled,date})
           ||match.careerOffense!==expectedOffense
           ||!match.compactedBoxScore||typeof match.compactedBoxScore!=='object'
-          ||match.rules?.regulationInnings!==(scheduled.regulationInnings??9)||match.rules?.automaticRunnerExtras!==true
+          ||match.rules?.regulationInnings!==(scheduled.regulationInnings??9)||(match.rules?.automaticRunnerExtras!==!usesReentryRoster(scheduled)&&match.rules?.automaticRunnerExtras!==true)
           ||match.score?.[match.winner]<=match.score?.[match.winner==='home'?'away':'home'])throw Error();
       }else{
         if((!repertoire&&![OFFICIAL_ATTRIBUTE_GAME,EXPANDED_ATTRIBUTE_GAME,CAREER_ATTRIBUTE_GAME,model,previousOffenseModel,plannedBullpenModel,situationalBullpenModel,runsBullpenModel,fullRoundModel,previousModel,originalModel].includes(entry.model))||!scheduled||seen.has(key)
@@ -743,7 +776,7 @@ export function careerGameIssues(career){
           ||match.events.some(event=>['PITCH_RESOLVED','CONTACT_COMPLETED'].includes(event.type)
             &&(expectedOffense?event.model!==expectedOffense:([CAREER_OFFENSE_MODEL,CAREER_ATTRIBUTE_MODEL,EXPANDED_ATTRIBUTE_MODEL,OFFICIAL_ATTRIBUTE_MODEL].includes(event.model)||repertoirePilotForOffense(event.model))))
           ||(!repertoire&&match.events.some(event=>event.type==='PITCH_RESOLVED'&&isPilotPitchSource(event.pitch?.source)))
-          ||match.rules.regulationInnings!==(scheduled.regulationInnings??9)||match.rules.automaticRunnerExtras!==true
+          ||match.rules.regulationInnings!==(scheduled.regulationInnings??9)||(match.rules.automaticRunnerExtras!==!usesReentryRoster(scheduled)&&match.rules.automaticRunnerExtras!==true)
           ||final?.type!=='MATCH_FINISHED'||final.winner!==match.winner
           ||sides.some(side=>final.score?.[side]!==match.score[side])
           ||match.score?.[match.winner]<=match.score?.[match.winner==='home'?'away':'home']

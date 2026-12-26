@@ -115,7 +115,8 @@ test('B6.6.1 usa solo el roster diario elegido en la semifinal y conserva las pr
     career=editDatedRoster(career,[],date,{list:'daily',playerUid,included:false});
   }
   assert.equal(career.universe.rosterCalendar.length,50);
-  assert.ok(Object.hasOwn(career.teams[uid].rosterPlan.weekly,'round-robin:'+day.week));
+  assert.equal(Object.hasOwn(career.teams[uid].rosterPlan.weekly,'round-robin:'+day.week),false);
+  assert.ok(Object.hasOwn(career.teams[uid].rosterPlan.daily,date));
   assert.deepEqual(rosterPlanningIssues(career,catalog),[]);
   const played=playRoundRobinDay(career,date);
   const result=[...careerRoundRobin(played).results.values()].find(({match})=>Object.values(match.teams).some(t=>t.teamUid===uid));
@@ -157,8 +158,8 @@ test('B6.7 completa seis rondas con cupos y los refuerzos juegan únicamente con
   const picked=view.picks.find(p=>p.teamUid===uid&&career.players[p.playerUid].listedPosition==='P');
   const first=career.universe.rosterCalendar[0].date;
   assert.throws(()=>editDatedRoster(career,[],first,{list:'weekly',playerUid:picked.playerUid,included:true}),/franquicia/);
-  let prepared=completeCareerRosters(career,{date,reviewByUid:review}).career;
-  for(const list of ['weekly','daily'])prepared=editDatedRoster(prepared,[],date,{list,playerUid:picked.playerUid,included:true});
+  let prepared=editDatedRoster(career,[],date,{list:'daily',playerUid:picked.playerUid,included:true});
+  prepared=completeCareerRosters(prepared,{date,reviewByUid:review}).career;
   prepared=editStartingPitcher(prepared,date,picked.playerUid);
   prepared=editBattingLineup(prepared,date,{type:'fill'});
   const result=playRoundRobinDay(prepared,date,review);

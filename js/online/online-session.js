@@ -20,6 +20,7 @@ import {
   updatePreGamePaceVote
 } from './live-match-sync.js';
 import { appendInboxMessage, readInboxState } from '../league/inbox.js';
+import { compactCareerGames } from '../storage/save-manager.js';
 import { careerMatchId, careerSeasonResults, recordCareerGame } from '../league/career-games.js';
 import { updateOnlineRoomSlot } from './lobby-service.js';
 import {
@@ -166,7 +167,7 @@ export async function connectToOnlineRoomSession({
       member_user_ids: memberIds,
       season_label: onlineCareer.universe?.seasonLabel ?? '2026-2027',
       current_date_iso: dateIso,
-      career_snapshot: onlineCareer,
+      career_snapshot: compactCareerGames(onlineCareer),
       market_queue: marketQueue,
       chat_log: chatLog,
       updated_at: new Date().toISOString()
@@ -1140,36 +1141,46 @@ export async function connectToOnlineRoomSession({
     teamUid: myTeamUid()
   });
 
+  let visibilityHandler = null;
+  const runGuestSyncCheck = async () => {
+    if (globalThis.document?.hidden) return;
+    if (room.status === 'waiting' || (room.mode === 'career' && !onlineCareer)) {
+      await refreshRoomFromDb().catch(() => {});
+      if (room.mode === 'career' && room.status === 'in_progress' && !onlineCareer) {
+        const loaded = await loadCareerFromDb().catch(() => false);
+        if (loaded) onUpdate();
+      }
+      return;
+    }
+    if (room.mode === 'career' && room.status === 'in_progress' && onlineCareer && latestMatchSnapshots.size === 0) {
+      const res = await client.db.select('online_careers', {
+        room_code: `eq.${room.room_code}`,
+        select: 'updated_at,current_date_iso',
+        limit: 1
+      }).catch(() => null);
+      const row = res?.data?.[0];
+      if (row) {
+        const localDate = resolveCurrentCareerDate(onlineCareer);
+        const rowDate = row.current_date_iso || '';
+        if (rowDate > localDate || (rowDate === localDate && row.updated_at && row.updated_at !== lastCloudUpdatedAt)) {
+          const loaded = await loadCareerFromDb(rowDate).catch(() => false);
+          if (loaded) onUpdate();
+        }
+      }
+    }
+  };
+
   if (!isHost()) {
     channel.send('client_cmd', { userId: profile.user_id, action: 'request_sync', payload: {} });
     // Respaldo de sincronización para invitados por si pierden un paquete al cambiar de pestaña
-    tickInterval = setInterval(async () => {
-      if (room.status === 'waiting' || (room.mode === 'career' && !onlineCareer)) {
-        await refreshRoomFromDb().catch(() => {});
-        if (room.mode === 'career' && room.status === 'in_progress' && !onlineCareer) {
-          const loaded = await loadCareerFromDb().catch(() => false);
-          if (loaded) onUpdate();
-        }
-        return;
-      }
-      if (room.mode === 'career' && room.status === 'in_progress' && onlineCareer && latestMatchSnapshots.size === 0) {
-        const res = await client.db.select('online_careers', {
-          room_code: `eq.${room.room_code}`,
-          select: 'updated_at,current_date_iso',
-          limit: 1
-        }).catch(() => null);
-        const row = res?.data?.[0];
-        if (row) {
-          const localDate = resolveCurrentCareerDate(onlineCareer);
-          const rowDate = row.current_date_iso || '';
-          if (rowDate > localDate || (rowDate === localDate && row.updated_at && row.updated_at !== lastCloudUpdatedAt)) {
-            const loaded = await loadCareerFromDb(rowDate).catch(() => false);
-            if (loaded) onUpdate();
-          }
-        }
-      }
-    }, 4000);
+    tickInterval = setInterval(runGuestSyncCheck, 8000);
     tickInterval?.unref?.();
+    if (typeof globalThis.document?.addEventListener === 'function') {
+      visibilityHandler = () => {
+        if (!globalThis.document.hidden) void runGuestSyncCheck();
+      };
+      globalThis.document.addEventListener('visibilitychange', visibilityHandler);
+    }
   } else {
     // Reloj periódico del Host para Pitch Clock y Temporizador de Continuar
     tickInterval = setInterval(async () => {
@@ -1276,6 +1287,10 @@ export async function connectToOnlineRoomSession({
       patchPersistTimer = null;
       if (tickInterval) clearInterval(tickInterval);
       tickInterval = null;
+      if (visibilityHandler && typeof globalThis.document?.removeEventListener === 'function') {
+        globalThis.document.removeEventListener('visibilitychange', visibilityHandler);
+      }
+      visibilityHandler = null;
       channel.unsubscribe();
     }
   };

@@ -9,6 +9,7 @@ import {EXPANDED_ATTRIBUTE_MODEL} from '../engine/career-attributes-b107.js';
 import {CAREER_ATTRIBUTE_MODEL} from '../engine/career-attributes-b105.js';
 import {playerProfileLink} from './player-profile-screen.js';
 import {buildBoxScore} from '../scoring/box-score.js';
+import {computeMatchWinProbability,renderWinProbabilityChart} from '../scoring/win-probability.js';
 import {describeBattedPlay} from './career-live-play.js';
 import {describeLiveContact} from './career-live-commentary.js';
 import {careerStandings} from '../league/career-games.js';
@@ -204,6 +205,7 @@ export function renderCareerGame({fixture,preview,result,saving,canSave,technica
     ]),escape)}
     <p class="small" id="career-pitching-decisions"><strong>Ganador</strong> ${decisionName(winnerPitcherUid)} ·
       <strong>Perdedor</strong> ${decisionName(loserPitcherUid)}${savePitcherUid?` · <strong>Salvamento</strong> ${decisionName(savePitcherUid)}`:''}</p>
+    ${renderWinProbabilityChart(computeMatchWinProbability(result.match),teams.home.short??teams.home.name,teams.away.short??teams.away.name,escape)}
     ${pendingPressEvent?`<div class="postgame-press-banner" role="region" aria-label="Rueda de prensa post-partido pendiente">
       <div><strong>🎙️ ${escape(pendingPressEvent.triggerLabel)}</strong><p class="small" style="margin:2px 0 0">${escape(pendingPressEvent.reporter.name)} (${escape(pendingPressEvent.reporter.handle)}) espera tus declaraciones.</p></div>
       <button type="button" class="button primary" data-act="postgame-press-open" ${saving?'disabled':''}>Abrir Rueda de Prensa Post-Partido</button>

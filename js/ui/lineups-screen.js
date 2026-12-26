@@ -1,5 +1,6 @@
 import {careerStealStrategies} from '../engine/career-steal-strategy.js';
 import {getUnifiedLineup} from '../league/lineup-manager.js';
+import {careerSabermetrics} from '../league/career-sabermetrics.js';
 import {renderPlayerAvatar} from './player-avatar.js';
 import {teamLogo} from './team-logos.js';
 
@@ -27,6 +28,7 @@ export function renderLineupsScreen({career,rosterDate='',saving=false,readOnly=
   const teamUid=career.manager?.currentTeamUid;
   const team=career.teams?.[teamUid];
   const data=getUnifiedLineup(career,teamUid,rosterDate);
+  const saber=careerSabermetrics(career,career.universe?.seasonLabel,'regular');
   const slotByPos=new Map(data.slots.map(s=>[s.position,s]));
   const warnings=data.outOfPositionWarnings??[];
   const hasCritical=warnings.some(w=>w.severity==='CRITICAL');
@@ -79,6 +81,7 @@ export function renderLineupsScreen({career,rosterDate='',saving=false,readOnly=
                       <span class="tag">OVR ${p.ovr}</span>
                       <span class="role-badge role-${escape(p.role.color)}">${escape(p.role.shortLabel)}</span>
                       <span class="bt-pill">${escape(p.bt.label)}</span>
+                      ${(()=>{const adv=saber.batting?.[p.playerUid];if(!adv||adv.OPSPlus===null)return '';return `<span class="tag" title="OPS+ y Splits vs Derecho / Zurdo">OPS+ ${adv.OPSPlus}</span>`;})()}
                     </div>
                     <div class="energy-bar" title="Energía/Salud ${p.energyPct}%"><span class="energy-fill" style="width:${p.energyPct}%"></span></div>
                   </div>

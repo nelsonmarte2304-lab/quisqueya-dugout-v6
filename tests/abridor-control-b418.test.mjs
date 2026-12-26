@@ -22,17 +22,17 @@ const first='2026-10-20',second='2026-10-21';
 const include=(career,date,playerUid)=>['weekly','daily'].reduce((state,list)=>
   editDatedRoster(state,[],date,{list,playerUid,included:true}),career);
 
-test('B4.18 sugiere el mejor Control disponible y descarta carga alta, bajas y descanso corto',()=>{
+test('B4.18 sugiere el mejor abridor disponible según OVR/Control y descarta carga alta, bajas y descanso corto',()=>{
   let career=fresh();
   for(const date of [first,second])for(const playerUid of [albert,nico,koh])career=include(career,date,playerUid);
-  assert.deepEqual(suggestStartingPitcher(career,second),{name:'Nico Tellache',playerUid:nico,control:83,arrival:0});
-  const tooSoon=editStartingPitcher(career,first,nico);
-  assert.equal(suggestStartingPitcher(tooSoon,second).playerUid,albert);
-  const nextOpening=editStartingPitcher(career,second,nico);
-  assert.equal(suggestStartingPitcher(nextOpening,first).playerUid,albert);
-  const fatigued=editPitchingWorkload(career,first,nico,100);
-  assert.equal(suggestStartingPitcher(fatigued,second).playerUid,albert);
-  const injured=editInjuryPeriod(fatigued,albert,second,'2026-10-23');
+  assert.deepEqual(suggestStartingPitcher(career,second),{name:'Albert Abreu',playerUid:albert,control:77,arrival:0});
+  const tooSoon=editStartingPitcher(career,first,albert);
+  assert.equal(suggestStartingPitcher(tooSoon,second).playerUid,nico);
+  const nextOpening=editStartingPitcher(career,second,albert);
+  assert.equal(suggestStartingPitcher(nextOpening,first).playerUid,nico);
+  const fatigued=editPitchingWorkload(career,first,albert,100);
+  assert.equal(suggestStartingPitcher(fatigued,second).playerUid,nico);
+  const injured=editInjuryPeriod(fatigued,nico,second,'2026-10-23');
   assert.equal(suggestStartingPitcher(injured,second).control,null);
   assert.equal(suggestStartingPitcher(injured,second).playerUid,koh);
   assert.equal(suggestStartingPitcher(career,'2026-10-22'),null);
@@ -47,15 +47,15 @@ test('B4.18 sugiere el mejor Control disponible y descarta carga alta, bajas y d
 test('B4.18 aplica la mejora de Control desde el día siguiente a lograrla',()=>{
   const cutoff='2026-10-24',following='2026-10-25';
   let career=editTrainingFocus(fresh(),'pitching');
-  career=editInjuryPeriod(career,albert,first,cutoff);
+  career=editInjuryPeriod(career,albert,first,following);
   for(const date of [20,21,22,23,24].map(day=>'2026-10-'+day)){
     career=editTrainingDay(career,date,{field:'activity',value:'pitching'});
     career=editTrainingDay(career,date,{field:'intensity',value:'high'});
     career=editTrainingDay(career,date,{field:'completed',value:true});
   }
-  for(const date of [cutoff,following])for(const playerUid of [nico,albert])career=include(career,date,playerUid);
+  for(const date of [cutoff,following])career=include(career,date,nico);
   // El último entrenamiento eleva a Nico de 84 a 85 para el 25.
-  career=editPitchingWorkload(include(career,'2026-10-23',nico),'2026-10-23',nico,30);
+  career=editPitchingWorkload(include(career,'2026-10-23',nico),'2026-10-23',nico,15);
   assert.equal(suggestStartingPitcher(career,cutoff).playerUid,nico);
   assert.equal(suggestStartingPitcher(career,cutoff).control,84);
   assert.equal(suggestStartingPitcher(career,following).playerUid,nico);

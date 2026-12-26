@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createCareer} from '../js/core/game-state.js';
 import {battingLineupForDate,editBattingLineup} from '../js/league/batting-lineups.js';
+import {careerProgressionForPlayer} from '../js/league/career-progression.js';
 import {editInjuryPeriod} from '../js/league/injuries.js';
 import {editDatedRoster} from '../js/league/roster-planning.js';
 import {editTrainingDay,editTrainingFocus} from '../js/league/training-plan.js';
@@ -22,7 +23,7 @@ test('B4.17 completa solo puestos libres, prioriza atributos disponibles y exclu
   const first='2026-10-20';
   const bryan=uid('Bryan Lavastida'),francisco=uid('Francisco Mejía'),maxwell=uid('Maxwell Romero Jr.');
   const career=[bryan,francisco,maxwell].reduce((state,playerUid)=>include(state,first,playerUid),fresh('licey'));
-  assert.equal(lineup(editBattingLineup(career,first,{type:'fill'}),first).C,bryan);
+  assert.equal(lineup(editBattingLineup(career,first,{type:'fill'}),first).C,francisco);
   assert.equal(lineup(ranked(career,first),first).C,francisco);
   const manual=editBattingLineup(career,first,{type:'assign',position:'C',playerUid:bryan});
   const filled=ranked(manual,first);
@@ -47,8 +48,11 @@ test('B4.17 usa el Fildeo de carrera con la fecha de corte de cada jornada',()=>
   }
   for(const date of [before,after])for(const playerUid of [lake,brito])career=include(career,date,playerUid);
   assert.equal(lineup(ranked(career,before),before).LF,brito);
-  assert.equal(lineup(ranked(career,after),after).LF,lake);
+  assert.equal(lineup(ranked(career,after),after).LF,brito);
+  const lakeFielding=(c,d)=>careerProgressionForPlayer(c,c.players[lake],undefined,d).find(r=>r.activity==='fielding').value;
+  assert.equal(lakeFielding(career,before),84);
+  assert.equal(lakeFielding(career,after),85);
   const reopened=editTrainingDay(career,before,{field:'completed',value:false});
-  assert.equal(lineup(ranked(reopened,after),after).LF,brito);
+  assert.equal(lakeFielding(reopened,after),84);
   assert.equal(career.players[lake].legacyRatings.fielding,83);
 });

@@ -98,14 +98,14 @@ test('B17.1 (3): Carga y fatiga oculta el editor manual de pitcheos al jugador n
   assert.ok(devHtml.includes('data-workload-uid'),'En modo desarrollador sí debe mostrarse el formulario de carga manual');
 });
 
-test('B17.4 (4): Versión unificada 17.4 en HTML, servidor, manual, package.json y app.js',()=>{
+test('B17.4 (4): Versión unificada 19 en HTML, servidor, manual, package.json y app.js',()=>{
   const readRoot=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
-  assert.match(readRoot('index.html'),/Bloque 17\.4/);
-  assert.match(readRoot('servidor_local.py'),/BLOCK = '17\.4'/);
-  assert.match(readRoot('server.mjs'),/Bloque 17\.4/);
-  assert.match(readRoot('LEEME.md'),/Bloque 17\.4/);
-  assert.match(readRoot('package.json'),/6\.0\.0-block17\.4/);
-  assert.match(readRoot('js/ui/app.js'),/Bloque 17\.4/);
+  assert.match(readRoot('index.html'),/Bloque 19/);
+  assert.match(readRoot('servidor_local.py'),/BLOCK = '19'/);
+  assert.match(readRoot('server.mjs'),/Bloque 19/);
+  assert.match(readRoot('LEEME.md'),/Bloque 19/);
+  assert.match(readRoot('package.json'),/6\.0\.0-block19/);
+  assert.match(readRoot('js/ui/app.js'),/Bloque 19/);
 });
 
 test('B17.4 (5): Rosters muestra distribución Semanal / Diario por posición entre guardar propuesta y Charlas de Clubhouse',()=>{

@@ -2,7 +2,7 @@ import {RULES} from '../core/rules.js';
 import {careerMatchId,careerSeasonResults} from './career-games.js';
 import {careerFinalSeries} from './final-series.js';
 import {finalImportDraftView} from './final-import-draft.js';
-import {isFinalDate,isRoundRobinDate,teamForRosterDate} from './reentry-membership.js';
+import {isFinalDate,isRoundRobinDate,teamForRosterDate,usesReentryRoster} from './reentry-membership.js';
 import {reentryDraftView} from './reentry-draft.js';
 import {rosterPlanningCalendar,roundsForTeam} from './roster-planning.js';
 import {rosterIssues} from './rosters.js';
@@ -55,6 +55,15 @@ export function mondayWeeklyRosterRequirement(career, currentDate){
   const weekRound = roundForWeek(rounds, currentDate);
   if(!weekRound){
     return { required: false, delivered: false, blocked: false };
+  }
+  if(usesReentryRoster(weekRound)){
+    return {
+      required: false,
+      delivered: false,
+      blocked: false,
+      dailyOnlyPhase: true,
+      phaseLabel: phaseLabelForWeek(weekRound)
+    };
   }
 
   if(isRoundRobinDate(weekRound)){
@@ -160,6 +169,9 @@ export function confirmWeeklyRosterDelivery(career, dateOrWeekKey){
     ?? roundForWeek(rounds, dateOrWeekKey);
   if(!targetRound){
     throw Error('No hay una semana activa del calendario para entregar este roster semanal.');
+  }
+  if(usesReentryRoster(targetRound)){
+    throw Error('Reglamento LIDOM: A partir del Round Robin no se entrega Roster Semanal; solo se entrega Roster Diario.');
   }
 
   const weekKey = rosterWeekKey(targetRound);
@@ -308,6 +320,11 @@ export function activeWeeklyRosterUids(career, teamUid = career?.manager?.curren
     })
     ?? rounds[0];
   if(targetRound){
+    if(usesReentryRoster(targetRound)){
+      const parallelSet = new Set(Array.isArray(team.parallelRosterUids) ? team.parallelRosterUids : []);
+      const club = teamForRosterDate(career, team, targetRound);
+      return (club.candidatePlayerUids ?? []).filter(uid => !parallelSet.has(uid));
+    }
     const weekKey = rosterWeekKey(targetRound);
     const datedWeekly = team.rosterPlan?.weekly?.[weekKey];
     if(Array.isArray(datedWeekly)) return datedWeekly;
@@ -334,6 +351,14 @@ export function weeklyRosterLockStatus(career, dateOrWeekKey, currentDate = null
     return {
       locked: false, reason: '', weekKey: '', weeklyUids: [],
       submitted: false, weekStarted: false, midweekPassed: false,
+      injuredWeeklyUids: [], replaceableInjuredUids: [], usedSwaps: []
+    };
+  }
+  if(usesReentryRoster(targetRound)){
+    return {
+      locked: false, reason: '', weekKey: '', weeklyUids: [],
+      submitted: false, weekStarted: false, midweekPassed: false,
+      dailyOnlyPhase: true,
       injuredWeeklyUids: [], replaceableInjuredUids: [], usedSwaps: []
     };
   }

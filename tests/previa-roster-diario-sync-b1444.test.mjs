@@ -73,16 +73,24 @@ test('B14.44-2: Jugadores agregados al Roster Diario aparecen 100% disponibles e
   const roundInfo=rosterForRound(team,fixture,career);
   const dailySet=new Set(team.rosterPlan.daily[date]);
 
-  const weeklyReserveBatter=roundInfo.weeklyRosterUids.find(uid=>!dailySet.has(uid)&&career.players[uid]?.listedPosition!=='P');
-  const weeklyReservePitcher=roundInfo.weeklyRosterUids.find(uid=>!dailySet.has(uid)&&career.players[uid]?.listedPosition==='P');
+  const isImport=uid=>review.get(uid)?.condicionLidom==='Importado'||career.players[uid]?.esImportado||career.players[uid]?.legacyRatings?.nationality==='Importado';
+  const weeklyReserveBatter=roundInfo.weeklyRosterUids.find(uid=>!dailySet.has(uid)&&career.players[uid]?.listedPosition!=='P'&&!isImport(uid))
+    ??roundInfo.weeklyRosterUids.find(uid=>!dailySet.has(uid)&&career.players[uid]?.listedPosition!=='P');
+  const weeklyReservePitcher=roundInfo.weeklyRosterUids.find(uid=>!dailySet.has(uid)&&career.players[uid]?.listedPosition==='P'&&!isImport(uid))
+    ??roundInfo.weeklyRosterUids.find(uid=>!dailySet.has(uid)&&career.players[uid]?.listedPosition==='P');
   assert.ok(weeklyReserveBatter,'Debe existir un bateador semanal fuera del diario');
   assert.ok(weeklyReservePitcher,'Debe existir un lanzador semanal fuera del diario');
 
-  // Liberar 2 cupos del Roster Diario para respetar el máximo de 28 y agregar ambos jugadores recién activados
-  const toRemove=team.rosterPlan.daily[date].filter(uid=>
+  // Liberar 2 cupos del Roster Diario para respetar el máximo de 28 y el tope de 8 importados
+  const needImports=(isImport(weeklyReserveBatter)?1:0)+(isImport(weeklyReservePitcher)?1:0);
+  const removable=team.rosterPlan.daily[date].filter(uid=>
     !team.generalLineup.some(s=>s.playerUid===uid)
     &&uid!==team.rosterPlan.startingPitchers?.[date]
-  ).slice(0,2);
+  );
+  const toRemove=[
+    ...removable.filter(uid=>isImport(uid)).slice(0,needImports),
+    ...removable.filter(uid=>!isImport(uid))
+  ].slice(0,2);
   assert.equal(toRemove.length,2);
   for(const uid of toRemove){
     career=editDatedRoster(career,career.universe.rosterCalendar,date,{list:'daily',playerUid:uid,included:false});

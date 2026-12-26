@@ -9,6 +9,7 @@ import {trainingFatigueByDate} from './training-plan.js';
 import {injuryForDay} from './injuries.js';
 import {playerTrainingPlan} from './player-training-plan.js';
 import {isDoubleheaderDateForTeam} from './weather-reschedule.js';
+import {usesReentryRoster} from './reentry-membership.js';
 
 export const TRAINING_FATIGUE_WARNING_POINTS=5;
 
@@ -26,31 +27,33 @@ function reportTrainingFatigue(team,date,players,starters,career){
 
 export function checkGamePreparation(team,players,round,reviewByUid=new Map(),career){
   const {date}=round;
+  const dailyOnly=usesReentryRoster(round);
   const proposal=rosterForRound(team,round,career);
   const weekly=Array.isArray(proposal.weeklyRosterUids)?proposal.weeklyRosterUids:[];
   const daily=Array.isArray(proposal.dailyRosterUids)?proposal.dailyRosterUids:[];
   const extraDailySlots=(round.doubleheader||(career&&isDoubleheaderDateForTeam(career,date,team.teamUid)))?1:0;
-  const pending=rosterIssues(proposal,players,{extraDailySlots});
+  const pending=rosterIssues(proposal,players,{extraDailySlots,requireWeekly:!dailyOnly});
   const warnings=[];
   const add=(list,code,message)=>list.push({code,message});
-  if(!weekly.length)add(pending,'WEEKLY_EMPTY','Agrega jugadores al roster semanal.');
+  if(!dailyOnly&&!weekly.length)add(pending,'WEEKLY_EMPTY','Agrega jugadores al roster semanal.');
   if(!daily.length)add(pending,'DAILY_EMPTY','Agrega jugadores al roster diario de esta jornada.');
   const unavailable=daily.filter(uid=>injuryForDay(team,uid,date,career));
   if(unavailable.length)add(pending,'DAILY_INJURED',
     `Retira del roster diario a los jugadores de baja: ${unavailable.map(uid=>players[uid].name).join(', ')}.`);
 
-  const weeklyRef=rosterReferenceCounts(weekly,players,reviewByUid);
+  const weeklyRef=dailyOnly?{imports:0,inherited:0,unverified:0}:rosterReferenceCounts(weekly,players,reviewByUid);
   const dailyRef=rosterReferenceCounts(daily,players,reviewByUid);
   for(const [label,code,counts,max] of [
-    ['semanal','WEEKLY_IMPORTS',weeklyRef,RULES.weeklyImportsMax],
+    ...(!dailyOnly?[['semanal','WEEKLY_IMPORTS',weeklyRef,RULES.weeklyImportsMax]]:[]),
     ['diario','DAILY_IMPORTS',dailyRef,RULES.dailyImportsMax],
   ]){
     if(counts.imports>max&&!pending.some(issue=>issue.code===code))
       add(pending,code,`Reduce los importados de referencia del roster ${label} a ${max} o menos.`);
   }
   if(weeklyRef.unverified||weeklyRef.inherited||dailyRef.unverified||dailyRef.inherited){
-    add(warnings,'ROSTER_REFERENCE',
-      `Condición por verificar: ${weeklyRef.unverified} en el semanal y ${dailyRef.unverified} en el diario. Clasificación heredada: ${weeklyRef.inherited} en el semanal y ${dailyRef.inherited} en el diario.`);
+    add(warnings,'ROSTER_REFERENCE',dailyOnly
+      ?`Condición por verificar en el diario: ${dailyRef.unverified}. Clasificación heredada en el diario: ${dailyRef.inherited}.`
+      :`Condición por verificar: ${weeklyRef.unverified} en el semanal y ${dailyRef.unverified} en el diario. Clasificación heredada: ${weeklyRef.inherited} en el semanal y ${dailyRef.inherited} en el diario.`);
   }
 
   const starters=team.rosterPlan?.startingPitchers??{};

@@ -189,8 +189,21 @@ body { background: radial-gradient(ellipse at 90% -20%, #202e40, transparent 54r
 .live-field { background: radial-gradient(ellipse at 50% 36%,#193f39,#111e31 72%); }
 .live-count { display: flex; flex-wrap: wrap; justify-content: center; gap: .55rem; margin-top: 0; }
 .live-count strong { background: #0d1a2b; border: 1px solid #3b605e; padding: .32rem .65rem; border-radius: .5rem; }
-.live-diamond { position: relative; overflow: hidden; isolation: isolate; height: clamp(345px,30vw,455px);
+.live-diamond { position: relative; overflow: hidden; overflow-anchor: none; isolation: isolate; height: clamp(345px,30vw,455px);
   margin: .65rem 0 .85rem; border: 1px solid #58776c; border-radius: .75rem; background: #112c2c; }
+.live-diamond.is-3d-mode,
+.live-diamond:has(.qd-3d-mount:not(.is-hidden)) {
+  max-width: none;
+  height: auto;
+  min-height: 340px;
+  max-height: none;
+  aspect-ratio: 16 / 10;
+}
+.live-diamond.is-3d-mode .qd-3d-mount {
+  height: 100%;
+  min-height: 0;
+  aspect-ratio: auto;
+}
 .live-grass, .live-infield { position: absolute; inset: 0; pointer-events: none; }
 .live-grass { background: repeating-linear-gradient(117deg,#265441 0 7%,#2e614b 7% 14%);
   clip-path: polygon(0 38%,6% 23%,19% 12%,34% 6%,50% 3%,66% 6%,81% 12%,94% 23%,100% 38%,50% 89%); }

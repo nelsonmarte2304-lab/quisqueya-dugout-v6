@@ -166,6 +166,26 @@ export function withDefaultLeagueContracts(career, { overwriteMissingOnly = true
     }
   }
 
+  const HIERARCHY_LOW_TO_HIGH = ['team_licey', 'team_aguilas', 'team_estrellas', 'team_gigantes', 'team_escogido', 'team_toros'];
+  for(const y of budgetYears){
+    let prevLimit = 0;
+    for(const uid of HIERARCHY_LOW_TO_HIGH){
+      const t = nextTeams[uid];
+      if(!t?.payrollBudgets) continue;
+      const wasMissing = career.teams[uid]?.payrollBudgets?.[y] === undefined;
+      let lim = Number(t.payrollBudgets[y] ?? 0);
+      if((!overwriteMissingOnly || wasMissing) && prevLimit > 0 && lim <= prevLimit){
+        lim = roundBudget(prevLimit + 5000000);
+        nextTeams[uid] = {
+          ...t,
+          payrollBudgets: { ...t.payrollBudgets, [y]: lim }
+        };
+        changed = true;
+      }
+      prevLimit = lim;
+    }
+  }
+
   return (changed || playersChanged)
     ? { ...career, ...(playersChanged ? { players: nextPlayers } : {}), ...(changed ? { teams: nextTeams } : {}) }
     : career;

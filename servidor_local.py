@@ -9,7 +9,7 @@ import webbrowser
 
 ROOT = Path(__file__).resolve().parent
 HOST,PORT='127.0.0.1',8269
-BLOCK = '17.4'
+BLOCK = '19'
 TITLE = f'Quisqueya Dugout V6 — Bloque {BLOCK}'
 REQUIRED_FILES = (
     'index.html',
@@ -29,7 +29,8 @@ class LocalServer(ThreadingHTTPServer):
 
 class NoCacheHandler(SimpleHTTPRequestHandler):
     extensions_map = {**SimpleHTTPRequestHandler.extensions_map, '.js': 'text/javascript',
-                      '.mjs': 'text/javascript', '.webmanifest': 'application/manifest+json'}
+                      '.mjs': 'text/javascript', '.webmanifest': 'application/manifest+json',
+                      '.glb': 'model/gltf-binary', '.gltf': 'model/gltf+json'}
 
     def end_headers(self):
         self.send_header('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0')

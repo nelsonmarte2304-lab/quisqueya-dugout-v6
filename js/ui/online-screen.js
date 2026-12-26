@@ -561,6 +561,7 @@ function renderLiveOnlineMatch(session, uiState, logos, playerPhotos, sponsorLog
       tacticalTab: uiState.tacticalTab || 'bullpen',
       selectedDefRole: uiState.selectedDefRole || '',
       absDismissedSeq: uiState.absDismissedSeq ?? null,
+      dueUpDismissedKey: uiState.dueUpDismissedKey ?? null,
       onlineMeta: {
         isOnline: true,
         roomName: `${session.room.name} · Código ${session.room.room_code}`,

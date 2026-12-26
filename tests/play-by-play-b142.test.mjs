@@ -298,3 +298,30 @@ test('B14.6 concede base intencional en conteo iniciado y registra la carrera fo
   const played=session.advance('finish');
   assert.equal(validateState(recordCareerGame(career,played),{catalog,decisions}).ok,true);
 });
+
+test('POR BATEAR y PRÓXIMOS usan battingOrderIndex real al iniciar la 2da entrada',()=>{
+  const session=createCareerGameSession(career,prepared);
+  const manual={manageOwnBullpen:false,manageOwnSteals:false};
+  for(let i=0;i<60&&!(session.state.inning===2&&session.state.half==='TOP');i++){
+    session.advance('half',manual);
+  }
+  const st=session.state;
+  assert.equal(st.inning,2);
+  assert.equal(st.half,'TOP');
+  const idx=st.battingOrderIndex.away;
+  assert.ok(idx>0,'El índice al abrir la 2da entrada debe avanzar más allá del 1ro del lineup');
+  const lineup=st.teams.away.lineup;
+  const due0=lineup[idx%lineup.length];
+  const due1=lineup[(idx+1)%lineup.length];
+  const due2=lineup[(idx+2)%lineup.length];
+  const html=renderCareerLive({fixture:prepared.fixture,session,teamUid:career.manager.currentTeamUid,
+    choices:{pitchType:'AUTO',target:'EDGE',approach:'NORMAL'}},String);
+  const dueStart=html.indexOf('<div class="pbrd-dueup-overlay"');
+  const dueEnd=html.indexOf('<div class="pbrd-ondeck-bar">');
+  const dueUpSection=dueStart>=0&&dueEnd>dueStart?html.slice(dueStart,dueEnd):html;
+  assert.ok(dueUpSection.includes(`1. ${due0.name}`),'POR BATEAR debe iniciar con el bateador real de battingOrderIndex');
+  assert.ok(dueUpSection.includes(`2. ${due1.name}`),'POR BATEAR debe mostrar al 2do en turno');
+  assert.ok(dueUpSection.includes(`3. ${due2.name}`),'POR BATEAR debe mostrar al 3ro en turno');
+  const onDeckBar=html.match(/<div class="pbrd-ondeck-bar">[\s\S]*?<\/div>/)?.[0]??'';
+  assert.ok(onDeckBar.includes(due1.name)&&onDeckBar.includes(due2.name),'PRÓXIMOS debe mostrar a los 2 siguientes bateadores reales');
+});

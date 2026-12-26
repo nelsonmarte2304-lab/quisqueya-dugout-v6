@@ -8,7 +8,7 @@ import {injuryForDay} from './injuries.js';
 import {candidatesAtSeasonEnd,candidatesDuringSeason} from './trade-history.js';
 import {careerRoundRobin} from './round-robin.js';
 import {roundRobinTiebreakCalendar} from './round-robin-qualification.js';
-import {isFinalDate,isRoundRobinDate,teamForRosterDate} from './reentry-membership.js';
+import {isFinalDate,isRoundRobinDate,teamForRosterDate,usesReentryRoster} from './reentry-membership.js';
 import {finalSeriesCalendar} from './final-series.js';
 import {weeklyRosterLockStatus} from './weekly-roster-gate.js';
 export {isRoundRobinDate} from './reentry-membership.js';
@@ -43,6 +43,9 @@ export function rosterForRound(team,round,career){
 
 export function canCopyRosterProposal(team,round){
   const {weekly={},daily={}}=team.rosterPlan??{};
+  if(round&&usesReentryRoster(round)){
+    return !Object.hasOwn(daily,round.date)&&team.dailyRosterUids.length>0;
+  }
   return !Object.hasOwn(weekly,rosterWeek(round))&&!Object.hasOwn(daily,round.date)
     && team.weeklyRosterUids.length>0;
 }
@@ -52,6 +55,10 @@ export function editDatedRoster(career,schedule,date,selection,options={}){
   const calendar=rosterPlanningCalendar(career,schedule);
   const round=roundsForTeam(calendar,teamUid).find(item=>item.date===date);
   if(!round)throw Error('Selecciona una fecha con partido de tu franquicia.');
+  const dailyOnly=usesReentryRoster(round);
+  if(dailyOnly&&selection?.list==='weekly'){
+    throw Error('Reglamento LIDOM: A partir del Round Robin solo se utiliza Roster Diario (sin Roster Semanal).');
+  }
   if(selection?.list==='weekly'&&!options?.bypassWeeklyLock){
     const lock=weeklyRosterLockStatus(career,date,options?.currentDate??null);
     if(lock.submitted||lock.midweekPassed||(options?.enforceWeeklyLock&&lock.locked)){
@@ -63,20 +70,21 @@ export function editDatedRoster(career,schedule,date,selection,options={}){
   const week=rosterWeek(round);
   let next;
   if(selection===null){
-    if(!canCopyRosterProposal(team,round))throw Error('Solo se puede copiar a una semana y un día sin listas guardadas.');
+    if(!canCopyRosterProposal(team,round))throw Error(dailyOnly?'Solo se puede copiar a una jornada sin roster diario guardado.':'Solo se puede copiar a una semana y un día sin listas guardadas.');
     const candidates=new Set(proposal.candidatePlayerUids);
-    next={...team,weeklyRosterUids:team.weeklyRosterUids.filter(uid=>candidates.has(uid)),
+    next={...team,
+      weeklyRosterUids:dailyOnly?proposal.weeklyRosterUids:team.weeklyRosterUids.filter(uid=>candidates.has(uid)),
       dailyRosterUids:team.dailyRosterUids.filter(uid=>candidates.has(uid)&&!injuryForDay(team,uid,date,career))};
   }else{
     if(selection.list==='daily'&&selection.included&&!proposal.dailyRosterUids.includes(selection.playerUid)
       &&injuryForDay(team,selection.playerUid,date,career))throw Error('El jugador está de baja para esta jornada.');
     const extraDailySlots=(round.games??[]).filter(g=>g.homeTeamUid===teamUid||g.awayTeamUid===teamUid).length>=2?1:0;
-    next=editRosterLists(proposal,career.players,selection,{extraDailySlots});
+    next=editRosterLists(proposal,career.players,selection,{extraDailySlots,requireWeekly:!dailyOnly});
     if(next===proposal)return career;
   }
   const updatedWeekly={...weekly};
   const updatedDaily={...daily};
-  if(selection?.list!=='daily')updatedWeekly[week]=next.weeklyRosterUids;
+  if(!dailyOnly&&selection?.list!=='daily')updatedWeekly[week]=next.weeklyRosterUids;
   if(selection===null||selection.list==='daily')updatedDaily[date]=next.dailyRosterUids;
   if(selection?.list==='weekly'&&!selection.included){
     for(const item of calendar){
@@ -115,11 +123,12 @@ function teamPlanningIssues(plannedTeams,calendar,players,history,year,career){
     }
     for(const [date,uids] of Object.entries(plan.daily)){
       const round=dates.get(date);
-      if(!round||!Object.hasOwn(plan.weekly,rosterWeek(round))){
+      const dailyOnly=Boolean(round&&usesReentryRoster(round));
+      if(!round||(!dailyOnly&&!Object.hasOwn(plan.weekly,rosterWeek(round)))){
         issues.push({code:'ROSTER_DATE',message:'El roster diario requiere una fecha de partido y una propuesta semanal.'});
       }else{
         const extraDailySlots=(round.games??[]).filter(g=>g.homeTeamUid===team.teamUid||g.awayTeamUid===team.teamUid).length>=2?1:0;
-        issues.push(...rosterIssues({...rosterForRound(team,round,career),dailyRosterUids:uids},players,{extraDailySlots}));
+        issues.push(...rosterIssues({...rosterForRound(team,round,career),dailyRosterUids:uids},players,{extraDailySlots,requireWeekly:!dailyOnly}));
       }
     }
     const clubForDate=date=>teamForRosterDate(career,team,dates.get(date));

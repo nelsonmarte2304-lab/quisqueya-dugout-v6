@@ -1,10 +1,10 @@
 import {readManagerProfile} from '../core/manager-profile.js';
 import {applyMatchAction,fieldingSide,pitcherPitchCounts} from '../engine/match-engine.js';
 import {RULES} from '../core/rules.js';
-import {careerPitchingStamina,careerPitchingWorkload,HIGH_FATIGUE,pitchingFatigue} from './pitching-workload.js';
+import {careerPitchingStamina,careerPitchingWorkload,HIGH_FATIGUE,pitchingFatigue,pitchingGames} from './pitching-workload.js';
 import {bullpenRestriction} from './bullpen-availability.js';
 import {playerContractRole} from './contract-roles.js';
-import {isFranchisePitcher} from './starting-rotation.js';
+import {hasShortStarterRest,isFranchisePitcher,starterRest} from './starting-rotation.js';
 
 const sides=['away','home'];
 const defense=event=>event.half==='TOP'?'home':'away';
@@ -27,9 +27,19 @@ export function careerPitchingStaff(career,team,date,starterUid,{includeFatigued
     return {playerUid,name:player.name,...(explicitRole?{rolContrato:explicitRole}:{}),stamina:staminaForDay(date),
       arrival,...(arrival>=HIGH_FATIGUE?{fatigued:true}:{})};
   };
+  const recentStarts=new Set();
+  if(!includeFatigued){
+    for(const game of pitchingGames(career)){
+      if(game.season!==career.universe.seasonLabel||game.date>=date)continue;
+      const club=Object.values(game.match.teams).find(c=>c.teamUid===team.teamUid);
+      const uid=club?.pitcherUid;
+      if(uid&&hasShortStarterRest(starterRest({[game.date]:uid},date,uid)))recentStarts.add(uid);
+    }
+  }
   const bullpen=(daily[date]??[]).filter(uid=>uid!==starterUid
     &&isFranchisePitcher(team,career.players,uid)
-    &&!bullpenRestriction(team,date,uid,career))
+    &&!bullpenRestriction(team,date,uid,career)
+    &&!recentStarts.has(uid))
     .map(snapshot).filter(p=>includeFatigued||p.arrival<HIGH_FATIGUE);
   const recentDays=Array.from({length:7},(_,index)=>
     new Date(Date.parse(date)-(index+1)*86400000).toISOString().slice(0,10));
@@ -195,9 +205,11 @@ export function selectBullpenRelieverByRole(choices,{inning=7,score=null,side='h
   return pool[0];
 }
 
-export function changeCareerPitcher(state,bullpens,chosenUid){
-  const choices=careerReliefOptions(state,bullpens);
+export function changeCareerPitcher(state,bullpens,chosenUid,{injuryExemption=false}={}){
   const side=fieldingSide(state),outing=bullpens[side];
+  const choices=injuryExemption
+    ?outing.staff.slice(outing.index+1)
+    :careerReliefOptions(state,bullpens);
   const next=outing.staff[outing.index+1];
   const pitches=state.pitchCounts[side];
   const chosen=choices.find(p=>p.playerUid===chosenUid);
@@ -209,7 +221,8 @@ export function changeCareerPitcher(state,bullpens,chosenUid){
     pitches-outing.pitchesBeforeEntry,outing.firstEvent,state.events.length,
     {policy:3,side,inning:state.inning,score:state.score,relieversLeft:choices.length,next:autoNext})))return state;
   const picked=chosen??autoNext;
-  const updated=applyMatchAction(state,{type:'CHANGE_PITCHER',pitcherUid:picked.playerUid,careerDecision:chosen?'MANUAL':undefined});
+  const actionType=injuryExemption?'CHANGE_PITCHER_INJURY':'CHANGE_PITCHER';
+  const updated=applyMatchAction(state,{type:actionType,pitcherUid:picked.playerUid,careerDecision:chosen?'MANUAL':undefined});
   if(picked&&picked!==next){
     const idx=outing.staff.indexOf(picked);
     if(idx>-1){outing.staff.splice(idx,1);outing.staff.splice(outing.index+1,0,picked);}
@@ -249,10 +262,10 @@ export function validCareerPitching(match,players,withBullpen,policy=0,managerTe
       const nextIndex=(manual||hasRoles)?queue.findIndex((entry,i)=>i>index&&entry.playerUid===event.newPitcherUid):index+1;
       if(event.previousPitcherUid!==queue[index]?.playerUid||event.newPitcherUid!==queue[nextIndex]?.playerUid
         ||(event.careerDecision!==undefined&&(!manual||policy!==3||team.teamUid!==managerTeamUid))
-        ||(!manual&&!reachedOutingLimit(match.events,queue[index],index===0,pitchCounts[event.previousPitcherUid],firstEvent,end,
+        ||(!manual&&!event.injuryExemption&&!reachedOutingLimit(match.events,queue[index],index===0,pitchCounts[event.previousPitcherUid],firstEvent,end,
           {policy,side,inning:event.inning,relieversLeft:queue.length-1-index,next:queue[nextIndex]}))
-        ||defense(event)!==side||event.countAtChange?.balls!==0||event.countAtChange?.strikes!==0
-        ||match.events[end]!==event||!canEndOuting(match.events,side,firstEvent,event.inning,end))return false;
+        ||defense(event)!==side||(!event.injuryExemption&&(event.countAtChange?.balls!==0||event.countAtChange?.strikes!==0))
+        ||match.events[end]!==event||(!event.injuryExemption&&!canEndOuting(match.events,side,firstEvent,event.inning,end)))return false;
       firstEvent=end+1;
       const [next]=queue.splice(nextIndex,1);
       queue.splice(index+1,0,next);

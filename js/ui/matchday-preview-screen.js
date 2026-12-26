@@ -3,6 +3,7 @@ import {injuryForDay} from '../league/injuries.js';
 import {validateMatchdayPreview} from '../league/matchday-preview.js';
 import {playerHandedness,playerPrimaryPosition} from '../league/player-bt-positions.js';
 import {rosterForRound,rosterPlanningCalendar,roundsForTeam} from '../league/roster-planning.js';
+import {usesReentryRoster} from '../league/reentry-membership.js';
 import {rosterConditionReference,rosterReferenceCounts} from '../league/rosters.js';
 import {renderSponsorBadge} from '../league/sponsors.js';
 import {parkFactorsForTeam} from '../league/stadiums.js';
@@ -123,7 +124,7 @@ export function renderMatchdayPreview({preview,career,logos={},playerPhotos={},s
     <section class="card matchday-actions-bar matchday-actions-top" aria-label="Acciones rápidas del partido">
       <div class="matchday-actions-status">
         <span class="tag ${validation.ready?'good':'warn'}">${validation.ready?'Listo (9/9 + Abridor)':'Alineación incompleta'}</span>
-        <span class="small">Roster Diario: <strong>${preview.dailyUids.length}</strong> inscritos · Cambios solo para hoy</span>
+        <span class="small">Roster Diario: <strong>${preview.dailyUids.length}</strong> inscritos · Cambios solo para hoy · no modifican ni sobrescriben tu lineup base</span>
       </div>
       <div class="button-row">
         <button type="button" class="button ghost" data-act="matchday-cancel" ${saving?'disabled':''}>Volver</button>
@@ -138,7 +139,11 @@ export function renderMatchdayPreview({preview,career,logos={},playerPhotos={},s
       const calendar=rosterPlanningCalendar(career);
       const round=roundsForTeam(calendar,preview.ownTeamUid).find(r=>r.date===preview.date);
       const proposal=round?rosterForRound(ownClub,round,career):ownClub;
-      const weeklyUids=proposal.weeklyRosterUids?.length?proposal.weeklyRosterUids:(ownClub.weeklyRosterUids??[]);
+      const dailyOnly=Boolean(round&&usesReentryRoster(round));
+      const parallelSet=new Set(Array.isArray(ownClub.parallelRosterUids)?ownClub.parallelRosterUids:[]);
+      const weeklyUids=dailyOnly
+        ?(proposal.candidatePlayerUids??[]).filter(uid=>!parallelSet.has(uid))
+        :(proposal.weeklyRosterUids?.length?proposal.weeklyRosterUids:(ownClub.weeklyRosterUids??[]));
       const dailySet=new Set(preview.dailyUids);
       const dailyCounts=rosterReferenceCounts(dailySet,career.players,new Map());
       const weeklyPlayers=weeklyUids
@@ -153,7 +158,7 @@ export function renderMatchdayPreview({preview,career,logos={},playerPhotos={},s
       return `<section class="card matchday-daily-modal" aria-labelledby="matchday-daily-modal-title">
         <div class="row-head">
           <div>
-            <h3 class="section-title" id="matchday-daily-modal-title" style="margin:0">Ajustar Roster Diario de Hoy (desde Roster Semanal)</h3>
+            <h3 class="section-title" id="matchday-daily-modal-title" style="margin:0">${dailyOnly?'Ajustar Roster Diario de Hoy (Plantilla Activa · Postemporada)':'Ajustar Roster Diario de Hoy (desde Roster Semanal)'}</h3>
             <p class="small">Activa o desactiva jugadores sin salir de la previa. Activos: <strong>${dailySet.size}/${RULES.dailyRosterMax}</strong> · Importados: <strong>${dailyCounts.imports}/${RULES.dailyImportsMax}</strong></p>
           </div>
           <div class="button-row">

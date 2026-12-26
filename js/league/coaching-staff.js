@@ -183,7 +183,22 @@ export function coachingPoolForCareer(career){
 
 export function coachingStaffBonuses(career, teamUid){
   const team = career?.teams?.[teamUid];
-  const staff = teamCoachingStaff(team, career);
+  if(!team?.coachingStaff || typeof team.coachingStaff !== 'object'){
+    return {
+      pitchControlBonus: 0,
+      bullpenWarmupMult: 1,
+      starterRecoveryBonus: 0,
+      contactBonus: 0,
+      disciplineBonus: 0,
+      trainingGrowthBonus: 0,
+      tacticalBonus: 0,
+      baserunningBonus: 0,
+      moraleStability: 0,
+      injuryRiskReduction: 0,
+      dailyRecoveryBonus: 0
+    };
+  }
+  const staff = team.coachingStaff;
   const p = staff.pitching?.bonuses ?? {};
   const h = staff.hitting?.bonuses ?? {};
   const b = staff.bench?.bonuses ?? {};

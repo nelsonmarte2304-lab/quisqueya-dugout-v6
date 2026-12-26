@@ -74,7 +74,7 @@ function rosterSummarySlotForPlayer(player,club){
   return 'DH';
 }
 
-function renderRosterPositionSummary(players,weeklySet,dailySet,club,escape){
+function renderRosterPositionSummary(players,weeklySet,dailySet,club,escape,{dailyOnly=false}={}){
   const counts=Object.fromEntries(SUMMARY_POSITION_SLOTS.map(s=>[s.key,{weekly:0,daily:0,total:0}]));
   for(const player of players){
     const slot=rosterSummarySlotForPlayer(player,club);
@@ -89,24 +89,23 @@ function renderRosterPositionSummary(players,weeklySet,dailySet,club,escape){
     <div class="roster-pos-head">
       <div>
         <h3 id="roster-pos-summary-title" class="section-title" style="margin:0;font-size:.98rem">Distribución por posición</h3>
-        <p class="small" style="margin:2px 0 0">Conteo rápido de jugadores activos por puesto: <strong>Semanal / Diario</strong>.</p>
+        <p class="small" style="margin:2px 0 0">${dailyOnly?'Conteo rápido de jugadores activos por puesto: <strong>Diario</strong>.':'Conteo rápido de jugadores activos por puesto: <strong>Semanal / Diario</strong>.'}</p>
       </div>
       <div class="roster-pos-legend" aria-label="Leyenda de colores">
-        <span class="roster-pos-legend-item"><span class="roster-pos-dot is-weekly" aria-hidden="true"></span><strong>Semanal</strong></span>
+        ${dailyOnly?'':'<span class="roster-pos-legend-item"><span class="roster-pos-dot is-weekly" aria-hidden="true"></span><strong>Semanal</strong></span>'}
         <span class="roster-pos-legend-item"><span class="roster-pos-dot is-daily" aria-hidden="true"></span><strong>Diario</strong></span>
       </div>
     </div>
-    <div class="roster-pos-grid" role="list" aria-label="Cupos por posición Semanal y Diario">
+    <div class="roster-pos-grid" role="list" aria-label="Cupos por posición${dailyOnly?' Diario':' Semanal y Diario'}">
       ${visibleSlots.map(({key,label})=>{
         const {weekly:w,daily:d}=counts[key];
-        return `<div class="roster-pos-chip" role="listitem" title="${escape(label)}: ${w} en Roster Semanal / ${d} en Roster Diario">
+        return `<div class="roster-pos-chip" role="listitem" title="${escape(label)}: ${dailyOnly?`${d} en Roster Diario`:`${w} en Roster Semanal / ${d} en Roster Diario`}">
           <span class="roster-pos-name">${escape(label)}</span>
           <div class="roster-pos-ratio">
-            <strong class="rp-weekly" aria-label="${w} en semanal">${w}</strong>
-            <span class="rp-sep" aria-hidden="true">/</span>
+            ${dailyOnly?'':`<strong class="rp-weekly" aria-label="${w} en semanal">${w}</strong><span class="rp-sep" aria-hidden="true">/</span>`}
             <strong class="rp-daily ${d===0?'is-zero':''}" aria-label="${d} en diario">${d}</strong>
           </div>
-          <span class="roster-pos-sub" aria-hidden="true">Sem / Dia</span>
+          <span class="roster-pos-sub" aria-hidden="true">${dailyOnly?'Diario':'Sem / Dia'}</span>
         </div>`;
       }).join('')}
     </div>
@@ -218,9 +217,10 @@ export function renderRosters({career,rosterDirty,careerSaving,store,rosterDate=
   const game=round?.games.find(item=>item.homeTeamUid===teamUid||item.awayTeamUid===teamUid);
   const stadium=stadiumForGame(game);
   const team=round?rosterForRound(club,round,career):club;
+  const dailyOnly=Boolean(round&&usesReentryRoster(round));
   const weekly=new Set(team.weeklyRosterUids),daily=new Set(team.dailyRosterUids);
-  const weeklyLock=round?weeklyRosterLockStatus(career,round.date):{locked:false,replaceableInjuredUids:[],weeklyUids:[]};
-  const weeklyLocked=Boolean(weeklyLock.locked);
+  const weeklyLock=round&&!dailyOnly?weeklyRosterLockStatus(career,round.date):{locked:false,replaceableInjuredUids:[],weeklyUids:[]};
+  const weeklyLocked=Boolean(!dailyOnly&&weeklyLock.locked);
   const weeklyCounts=rosterReferenceCounts(weekly,career.players,rosterReviewByUid);
   const dailyCounts=rosterReferenceCounts(daily,career.players,rosterReviewByUid);
   const parallelSet=new Set(teamParallelRosterUids(team));
@@ -269,8 +269,8 @@ export function renderRosters({career,rosterDirty,careerSaving,store,rosterDate=
           <p>${condition}${player.listedPosition==='P'?' · '+escape(careerPitcherRoleLabel(player.playerUid)):''}${source?` · ${escape(source)}`:''}</p>
           ${(()=>{const fBoost=readPlayerFormBoost(career,player.playerUid);return `<p><span class="morale-pill morale-${mTier.code}" title="Moral individual: ${mVal}/100">Moral: ${escape(mTier.label)} (${mVal})</span>${fBoost?` <span class="form-boost-pill ${fBoost.delta>=0?'is-up':'is-down'}">${escape(fBoost.label)} (${fBoost.gamesLeft}j)</span>`:''}</p>`;})()}
           <div class="roster-membership">
-            <label>${selection(player,'weekly',weekly.has(player.playerUid),weeklyLocked)} Semanal${weeklyLocked?' 🔒':''}</label>
-            <label>${selection(player,'daily',inDaily,!weekly.has(player.playerUid)||(injured&&!inDaily))} Diario</label>
+            ${dailyOnly?'':`<label>${selection(player,'weekly',weekly.has(player.playerUid),weeklyLocked)} Semanal${weeklyLocked?' 🔒':''}</label>`}
+            <label>${selection(player,'daily',inDaily,(!dailyOnly&&!weekly.has(player.playerUid))||(injured&&!inDaily))} Diario</label>
           </div>
           ${!readOnly&&!locked&&isEligibleForParallelLeague(player)?`<div class="button-row" style="margin-top:6px">
             <button type="button" class="button ghost" data-act="parallel-demote" data-id="${escape(player.playerUid)}" ${parallelSet.size>=PARALLEL_ROSTER_MAX?'disabled':''}>Enviar a Liga Paralela</button>
@@ -303,7 +303,9 @@ export function renderRosters({career,rosterDirty,careerSaving,store,rosterDate=
       ${[...imports].map(uid=>escape(career.players[uid].name)).join(' · ')}</p>`:''}
     ${usesReentryRoster(round)&&reinforcements.size?`<p class="small"><strong>Refuerzos del Draft de Reingreso</strong> ·
       ${[...reinforcements].map(uid=>escape(career.players[uid].name)).join(' · ')}</p>`:''}
-    ${round?`<p class="small">Semana del ${scheduleDateLabel(round.week)}. El roster semanal se comparte entre sus jornadas. Si quitas un jugador del semanal, también sale de los diarios de esa semana.</p>`
+    ${round?(dailyOnly
+      ?`<p class="small">Reglamento LIDOM (${isFinalDate(round)?'Serie Final':'Round Robin'}): En esta fase no se entrega Roster Semanal; solo entregas tu Roster Diario (hasta 28 jugadores / máx. 10 importados) directamente desde tu plantilla activa y refuerzos.</p>`
+      :`<p class="small">Semana del ${scheduleDateLabel(round.week)}. El roster semanal se comparte entre sus jornadas. Si quitas un jugador del semanal, también sale de los diarios de esa semana.</p>`)
       :'<p class="small">Guarda una propuesta sin fecha o elige una jornada para planificar tu roster.</p>'}
     ${weeklyLocked?`<div class="weekly-lock-banner" role="status">
       <strong>🔒 Roster Semanal bloqueado hasta el próximo lunes</strong>
@@ -327,7 +329,7 @@ export function renderRosters({career,rosterDirty,careerSaving,store,rosterDate=
       </div>
     </div>`:''}
     <div class="club-metrics">
-    ${summary('Semanal',weekly.size,RULES.weeklyRosterMax,weeklyCounts,RULES.weeklyImportsMax)}
+    ${dailyOnly?'':summary('Semanal',weekly.size,RULES.weeklyRosterMax,weeklyCounts,RULES.weeklyImportsMax)}
     ${(()=>{
       const dailyMax=round?dailyRosterLimitForDate(career,round.date,teamUid):RULES.dailyRosterMax;
       const dh=round&&isDoubleheaderDateForTeam(career,round.date,teamUid);
@@ -367,7 +369,7 @@ export function renderRosters({career,rosterDirty,careerSaving,store,rosterDate=
     })()}`}
     ${rosterReviewByUid.size?'':'<p class="small" role="status">La revisión documental no está disponible. Se muestran los datos heredados.</p>'}
   </section>
-  ${renderRosterPositionSummary(players,weekly,daily,club,escape)}
+  ${renderRosterPositionSummary(players,weekly,daily,club,escape,{dailyOnly})}
   ${renderTeamMeetingTriggerCard(career,{currentDate:round?.date||resolveCurrentCareerDate(career),saving:careerSaving,canMutate:!!store&&!locked,readOnly},escape)}
   ${sectionNav('Secciones de rosters',sections,active)}
   ${sectionPanel('plantilla',active,`${round?`<section class="card">

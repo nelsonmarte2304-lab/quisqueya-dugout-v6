@@ -6,7 +6,7 @@ import {buildSettledRadarState,RADAR_SPEEDS} from './career-live-radar.js';
 const positions=['LF','CF','RF','SS','2B','3B','1B','P','C'];
 const bases=[['third','3B'],['second','2B'],['first','1B']];
 
-export function renderLiveField(match,side,batter,name,escape,{speed='normal',bullpenWarmup=null,stadiumId='quisqueya',ownSide=null,defensiveFormation=null,absAnimation=null}={}){
+export function renderLiveField(match,side,batter,name,escape,{speed='normal',bullpenWarmup=null,stadiumId='quisqueya',ownSide=null,defensiveFormation=null,absAnimation=null,liveViewMode='3d',liveCamPreset='home'}={}){
   const activeFormation=normalizeFormationSetup(defensiveFormation??match.defensiveFormation);
   const formationLabel=`IF: ${DEFENSIVE_FORMATIONS[activeFormation.infield].infieldLabel} · OF: ${DEFENSIVE_FORMATIONS[activeFormation.outfield].outfieldLabel}`;
   const settled=buildSettledRadarState(match,name,{bullpenWarmup,stadiumId,ownSide,defensiveFormation:activeFormation});
@@ -47,8 +47,9 @@ export function renderLiveField(match,side,batter,name,escape,{speed='normal',bu
   </div>
   ${moundsHud}
   ${runnersSpeedHud}
-  <div class="live-diamond" aria-label="Radar táctico 2D del diamante">
-    <canvas class="live-radar-canvas" id="live-radar-canvas" width="800" height="600"
+  <div class="live-diamond ${liveViewMode==='3d'?'is-3d-mode':''}" aria-label="Radar táctico del diamante">
+    <div id="live-3d-mount" class="qd-3d-mount ${liveViewMode==='3d'?'':'is-hidden'}" data-view-mode="${escape(liveViewMode)}" data-cam="${escape(liveCamPreset)}"></div>
+    <canvas class="live-radar-canvas ${liveViewMode==='3d'?'is-hidden-for-3d':''}" id="live-radar-canvas" width="800" height="600"
       data-radar="${escape(JSON.stringify(settled))}" aria-label="Campo de béisbol animado en 2D"></canvas>
     ${absAnimation?renderAbsPlaycastOverlay(absAnimation,escape):''}
     <ol class="live-defense sr-only" aria-label="Defensa de ${escape(match.teams[side].name)}">${defenders}</ol>

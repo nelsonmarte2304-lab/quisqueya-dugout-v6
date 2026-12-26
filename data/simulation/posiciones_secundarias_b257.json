@@ -12,7 +12,7 @@
     "SOLO SE USAN EN EXHIBICIONES NUEVAS",
     "SIN CAMBIOS EN EL CATALOGO APROBADO"
   ],
-  "linkedPlayers": 29,
+  "linkedPlayers": 31,
   "players": {
     "pl_1d51c1393a89b44e135d": {
       "name": "Emilio Bonifácio",
@@ -271,6 +271,24 @@
       "teamId": "toros",
       "secondaryPositions": [
         "1B"
+      ],
+      "sourceClass": "V33_LEGACY_SECONDARY_UNVERIFIED",
+      "verified": false
+    },
+    "pl_a3b025cfe23762ee7d08": {
+      "name": "Geraldo Perdomo",
+      "teamId": "aguilas",
+      "secondaryPositions": [
+        "2B"
+      ],
+      "sourceClass": "V33_LEGACY_SECONDARY_UNVERIFIED",
+      "verified": false
+    },
+    "pl_d9a82455c8ee35f39485": {
+      "name": "Leury García",
+      "teamId": "gigantes",
+      "secondaryPositions": [
+        "CF"
       ],
       "sourceClass": "V33_LEGACY_SECONDARY_UNVERIFIED",
       "verified": false

@@ -1,4 +1,4 @@
-# Quisqueya Dugout V6 — Bloque 17.4
+# Quisqueya Dugout V6 — Bloque 19
 
 Abre `iniciar_quisqueya.bat` desde la carpeta extraída para entrar en la vista del jugador. En **Ajustes** puedes modificar la simulación de tu carrera. **Mis carreras** conserva los controles para importar, exportar y recuperar tus guardados.
 

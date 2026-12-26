@@ -3,7 +3,7 @@ import {editDatedRoster,rosterForRound,rosterPlanningCalendar,roundsForTeam} fro
 import {editCareerRoster,rosterConditionReference,rosterNationality,rosterReferenceCounts} from './rosters.js';
 import {HIGH_FATIGUE,careerPitchingWorkload,pitchingFatigue,careerPitchingStamina} from './pitching-workload.js';
 import {injuryForDay} from './injuries.js';
-import {finalImportPicks,isFinalDate} from './reentry-membership.js';
+import {finalImportPicks,isFinalDate,usesReentryRoster} from './reentry-membership.js';
 import {careerPitcherRole} from './career-pitcher-roles.js';
 import {depthChartBestRank} from './depth-chart.js';
 import {realLidomBatterBonus,realLidomStarterBonus} from './lidom-real-lineups.js';
@@ -81,18 +81,35 @@ export function completeCareerRosters(career,{schedule=[],date='',reviewByUid=ne
   const players=career.players;
   const reinforcements=new Set(isFinalDate(round)?finalImportPicks(career)
     .filter(pick=>pick.teamUid===teamUid).map(pick=>pick.playerUid):[]);
-  if(rosterReferenceCounts(weekly,players,reviewByUid).imports>RULES.weeklyImportsMax
+  const dailyOnly=Boolean(round&&usesReentryRoster(round));
+  if((!dailyOnly&&rosterReferenceCounts(weekly,players,reviewByUid).imports>RULES.weeklyImportsMax)
     ||rosterReferenceCounts(daily,players,reviewByUid).imports>RULES.dailyImportsMax)
     throw Error('Ajusta el cupo de importados de la propuesta antes de completarla automáticamente.');
 
   const parallelSet=new Set(Array.isArray(team.parallelRosterUids)?team.parallelRosterUids:[]);
   const bigRosterCandidates=proposal.candidatePlayerUids.filter(uid=>!parallelSet.has(uid));
+  const extraDailySlots=round&&(round.games??[]).filter(g=>g.homeTeamUid===teamUid||g.awayTeamUid===teamUid).length>=2?1:0;
+
+  if(dailyOnly){
+    const workload=careerPitchingWorkload(career,proposal,date);
+    const dailyCandidates=bigRosterCandidates.filter(uid=>!injuryForDay(team,uid,date,career));
+    const fullDaily=fillRoster(daily,dailyCandidates,players,reviewByUid,dailyTargets,
+      RULES.dailyRosterMax+extraDailySlots,RULES.dailyImportsMax,
+      player=>player.listedPosition==='P'
+        ?pitchingFatigue(workload,date,player.playerUid,day=>careerPitchingStamina(career,player,day)).arrival:0,reinforcements,4,team);
+    let updated=career;
+    for(const playerUid of fullDaily.slice(daily.length)){
+      updated=editDatedRoster(updated,calendar,date,{list:'daily',playerUid,included:true},{bypassWeeklyLock:true});
+    }
+    return {career:updated,weeklyCount:0,dailyCount:fullDaily.length,dailyOnly:true};
+  }
+
   const fullWeekly=fillRoster(weekly,bigRosterCandidates,players,reviewByUid,weeklyTargets,
     RULES.weeklyRosterMax,RULES.weeklyImportsMax,()=>0,reinforcements,6,team);
   const workload=careerPitchingWorkload(career,proposal,date);
   const dailyCandidates=round?fullWeekly.filter(uid=>!injuryForDay(team,uid,date,career)):fullWeekly;
   const fullDaily=fillRoster(daily,dailyCandidates,players,reviewByUid,dailyTargets,
-    RULES.dailyRosterMax,RULES.dailyImportsMax,
+    RULES.dailyRosterMax+extraDailySlots,RULES.dailyImportsMax,
     player=>round&&player.listedPosition==='P'
       ?pitchingFatigue(workload,date,player.playerUid,day=>careerPitchingStamina(career,player,day)).arrival:0,reinforcements,4,team);
   let updated=career;

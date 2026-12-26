@@ -148,9 +148,15 @@ function decidePitchers(state,events,byPitcher,issues){
   return decision;
 }
 
+const FINISHED_BOX_CACHE = new WeakMap();
+
 export function buildBoxScore(state){
   if(state?.compacted===true&&state.compactedBoxScore&&typeof state.compactedBoxScore==='object'){
     return state.compactedBoxScore;
+  }
+  if(state?.status==='FINISHED'&&FINISHED_BOX_CACHE.has(state)){
+    const cached=FINISHED_BOX_CACHE.get(state);
+    if(cached&&cached.eventCount===(state.events?.length??0))return cached;
   }
   assertValidMatch(state);
   const issues=[];
@@ -314,8 +320,10 @@ export function buildBoxScore(state){
   if(decisions.winStatus==='DERIVED'&&allPitchers[decisions.winnerPitcherUid])allPitchers[decisions.winnerPitcherUid].W=1;
   if(decisions.lossStatus==='DERIVED'&&allPitchers[decisions.loserPitcherUid])allPitchers[decisions.loserPitcherUid].L=1;
   if(decisions.savePitcherUid&&allPitchers[decisions.savePitcherUid])allPitchers[decisions.savePitcherUid].SV=1;
-  return {schemaVersion:1,scoringVersion:SCORING_VERSION,kind:'LAB_ONLY',matchId:state.matchId,
+  const result={schemaVersion:1,scoringVersion:SCORING_VERSION,kind:'LAB_ONLY',matchId:state.matchId,
     matchStatus:state.status,score:structuredClone(state.score),innings:structuredClone(state.innings),
     batting,pitching,fielding,battingTotals,decisions,issues:[...new Set(issues)],
     complete:state.status==='FINISHED',officiallyVerified:false,eventCount:state.events.length};
+  if(state.status==='FINISHED')FINISHED_BOX_CACHE.set(state,result);
+  return result;
 }

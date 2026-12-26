@@ -17,6 +17,9 @@ import {normalizeFormationSetup} from '../engine/defensive-positioning.js';
 import {canReplaceCareerStarter} from '../engine/career-lineup-changes.js';
 import {energyStatusFromPct} from '../league/pitcher-energy.js';
 import {pitcherRealtimeStamina} from '../league/pitching-manager.js';
+import {computeMatchWinProbability,renderWinProbabilityChart} from '../scoring/win-probability.js';
+import {careerSabermetrics} from '../league/career-sabermetrics.js';
+import {getAudioSettings} from './stadium-audio.js';
 
 const baseNames={first:'1ra',second:'2da',third:'3ra'};
 const buntNames={BUNT_HIT:'Toque para embasarse',SAC_BUNT:'Toque de sacrificio',SAFETY_SQUEEZE:'Toque para anotar'};
@@ -66,24 +69,29 @@ function pitcherHoyMix(match, pitcherUid){
 function onDeckBatters(match, batting){
   const lineup = match.teams?.[batting]?.lineup ?? [];
   if(!lineup.length) return [];
-  const idx = match.batterIndex?.[batting] ?? 0;
+  const idx = match.battingOrderIndex?.[batting] ?? 0;
   return [1, 2].map(offset => lineup[(idx + offset) % lineup.length]).filter(Boolean);
 }
 
-function renderDueUpCard(match, batting, fielding, pitch, name, career, playerPhotos, escape){
+function renderDueUpCard(match, batting, fielding, pitch, name, career, playerPhotos, escape, dueUpDismissedKey = null){
   const lastHalfIdx = match.events.findLastIndex(ev => ev.type === 'HALF_STARTED');
   const pitchesThisHalf = (lastHalfIdx >= 0 ? match.events.slice(lastHalfIdx + 1) : match.events)
     .some(ev => ev.type === 'PITCH_RESOLVED');
   if(pitchesThisHalf || match.status !== 'IN_PROGRESS') return '';
+  const dueUpKey = `${match.inning}-${match.half}`;
+  if(dueUpDismissedKey === dueUpKey) return '';
   const lineup = match.teams?.[batting]?.lineup ?? [];
   if(!lineup.length) return '';
-  const idx = match.batterIndex?.[batting] ?? 0;
+  const idx = match.battingOrderIndex?.[batting] ?? 0;
   const dueThree = [0, 1, 2].map(off => lineup[(idx + off) % lineup.length]).filter(Boolean);
   const pitHand = playerHandedness(pitch);
   const halfLabel = `${match.half === 'TOP' ? 'ALTA' : 'BAJA'} ${match.inning}ª`;
-  return `<div class="pbrd-dueup-overlay" data-dueup-key="${match.inning}-${match.half}" role="status" aria-label="Por batear en ${halfLabel}">
+  return `<div class="pbrd-dueup-overlay" data-dueup-key="${dueUpKey}" role="status" aria-label="Por batear en ${halfLabel}">
     <div class="pbrd-dueup-head">
-      <span class="pbrd-dueup-title">POR BATEAR · ${halfLabel}</span>
+      <div class="pbrd-dueup-head-row">
+        <span class="pbrd-dueup-title">POR BATEAR · ${halfLabel}</span>
+        <button type="button" class="pbrd-dueup-close" data-act="live-dueup-dismiss" data-id="${dueUpKey}" title="Ocultar aviso" aria-label="Cerrar aviso Por Batear">✕</button>
+      </div>
       <div class="pbrd-dueup-pitcher">
         ${avatarFor(pitch, match.teams[fielding].teamUid, career, playerPhotos, escape, name(pitch))}
         <span>Contra <strong>${escape(name(pitch))}</strong> <small>(${pitHand.lanzamiento === 'Z' ? 'Zurdo' : 'Derecho'})</small></span>
@@ -267,6 +275,7 @@ function renderBullpenTab({decisions,match,fixture,teamUid,ownAtBat,career,playe
     </div>
     ${!threeBatter.allowed&&!ownAtBat?`<div class="alert warn" role="status">
       <strong>Regla de 3 Bateadores Mínimos:</strong> El relevista actual debe enfrentar ${threeBatter.remaining} ${threeBatter.remaining===1?'bateador más':'bateadores más'} o completar la media entrada antes de salir.
+      ${allRelievers.length>0?`<div class="button-row" style="margin-top:6px"><button type="button" class="btn-mini" data-act="live-relief-injury" data-id="${escape(allRelievers.find(r=>r.playerUid!==match.activePitchers?.[match.half==='TOP'?'home':'away'])?.playerUid??allRelievers[0]?.playerUid??'')}">Cambio por lesión (Exención)</button></div>`:''}
     </div>`:''}
     ${warmup.activeEffect?`<div class="banner" role="status">
       <strong>Efecto de ingreso activo:</strong> ${escape(warmup.activeEffect.status==='HOT'?'Relevista entró Caliente (+comando, +velocidad, +ponches)':warmup.activeEffect.status==='COLD'?'Relevista entró Frío (-control, -velocidad)':warmup.activeEffect.status==='OVERHEATED'?'Relevista Sobrecalentado (-stamina y -control)':'Calentamiento parcial')} (${warmup.activeEffect.battersRemaining} bat. rest.)
@@ -456,7 +465,29 @@ function renderDefenseTab({decisions,match,teamUid,career,playerPhotos,selectedD
   </div>`;
 }
 
-export function renderCareerLive({fixture,session,teamUid,choices,saving,result,teamLogos,homeSponsor=null,sponsorLogos={},boxOpen=false,speed='normal',career=null,playerPhotos={},tacticalTab='bullpen',selectedDefRole='',absDismissedSeq=null,onlineMeta=null},escape){
+export function computeTeamLinescoreTotals(match){
+  const events=match?.events??[];
+  const hits={away:0,home:0};
+  const errors={away:0,home:0};
+  const hasBallInPlay=events.some(ev=>ev.type==='BALL_IN_PLAY');
+  const hasDefPlay=events.some(ev=>ev.type==='DEFENSIVE_PLAY');
+  for(const ev of events){
+    const batSide=ev.half==='TOP'?'away':'home';
+    const defSide=batSide==='away'?'home':'away';
+    if(ev.type==='BALL_IN_PLAY'){
+      if(['SINGLE','DOUBLE','TRIPLE','HOME_RUN'].includes(ev.outcome))hits[batSide]++;
+      if(!hasDefPlay&&(ev.outcome==='FIELDING_ERROR'||ev.error))errors[defSide]++;
+    }else if(ev.type==='DEFENSIVE_PLAY'){
+      if(hasDefPlay&&ev.error)errors[defSide]++;
+    }else if(ev.type==='PLATE_APPEARANCE_ENDED'){
+      if(!hasBallInPlay&&['SINGLE','DOUBLE','TRIPLE','HOME_RUN'].includes(ev.result))hits[batSide]++;
+      if(!hasDefPlay&&!hasBallInPlay&&ev.result==='FIELDING_ERROR')errors[defSide]++;
+    }
+  }
+  return {hits,errors};
+}
+
+export function renderCareerLive({fixture,session,teamUid,choices,saving,result,teamLogos,homeSponsor=null,sponsorLogos={},boxOpen=false,speed='normal',career=null,playerPhotos={},tacticalTab='bullpen',selectedDefRole='',absDismissedSeq=null,dueUpDismissedKey=null,onlineMeta=null,liveViewMode='3d',liveCamPreset='home',liveLightMode='night'},escape){
   const match=session.state;
   const batting=match.half==='TOP'?'away':'home',fielding=batting==='away'?'home':'away';
   const names=new Map(Object.values(match.teams).flatMap(team=>[...team.initialLineup,...team.lineup,...team.pitchingStaff])
@@ -485,14 +516,7 @@ export function renderCareerLive({fixture,session,teamUid,choices,saving,result,
   const pitHand=playerHandedness(pitch);
   const platoon=platoonAdjustment(atBat,pitch);
   const nextUp=onDeckBatters(match,batting);
-  const teamHits={
-    away:(match.events??[]).filter(ev=>ev.type==='PLATE_APPEARANCE_ENDED'&&ev.half==='TOP'&&['SINGLE','DOUBLE','TRIPLE','HOME_RUN'].includes(ev.outcome)).length,
-    home:(match.events??[]).filter(ev=>ev.type==='PLATE_APPEARANCE_ENDED'&&ev.half==='BOTTOM'&&['SINGLE','DOUBLE','TRIPLE','HOME_RUN'].includes(ev.outcome)).length
-  };
-  const teamErrors={
-    away:(match.events??[]).filter(ev=>ev.type==='PLATE_APPEARANCE_ENDED'&&ev.half==='BOTTOM'&&ev.outcome==='ERROR').length,
-    home:(match.events??[]).filter(ev=>ev.type==='PLATE_APPEARANCE_ENDED'&&ev.half==='TOP'&&ev.outcome==='ERROR').length
-  };
+  const {hits:teamHits,errors:teamErrors}=computeTeamLinescoreTotals(match);
   const activeDefOop=match.teams[fielding].lineup.filter(p=>p.position!=='DH').map(p=>{
     const fam=positionFamiliarity(career?.players?.[p.playerUid]??p.playerUid,p.position);
     return fam.tier==='OUT_OF_POSITION'?{name:p.name,position:p.position,severity:fam.severity,positionName:fam.positionName}:null;
@@ -605,6 +629,7 @@ export function renderCareerLive({fixture,session,teamUid,choices,saving,result,
               <span class="micro">Al bate · ${escape(batHand.bateo==='Z'?'Zurdo':batHand.bateo==='A'?'Ambidextro':'Derecho')}</span>
               <strong>${escape(atBat.name)}</strong>
               <span class="platoon-pill platoon-${platoon.advantage.toLowerCase()}">${escape(platoon.label)}</span>
+              ${(()=>{const sb=careerSabermetrics(career,career?.universe?.seasonLabel,'regular').batting?.[atBat.playerUid];return sb?.OPSPlus!=null?`<span class="micro">OPS+ ${sb.OPSPlus}</span>`:'';})()}
             </div>
           </div>
           <div class="pbrd-strip-center">
@@ -618,9 +643,30 @@ export function renderCareerLive({fixture,session,teamUid,choices,saving,result,
               <span class="micro">Lanza · ${escape(pitHand.lanzamiento==='Z'?'Zurdo':'Derecho')}</span>
               <strong>${escape(name(pitch))}</strong>
               <span class="small">${pitchCount} lanz. · Res. ${condition.remainingPercent}%</span>
+              ${(()=>{const sb=careerSabermetrics(career,career?.universe?.seasonLabel,'regular').pitching?.[pitch];return sb?.FIP!=null?`<span class="micro">FIP ${sb.FIP.toFixed(2)}</span>`:'';})()}
             </div>
             ${avatarFor(pitch,match.teams[fielding].teamUid,career,playerPhotos,escape,name(pitch))}
           </div>
+        </div>
+        ${decisions?.pendingReplayReview&&!result&&!onlineMeta?`<div class="replay-challenge-banner" role="region" aria-label="Reto de Replay Instantáneo">
+          <div><strong>📺 Replay Instantáneo disponible:</strong> ${escape(decisions.pendingReplayReview.label)} · Retos restantes: <strong>${decisions.replayChallenges?.[ownSide]??0}</strong></div>
+          <button type="button" class="btn-mini primary" data-act="live-replay-challenge" ${(decisions.replayChallenges?.[ownSide]??0)<=0?'disabled':''}>Retar jugada (Replay)</button>
+        </div>`:''}
+        <div class="live-view-toolbar" role="toolbar" aria-label="Controles de vista y audio">
+          <div class="live-view-group">
+            <button type="button" class="btn-mini ${liveViewMode==='3d'?'primary active':''}" data-act="live-view-mode" data-id="3d">3D</button>
+            <button type="button" class="btn-mini ${liveViewMode==='2d'?'primary active':''}" data-act="live-view-mode" data-id="2d">2D</button>
+            ${liveViewMode==='3d'?`
+              <button type="button" class="btn-mini ${liveCamPreset==='home'?'active':''}" data-act="live-cam-preset" data-id="home">Cám. MVP</button>
+              <button type="button" class="btn-mini ${liveCamPreset==='tv'?'active':''}" data-act="live-cam-preset" data-id="tv">Cám. TV</button>
+              <button type="button" class="btn-mini ${liveCamPreset==='zone'?'active':''}" data-act="live-cam-preset" data-id="zone">Cám. Umpire</button>
+              <button type="button" class="btn-mini ${liveCamPreset==='dugout'?'active':''}" data-act="live-cam-preset" data-id="dugout">Cám. Dugout</button>
+              <button type="button" class="btn-mini ${liveCamPreset==='tactical'?'active':''}" data-act="live-cam-preset" data-id="tactical">Cám. Estadio</button>
+              <button type="button" class="btn-mini" data-act="live-light-mode" title="Cambiar iluminación del estadio">${liveLightMode==='day'?'☀️ Día':'🌙 Noche'}</button>
+            `:''}
+            <button type="button" class="btn-mini" data-act="live-3d-replay" title="Repetir última jugada">↻ Repetir</button>
+          </div>
+          <button type="button" class="btn-mini" data-act="live-audio-toggle" title="Silenciar o activar audio del estadio">${getAudioSettings().muted?'🔇 Audio Off':'🔊 Audio On'}</button>
         </div>
         ${renderLivePitcherCondition(condition,name(pitch),escape)}
         ${activeDefOop.length?`<div class="oop-alert ${hasCriticalOop?'critical':'warning'}" role="alert">
@@ -628,11 +674,12 @@ export function renderCareerLive({fixture,session,teamUid,choices,saving,result,
           <span>${activeDefOop.map(item=>`Advertencia: ${escape(item.name)} está jugando fuera de posición como ${escape(item.positionName)}`).join(' · ')}</span>
         </div>`:''}
         <div class="pbrd-field-wrap">
-          ${renderLiveField(match,fielding,atBat,name,escape,{speed,bullpenWarmup:decisions.bullpenWarmup,stadiumId:stadium?.id??'quisqueya',ownSide,defensiveFormation,absAnimation})}
-          ${result?'':renderDueUpCard(match,batting,fielding,pitch,name,career,playerPhotos,escape)}
+          ${renderLiveField(match,fielding,atBat,name,escape,{speed,bullpenWarmup:decisions.bullpenWarmup,stadiumId:stadium?.id??'quisqueya',ownSide,defensiveFormation,absAnimation,liveViewMode,liveCamPreset})}
+          ${result?'':renderDueUpCard(match,batting,fielding,pitch,name,career,playerPhotos,escape,dueUpDismissedKey)}
         </div>
         ${nextUp.length?`<div class="pbrd-ondeck-bar"><span class="micro">PRÓXIMOS</span> ${nextUp.map(b=>`<strong>${escape(b.name)}</strong> <small>(${escape(b.position)})</small>`).join(' · ')}</div>`:''}
         <p role="status" class="live-latest pbrd-last-play"><strong>Última jugada:</strong> ${escape(latest)}</p>
+        ${renderWinProbabilityChart(computeMatchWinProbability(match),match.teams.home.short??match.teams.home.name,match.teams.away.short??match.teams.away.name,escape)}
       </section>
       ${result?`<section class="card live-final-card ${isWalkOff?'is-walkoff':''}" aria-label="Final del partido">
         <span class="fm-phase-pill">${isWalkOff?'¡WALK-OFF! · FINAL':'FINAL DEL PARTIDO'}</span>

@@ -32,6 +32,8 @@ import {renderRoundRobinQualification} from './round-robin-qualification-screen.
 import {careerFixture,careerMatchId,careerSeasonResults,prepareCareerGame,playCareerGame,playCareerRound,
   createCareerGameSession,createPostRegularGameSession,recordCareerGame} from '../league/career-games.js';
 import {renderCareerLive} from './career-live-screen.js';
+import {mountLiveField3D,cancelLiveField3D,detachLiveField3DCanvas,setLive3DCameraPreset,setLive3DLightingMode,replayLastLiveField3D} from './career-live-3d.js';
+import {getAudioSettings,setAudioMuted,playSoundForMatchEvent} from './stadium-audio.js';
 import {renderRosters} from './roster-screen.js';
 import {renderTraining} from './training-screen.js';
 import {playerOwners,playerProfileLink,renderPlayerProfile} from './player-profile-screen.js';
@@ -97,7 +99,7 @@ import {addTeamSponsor,loadSponsorLogo,primarySponsorForTeam,readSponsorLogos,re
 import {setTeamBoxOffice} from '../league/box-office.js';
 import {availableInternationalImports,evaluateImportOffer,signInternationalImport} from '../league/international-imports.js';
 import {positionChip,ratingBadge} from './club-ui.js';
-import {applyLiveRadarSpeed,buildRadarAnimationScript,cancelLiveFieldRadar,captureRadarSnapshot,mountLiveFieldRadar,RADAR_SPEEDS,readLiveRadarSpeed,saveLiveRadarSpeed} from './career-live-radar.js';
+import {applyLiveRadarSpeed,buildRadarAnimationScript,cancelLiveFieldRadar,captureRadarSnapshot,mountLiveFieldRadar,RADAR_SPEEDS,readLiveRadarSpeed,replayLastLiveFieldRadar,saveLiveRadarSpeed} from './career-live-radar.js';
 import {runAiTradeStep} from '../league/ai-trades.js';
 import {submitPressConference} from '../league/press-center.js';
 import {renderPressRoomScreen,renderPressScreen} from './press-screen.js';
@@ -246,6 +248,7 @@ async function mountOnlineRoomSession(room){
         };
         if(onlineUiState.lastRadarSnap&&evLen>onlineUiState.lastEventCount){
           onlineUiState.pendingAnimation=buildRadarAnimationScript(onlineUiState.lastRadarSnap,st,nameFn,radarOpts);
+          if(onlineUiState.pendingAnimation)onlineUiState.lastAnimation=onlineUiState.pendingAnimation;
           onlineUiState.matchDraftIntent={};
         }
         onlineUiState.lastRadarSnap=captureRadarSnapshot(st,nameFn,radarOpts);
@@ -283,9 +286,21 @@ async function mountOnlineRoomSession(room){
           model.screen='online';
         }
       }
-      void render();
+      scheduleRender();
     }
   });
+}
+let renderRafId=0;
+let renderQueued=false;
+function scheduleRender(){
+  if(renderQueued)return;
+  renderQueued=true;
+  const run=()=>{renderQueued=false;renderRafId=0;void render();};
+  if(typeof globalThis.requestAnimationFrame==='function'){
+    renderRafId=globalThis.requestAnimationFrame(run);
+  }else{
+    Promise.resolve().then(run);
+  }
 }
 const isOnlineCareerActive=()=>Boolean(model.career?.universe?.onlineLeague?.enabled&&onlineRoomSession);
 const scoutingByUid=()=>new Map((model.scoutingData?.players||[]).map(p=>[p.playerUid,p]));
@@ -315,8 +330,13 @@ function livePlayerNameResolver(match){
   for(const event of match.events)if(event.type==='CAREER_PLAYER_SUBSTITUTED')names.set(event.toUid,event.toName);
   return uid=>names.get(uid)??'Jugador';
 }
+let liveViewMode=(()=>{try{return globalThis.localStorage?.getItem('qd_live_view_mode')||'3d';}catch{return '3d';}})();
+let liveCamPreset=(()=>{try{return globalThis.localStorage?.getItem('qd_live_cam_preset')||'home';}catch{return 'home';}})();
+let liveLightMode=(()=>{try{return globalThis.localStorage?.getItem('qd_live_light_mode')||'night';}catch{return 'night';}})();
 function layout(body){
   cancelLiveFieldRadar();
+  cancelLiveField3D();
+  detachLiveField3DCanvas();
   const tacticalScroll=app.querySelector?.('#live-tactical-controls')?.scrollTop??0;
   const navScroll=app.querySelector?.('#navigation')?.scrollTop??0;
   const career=model.career;
@@ -401,8 +421,20 @@ function layout(body){
       target.scrollIntoView?.({block:'nearest',behavior:'smooth'});
     }
   }
-  if(model.screen==='career-live'&&liveGame)mountLiveFieldRadar(app,liveGame);
-  if(model.screen==='online'&&onlineRoomSession?.currentWatchedMatch)mountLiveFieldRadar(app,onlineUiState);
+  const mountLiveView=(stateObj)=>{
+    if(liveViewMode==='3d'){
+      const ok=mountLiveField3D(app,stateObj,{cameraPreset:liveCamPreset,lightMode:liveLightMode,speed:stateObj?.speed??'normal'});
+      if(!ok){
+        app.querySelector?.('#live-3d-mount')?.classList.add('is-hidden');
+        app.querySelector?.('#live-radar-canvas')?.classList.remove('is-hidden-for-3d');
+        mountLiveFieldRadar(app,stateObj);
+      }
+    }else{
+      mountLiveFieldRadar(app,stateObj);
+    }
+  };
+  if(model.screen==='career-live'&&liveGame)mountLiveView(liveGame);
+  if(model.screen==='online'&&onlineRoomSession?.currentWatchedMatch)mountLiveView(onlineUiState);
   const tactics=app.querySelector?.('#live-tactical-controls');
   if(tactics) tactics.scrollTop=tacticalScroll;
   const navEl=app.querySelector?.('#navigation');
@@ -761,7 +793,7 @@ async function render(){try{const body=({dugout,teams,stadium,players,saves,sett
   'depth-chart':()=>renderDepthChartScreen({...model,career:viewedCareer(),saving:model.careerSaving,logos:teamLogos},esc),
   calendar:calendarView,stats:statsView,'career-game':careerGameView,
   'matchday-preview':()=>renderMatchdayPreview({preview:matchdayPreview,career:model.career,logos:teamLogos,playerPhotos,sponsorLogos,selectedPos:matchdaySelectedPos,saving:model.careerSaving,canStart:!!model.store&&!model.revisionConflict,dailyEditorOpen:matchdayDailyEditorOpen,dailyEditorFilter:matchdayDailyEditorFilter},esc),
-  'career-live':()=>renderCareerLive({...liveGame,teamUid:model.career.manager.currentTeamUid,saving:model.careerSaving,teamLogos,homeSponsor:primarySponsorForTeam(model.career?.teams?.[liveGame?.fixture?.homeTeamUid]),sponsorLogos,playerPhotos},esc),
+  'career-live':()=>renderCareerLive({...liveGame,liveViewMode,liveCamPreset,liveLightMode,dueUpDismissedKey:liveGame?.dueUpDismissedKey??null,teamUid:model.career.manager.currentTeamUid,saving:model.careerSaving,teamLogos,homeSponsor:primarySponsorForTeam(model.career?.teams?.[liveGame?.fixture?.homeTeamUid]),sponsorLogos,playerPhotos},esc),
   training:()=>renderTraining({
   section:clubSections.training,logos:teamLogos,
   career:viewedCareer(),week:model.trainingWeek,playerUid:model.trainingPlayerUid,viewedSeason:model.calendarSeason,
@@ -1085,8 +1117,9 @@ async function doAction(action,id,trigger){try{
     return;
   }
   const liveTactic=['live-steal','live-relief','live-bench','live-visit','live-call','live-intentional-walk','live-pitch-around',
-    'live-tab','live-bullpen-warmup','live-bullpen-sit','live-relief-bring','live-ph','live-pr','live-def-select','live-def-swap','live-def-sub',
-    'live-defense-formation','live-abs-dismiss'].includes(action);
+    'live-tab','live-bullpen-warmup','live-bullpen-sit','live-relief-bring','live-relief-injury','live-replay-challenge',
+    'live-view-mode','live-cam-preset','live-light-mode','live-3d-replay','live-audio-toggle','live-ph','live-pr','live-def-select','live-def-swap','live-def-sub',
+    'live-defense-formation','live-abs-dismiss','live-dueup-dismiss'].includes(action);
   if(liveGame&&!liveTactic&&!['live-next','live-calendar','live-advance','live-abandon','live-save','live-box','live-speed','mobile-navigation'].includes(action)){
     if(action==='nav'&&id==='calendar')action='live-calendar';
     else return setNotice('Continúa o abandona el partido abierto antes de realizar otra acción.','error');
@@ -1363,7 +1396,74 @@ async function doAction(action,id,trigger){try{
         await render();
         return;
       }
-      if(action==='live-defense-formation'){await onlineRoomSession.dispatch('match_immediate',{type:'defensive-formation',value:id});return;}
+      if(action==='live-dueup-dismiss'){
+        onlineUiState.dueUpDismissedKey=id||null;
+        app.querySelector('.pbrd-dueup-overlay')?.remove();
+        return;
+      }
+      if(action==='live-view-mode'){
+      liveViewMode=id==='2d'?'2d':'3d';
+      try{globalThis.localStorage?.setItem('qd_live_view_mode',liveViewMode);}catch{}
+      await render();
+      return;
+    }
+    if(action==='live-cam-preset'){
+      const prevY=globalThis.scrollY??0;
+      liveCamPreset=['home','tv','zone','dugout','tactical'].includes(id)?id:'home';
+      try{globalThis.localStorage?.setItem('qd_live_cam_preset',liveCamPreset);}catch{}
+      setLive3DCameraPreset(liveCamPreset);
+      for(const btn of app.querySelectorAll('[data-act="live-cam-preset"]')){
+        btn.classList.toggle('active',btn.dataset.id===liveCamPreset);
+      }
+      const m3d=app.querySelector('#live-3d-mount');
+      if(m3d)m3d.dataset.cam=liveCamPreset;
+      if((globalThis.scrollY??0)!==prevY)globalThis.scrollTo?.(0,prevY);
+      return;
+    }
+    if(action==='live-light-mode'){
+      const prevY=globalThis.scrollY??0;
+      liveLightMode=liveLightMode==='night'?'day':'night';
+      try{globalThis.localStorage?.setItem('qd_live_light_mode',liveLightMode);}catch{}
+      setLive3DLightingMode(liveLightMode);
+      for(const btn of app.querySelectorAll('[data-act="live-light-mode"]')){
+        btn.textContent=liveLightMode==='day'?'☀️ Día':'🌙 Noche';
+      }
+      if((globalThis.scrollY??0)!==prevY)globalThis.scrollTo?.(0,prevY);
+      return;
+    }
+    if(action==='live-3d-replay'){
+      const prevY=globalThis.scrollY??0;
+      if(liveViewMode==='2d')replayLastLiveFieldRadar(app,onlineUiState);
+      else replayLastLiveField3D(app,onlineUiState);
+      if((globalThis.scrollY??0)!==prevY)globalThis.scrollTo?.(0,prevY);
+      return;
+    }
+    if(action==='live-audio-toggle'){
+      setAudioMuted(!getAudioSettings().muted);
+      await render();
+      return;
+    }
+    if(action==='live-replay-challenge'){
+      try{
+        game.result=game.session.decide('replay-challenge');
+        const lastEv=game.session.state.events.at(-1);
+        playSoundForMatchEvent(lastEv);
+        model.message={message:lastEv?.summary??'Revisión de Replay completada.',type:lastEv?.overturned?'good':'warn'};
+      }catch(error){model.message={message:error.message,type:'warn'};}
+      if(!game.saveChoices)liveCheckpointWarning=!saveLiveGameCheckpoint(game);
+      await render();
+      return;
+    }
+    if(action==='live-relief-injury'){
+      try{
+        game.result=game.session.decide('relief-injury',id);
+        model.message={message:'Cambio de lanzador por lesión aplicado (exención de 3 bateadores).',type:'good'};
+      }catch(error){model.message={message:error.message,type:'warn'};}
+      if(!game.saveChoices)liveCheckpointWarning=!saveLiveGameCheckpoint(game);
+      await render();
+      return;
+    }
+    if(action==='live-defense-formation'){await onlineRoomSession.dispatch('match_immediate',{type:'defensive-formation',value:id});return;}
       if(action==='live-bullpen-warmup'){await onlineRoomSession.dispatch('match_immediate',{type:'bullpen-warmup',value:id});return;}
       if(action==='live-bullpen-sit'){await onlineRoomSession.dispatch('match_immediate',{type:'bullpen-sit',value:id});return;}
       if(action==='live-relief-bring'){await onlineRoomSession.dispatch('match_immediate',{type:'relief',value:id});return;}
@@ -1466,6 +1566,42 @@ async function doAction(action,id,trigger){try{
   if(action==='live-advance'||action==='live-save'||liveTactic){
     if(!liveGame||model.screen!=='career-live')return;
     const game=liveGame;
+    if(action==='live-cam-preset'){
+      const prevY=globalThis.scrollY??0;
+      liveCamPreset=['home','tv','zone','dugout','tactical'].includes(id)?id:'home';
+      try{globalThis.localStorage?.setItem('qd_live_cam_preset',liveCamPreset);}catch{}
+      setLive3DCameraPreset(liveCamPreset);
+      for(const btn of app.querySelectorAll('[data-act="live-cam-preset"]')){
+        btn.classList.toggle('active',btn.dataset.id===liveCamPreset);
+      }
+      const m3d=app.querySelector('#live-3d-mount');
+      if(m3d)m3d.dataset.cam=liveCamPreset;
+      if((globalThis.scrollY??0)!==prevY)globalThis.scrollTo?.(0,prevY);
+      return;
+    }
+    if(action==='live-light-mode'){
+      const prevY=globalThis.scrollY??0;
+      liveLightMode=liveLightMode==='night'?'day':'night';
+      try{globalThis.localStorage?.setItem('qd_live_light_mode',liveLightMode);}catch{}
+      setLive3DLightingMode(liveLightMode);
+      for(const btn of app.querySelectorAll('[data-act="live-light-mode"]')){
+        btn.textContent=liveLightMode==='day'?'☀️ Día':'🌙 Noche';
+      }
+      if((globalThis.scrollY??0)!==prevY)globalThis.scrollTo?.(0,prevY);
+      return;
+    }
+    if(action==='live-3d-replay'){
+      const prevY=globalThis.scrollY??0;
+      if(liveViewMode==='2d')replayLastLiveFieldRadar(app,game);
+      else replayLastLiveField3D(app,game);
+      if((globalThis.scrollY??0)!==prevY)globalThis.scrollTo?.(0,prevY);
+      return;
+    }
+    if(action==='live-dueup-dismiss'){
+      game.dueUpDismissedKey=id||null;
+      app.querySelector('.pbrd-dueup-overlay')?.remove();
+      return;
+    }
     cancelLiveFieldRadar();
     model.message=null;
     const shouldAnimate=(action==='live-advance'&&['pitch','play','turn'].includes(id))
@@ -1477,6 +1613,37 @@ async function doAction(action,id,trigger){try{
       defensiveFormation:game.session.defensiveFormation??'NORMAL'
     };
     const beforeSnap=shouldAnimate?captureRadarSnapshot(game.session.state,livePlayerNameResolver(game.session.state),radarOpts):null;
+    if(action==='live-view-mode'){
+      liveViewMode=id==='2d'?'2d':'3d';
+      try{globalThis.localStorage?.setItem('qd_live_view_mode',liveViewMode);}catch{}
+      await render();
+      return;
+    }
+    if(action==='live-audio-toggle'){
+      setAudioMuted(!getAudioSettings().muted);
+      await render();
+      return;
+    }
+    if(action==='live-replay-challenge'){
+      try{
+        game.result=game.session.decide('replay-challenge');
+        const lastEv=game.session.state.events.at(-1);
+        playSoundForMatchEvent(lastEv);
+        model.message={message:lastEv?.summary??'Revisión de Replay completada.',type:lastEv?.overturned?'good':'warn'};
+      }catch(error){model.message={message:error.message,type:'warn'};}
+      if(!game.saveChoices)liveCheckpointWarning=!saveLiveGameCheckpoint(game);
+      await render();
+      return;
+    }
+    if(action==='live-relief-injury'){
+      try{
+        game.result=game.session.decide('relief-injury',id);
+        model.message={message:'Cambio de lanzador por lesión aplicado (exención de 3 bateadores).',type:'good'};
+      }catch(error){model.message={message:error.message,type:'warn'};}
+      if(!game.saveChoices)liveCheckpointWarning=!saveLiveGameCheckpoint(game);
+      await render();
+      return;
+    }
     if(action==='live-defense-formation'){
       try{
         game.absDismissedSeq=game.session.lastAbsAnimation?.sequence??null;
@@ -1529,6 +1696,7 @@ async function doAction(action,id,trigger){try{
           ownSide:game.session.bullpenWarmup?.ownSide??null
         })
         :null;
+      if(game.pendingAnimation)game.lastAnimation=game.pendingAnimation;
       await render();
       return;
     }
@@ -1577,6 +1745,7 @@ async function doAction(action,id,trigger){try{
       await persistCompletedMatch({career,fixture,review,result,stage});
       return;
     }
+    const prevEventCount=game.session.state.events.length;
     if(action==='live-advance')game.result=game.session.advance(id,game.choices);
     if(action==='live-steal')game.result=game.session.decide('steal',id);
     if(action==='live-visit')game.result=game.session.decide('visit');
@@ -1585,6 +1754,10 @@ async function doAction(action,id,trigger){try{
     if(action==='live-call')game.result=game.session.decide('call',id);
     if(action==='live-relief')game.result=game.session.decide('relief',document.getElementById('live-relief-choice').value);
     if(action==='live-bench')game.result=game.session.decide('substitution',JSON.parse(document.getElementById('live-bench-choice').value));
+    if(game.session.state.events.length>prevEventCount&&id!=='finish'&&action!=='live-save'){
+      const newest=game.session.state.events.slice(prevEventCount).findLast(ev=>['PLATE_APPEARANCE_ENDED','BALL_IN_PLAY','PITCH_RESOLVED','REPLAY_CHALLENGE_RESOLVED'].includes(ev.type));
+      if(newest)playSoundForMatchEvent(newest);
+    }
     if(game.choices.pitchType!=='AUTO'){
       game.choices.pitchType='AUTO';
       game.saveChoices?.();
@@ -1597,13 +1770,14 @@ async function doAction(action,id,trigger){try{
         defensiveFormation:game.session.defensiveFormation??'NORMAL'
       })
       :null;
+    if(game.pendingAnimation)game.lastAnimation=game.pendingAnimation;
     const immediateFinish=action==='live-save'||(action==='live-advance'&&id==='finish');
     if(!game.result||!immediateFinish){
       if(!game.saveChoices)liveCheckpointWarning=!saveLiveGameCheckpoint(game);
       await render();
       (app.querySelector('[data-act="live-save"]')
         ??app.querySelector(`[data-act="${action}"][data-id="${id}"]`)
-        ??app.querySelector('[data-act="live-advance"][data-id="pitch"]'))?.focus();
+        ??app.querySelector('[data-act="live-advance"][data-id="pitch"]'))?.focus({preventScroll:true});
       return;
     }
     const {career,fixture,review,result,stage}=game;
@@ -3418,6 +3592,11 @@ async function doAction(action,id,trigger){try{
 }catch(e){if(e.code===CAREER_REVISION_CONFLICT&&action!=='delete-career')model.revisionConflict=true;console.error(e);await setNotice(e.message,'error');
   if(model.screen==='management'&&['save','confirm-roster-offer'].includes(action))document.getElementById('app-notice')?.focus();
 }}
+app.addEventListener('mousedown',e=>{
+  if(e.target.closest?.('[data-act="live-cam-preset"],[data-act="live-light-mode"],[data-act="live-3d-replay"]')){
+    e.preventDefault();
+  }
+});
 app.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b){void doAction(b.dataset.act,b.dataset.id,b);}});
 app.addEventListener('submit',async e=>{
   if(e.target.id?.startsWith('online-')){

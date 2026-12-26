@@ -76,6 +76,7 @@ export function createMatch({matchId,home,away,regulationInnings=9,automaticRunn
     score:{home:0,away:0},innings:{home:[],away:[]},battingOrderIndex:{home:0,away:0},
     activePitchers:{home:home.pitcherUid,away:away.pitcherUid},pitchCounts:{home:0,away:0},
     plateAppearances:{home:0,away:0},winner:null,events:[],nextSequence:1,
+    replayChallenges:{home:2,away:2},pendingReplayReview:null,
     rngState:0x9e3779b9,pendingContact:null};
   assertValidMatch(state);return state;
 }
@@ -952,12 +953,13 @@ export function applyMatchAction(state,action){
               const decRoll=Number.isFinite(simulation?.pitch?.rolls?.[2])?simulation.pitch.rolls[2]:0.5;
               const moved=[],held=[];
               const baseOrder=[['third','home',1.37],['second','third',1.73],['first','second',1.13]];
+              const backstopDelta=Number.isFinite(s.parkFactors?.backstopAdvanceDelta)?s.parkFactors.backstopAdvanceDelta:0;
               for(const [fromBase,toBase,mult] of baseOrder){
                 const r=prevBases[fromBase];
                 if(!r)continue;
                 const blocked=toBase!=='home'&&!!nextBases[toBase];
                 const velRun=effectivePlayerRating(s.careerDynamicRatings,r.playerUid,'VEL_RUN')??50;
-                const advChance=Math.max(0.22,Math.min(0.96,0.68+(velRun-50)*0.0085-(fromBase==='third'?0.14:0)+(catcherOutOfPosition?0.16:0)));
+                const advChance=Math.max(0.18,Math.min(0.96,0.68+(velRun-50)*0.0085-(fromBase==='third'?0.14:0)+(catcherOutOfPosition?0.16:0)+backstopDelta));
                 const baseRoll=(decRoll*mult)%1;
                 if(!blocked&&baseRoll<advChance){
                   if(toBase!=='home')nextBases[toBase]=r;
@@ -969,6 +971,7 @@ export function applyMatchAction(state,action){
               }
               s.bases=nextBases;
               event(s,'CAREER_RUNNER_ADVANCE',{outcome:wpOutcome,pitcherUid,...(catcherUid?{catcherUid}:{}),
+                ...(Number.isFinite(s.parkFactors?.backstopDistanceFt)?{backstopDistanceFt:s.parkFactors.backstopDistanceFt}:{}),
                 catcherOutOfPosition,moved,held,scripted:false,pitchCounted:true});
               if(moved.some(m=>m.to==='home')&&prevBases.third){
                 addRun(s,prevBases.third,{scoringReason:wpOutcome,
@@ -1178,6 +1181,18 @@ export function applyMatchAction(state,action){
     if(s.status!=='IN_PROGRESS')fail('El partido no está en curso.');
     if(s.pendingContact)fail('Primero resuelve el batazo pendiente antes de mover corredores.');
     runnerEvent(s,action.outcome,action.careerDecision);
+  }else if(action.type==='CHANGE_PITCHER_INJURY'){
+    if(s.status!=='IN_PROGRESS')fail('El partido no está en curso.');
+    const side=fieldingSide(s);
+    const before=s.activePitchers[side],uid=action.pitcherUid;
+    if(!uid||uid===before)fail('Elige un lanzador distinto para sustituir por lesión.');
+    s.activePitchers[side]=uid;
+    event(s,'PITCHER_CHANGED',{teamUid:s.teams[side].teamUid,previousPitcherUid:before,newPitcherUid:uid,
+      countAtChange:clone(s.count),batterUid:activeBatter(s).playerUid,
+      ...(action.careerDecision==='MANUAL'?{careerDecision:'MANUAL'}:{}),
+      injuryExemption:true,
+      ...(s.careerPitchingDecisions===CAREER_PITCHING_DECISIONS_B93
+        ? {runnersOnEntry:Object.values(s.bases).filter(Boolean).length} : {})});
   }else fail('Acción no compatible con B2.3.');
   assertValidMatch(s);return s;
 }

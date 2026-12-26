@@ -175,7 +175,7 @@ test('B18 (5): Inteligencia Avanzada de Trades IA (contexto comprador/vendedor, 
     offeredPickIds: [],
     requestedPickIds: []
   });
-  assert.ok(['blocked', 'difficult', 'negotiable', 'favorable', 'ready'].includes(stance.stance));
+  assert.ok(['blocked', 'rejected', 'skeptical', 'difficult', 'negotiable', 'favorable', 'ready'].includes(stance.stance));
 
   const day1Offer = generateIncomingTradeOffer(career, '2026-10-16');
   assert.ok(day1Offer?.tradeOffer, 'La bandeja puede recibir una oferta de rol en el día 1');

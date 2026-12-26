@@ -2,6 +2,8 @@ import {sanitizeCareerState,validateState} from './validation.js';
 import {withSeasonCalendar} from '../league/calendar-seasons.js';
 import {buildBoxScore} from '../scoring/box-score.js';
 import {pitcherPitchCounts} from '../engine/match-engine.js';
+import {extractMatchSplits} from '../league/career-sabermetrics.js';
+import {extractCompactWinProb} from '../scoring/win-probability.js';
 const DB_NAME='QuisqueyaDugoutV6_Block1';const DB_VERSION=1;
 export const CAREER_REVISION_CONFLICT='CAREER_REVISION_CONFLICT';
 const sides=['home','away'];
@@ -25,6 +27,8 @@ export function compactFinishedMatch(match){
   }
   const compactedBoxScore=buildBoxScore(match);
   const compactedPitchCounts=pitcherPitchCounts(match);
+  const compactedSplits=extractMatchSplits(match);
+  const compactedWinProb=extractCompactWinProb(match);
   const homeParticipants=collectSideParticipants(match,'home');
   const awayParticipants=collectSideParticipants(match,'away');
   const compactedParticipants=[...new Set([...homeParticipants,...awayParticipants])];
@@ -36,6 +40,8 @@ export function compactFinishedMatch(match){
     compactedEventCount:match.events.length,
     compactedBoxScore,
     compactedPitchCounts,
+    compactedSplits,
+    compactedWinProb,
     compactedParticipants,
     compactedParticipantsBySide:{home:homeParticipants,away:awayParticipants},
     events:compactedEvents

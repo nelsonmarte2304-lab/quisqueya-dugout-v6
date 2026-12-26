@@ -4,6 +4,7 @@ import {renderPositionAttributeGuide} from './attribute-framework-screen.js';
 import {renderProfileAttributeCoverage} from './attribute-pilot-screen.js';
 import {scheduleDateLabel} from '../league/regular-schedule.js';
 import {careerStatPhases} from '../league/career-season-stats.js';
+import {careerSabermetrics,renderSabermetricsPanel} from '../league/career-sabermetrics.js';
 import {playerAwardsHistory} from '../league/awards.js';
 import {rosterConditionReference} from '../league/rosters.js';
 import {renderCareerProgression} from './career-progression-screen.js';
@@ -180,6 +181,7 @@ export function renderPlayerProfile({player,career,sourceTeam,review,owner,seaso
       </div>
       ${batting?statCards(batting,'Bateo',career.teams,escape):''}
       ${pitching?statCards(pitching,'Pitcheo',career.teams,escape):''}
+      ${(()=>{const sb=careerSabermetrics(career,season,phase);return renderSabermetricsPanel(sb.batting[player.playerUid],sb.pitching[player.playerUid],escape);})()}
       ${!batting&&!pitching?'<p class="empty">Sin apariciones en esta temporada y fase.</p>':''}
     </section><section class="card" aria-labelledby="profile-awards-title">
       <h2 class="section-title" id="profile-awards-title">Premios y reconocimientos LIDOM</h2>

@@ -173,10 +173,11 @@ export function assessRosterOffer(career,playerUid,terms,options={}){
   const ovr=tradePlayerOvr(playerUid,career)??average;
   const ROLE_TIER={estrella:4,rotacion_principal:4,cerrador_estelar:4,titular:3,preparador:3,intermediarios:3,utilidad:2,situacional:2,relevo_largo:2,emergencia:1,prospecto:1,depth_pitcher:1};
   const expectedTier=ovr>=82?4:ovr>=74?3:ovr>=67?2:1;
+  const hasExplicitRole=Object.hasOwn(CONTRACT_ROLES,agreement.rolContrato);
   const offeredRole=agreement.rolContrato??inferContractRole(player);
   const offeredTier=ROLE_TIER[offeredRole]??expectedTier;
-  const roleDiff=offeredTier-expectedTier;
-  const roleImpactPct=roleDiff>=1?-7:roleDiff===0?0:roleDiff===-1?9:18;
+  const roleDiff=hasExplicitRole?(offeredTier-expectedTier):0;
+  const roleImpactPct=!hasExplicitRole?0:(roleDiff>=1?-7:roleDiff===0?0:roleDiff===-1?9:18);
   const moraleVal=playerMoraleValue(player);
   const moraleImpactPct=moraleVal>=78?-6:moraleVal<=38?10:0;
   const incentiveBonusTotal=(agreement.incentives?.clauses??[]).reduce((s,c)=>s+(Number(c.bonusPesos)||0),0);

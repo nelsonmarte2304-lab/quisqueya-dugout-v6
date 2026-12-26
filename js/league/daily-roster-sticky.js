@@ -7,7 +7,7 @@ import {injuryForDay} from './injuries.js';
 import {playerMedicalStatus} from './medical-engine.js';
 import {getStartingRotation} from './pitching-manager.js';
 import {careerPitchingStamina,careerPitchingWorkload,pitchingFatigue} from './pitching-workload.js';
-import {teamForRosterDate} from './reentry-membership.js';
+import {teamForRosterDate,usesReentryRoster} from './reentry-membership.js';
 import {rosterPlanningCalendar,roundsForTeam} from './roster-planning.js';
 import {rosterConditionReference,rosterReferenceCounts} from './rosters.js';
 
@@ -214,7 +214,11 @@ export function inheritDailyRosterForDate(career, targetDate, {
 
   const clubForDate = teamForRosterDate(career, team, round);
   const candSet = new Set(clubForDate.candidatePlayerUids ?? []);
-  const { weekKey, weeklyUids } = ensureWeeklyForRound(career, team, clubForDate, round, prevDaily, reviewByUid);
+  const dailyOnly = usesReentryRoster(round);
+  const parallelSet = new Set(Array.isArray(team.parallelRosterUids) ? team.parallelRosterUids : []);
+  const { weekKey, weeklyUids } = dailyOnly
+    ? { weekKey: rosterWeekKey(round), weeklyUids: (clubForDate.candidatePlayerUids ?? []).filter(uid => !parallelSet.has(uid)) }
+    : ensureWeeklyForRound(career, team, clubForDate, round, prevDaily, reviewByUid);
   const weeklySet = new Set(weeklyUids);
 
   const alerts = [];
@@ -268,10 +272,12 @@ export function inheritDailyRosterForDate(career, targetDate, {
     ...team,
     rosterPlan: {
       ...(team.rosterPlan ?? {}),
-      weekly: {
-        ...(team.rosterPlan?.weekly ?? {}),
-        [weekKey]: weeklyUids
-      },
+      weekly: dailyOnly
+        ? { ...(team.rosterPlan?.weekly ?? {}) }
+        : {
+            ...(team.rosterPlan?.weekly ?? {}),
+            [weekKey]: weeklyUids
+          },
       daily: {
         ...(team.rosterPlan?.daily ?? {}),
         [targetDate]: nextDaily
@@ -399,9 +405,13 @@ export function applyDailyRosterPreset(career, presetId, date = '', { reviewByUi
   if(!round) throw Error('Selecciona una jornada válida para aplicar el preset.');
 
   const clubForDate = teamForRosterDate(career, team, round);
+  const dailyOnly = usesReentryRoster(round);
   const weekKey = rosterWeekKey(round);
-  const weeklyUids = team.rosterPlan?.weekly?.[weekKey] ?? [];
-  if(!weeklyUids.length){
+  const parallelSet = new Set(Array.isArray(team.parallelRosterUids) ? team.parallelRosterUids : []);
+  const weeklyUids = dailyOnly
+    ? (clubForDate.candidatePlayerUids ?? []).filter(uid => !parallelSet.has(uid))
+    : (team.rosterPlan?.weekly?.[weekKey] ?? []);
+  if(!dailyOnly && !weeklyUids.length){
     throw Error('Configura el Roster Semanal de esa semana antes de aplicar un preset.');
   }
   const weeklySet = new Set(weeklyUids);
@@ -447,7 +457,9 @@ export function applyDailyRosterPreset(career, presetId, date = '', { reviewByUi
   const nextDailyMap = { ...(team.rosterPlan?.daily ?? {}), [date]: finalDaily };
   const nextRosterPlan = {
     ...(team.rosterPlan ?? {}),
-    weekly: { ...(team.rosterPlan?.weekly ?? {}), [weekKey]: weeklyUids },
+    weekly: dailyOnly
+      ? { ...(team.rosterPlan?.weekly ?? {}) }
+      : { ...(team.rosterPlan?.weekly ?? {}), [weekKey]: weeklyUids },
     daily: nextDailyMap,
     startingPitchers: nextStartingPitchers
   };

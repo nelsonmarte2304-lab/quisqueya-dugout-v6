@@ -61,10 +61,10 @@ test('B2.5.28 box muestra la posición intercambiada y la conserva al salir el d
 });
 test('B2.5.28 manifiesta claramente la entrega y evita caché de index CSS y JS',()=>{
  const index=read('index.html'),server=read('servidor_local.py'),ui=read('js/ui/app.js');
- assert.match(index,/Bloque 17\.4/);
- assert.match(index,/app\.js\?bloque=17\.4/);
- assert.match(index,/lab\.css\?bloque=17\.4/);
- assert.match(ui,/V6 · Bloque 17\.4/);
+ assert.match(index,/Bloque 19/);
+ assert.match(index,/app\.js\?bloque=19/);
+ assert.match(index,/lab\.css\?bloque=19/);
+ assert.match(ui,/V6 · Bloque 19/);
  assert.match(server,/Cache-Control.*no-store/);
  assert.match(server,/8269/);
  assert.match(server,/verificar-bloque/);

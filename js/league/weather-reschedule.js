@@ -370,22 +370,39 @@ export function resumeSuspendedMatchState(suspendedState,{resumedDate=null,newMa
   const next=structuredClone(suspendedState);
   next.rules={...(next.rules??{}),regulationInnings:9};
   if(newMatchId){
-    const oldId=next.matchId;
     next.matchId=newMatchId;
-    next.events=(next.events??[]).map(ev=>({
-      ...ev,
-      eventId:ev.eventId?.startsWith(`${oldId}:`)?`${newMatchId}:${ev.sequence}`:ev.eventId
-    }));
   }
-  next.status='IN_PROGRESS';
-  next.events=next.events??[];
-  next.events.push({
-    eventId:`${next.matchId}:${next.nextSequence}`,
-    sequence:next.nextSequence++,
-    type:'GAME_RESUMED_RAIN',
-    inning:next.inning,
-    half:next.half,
-    resumedDate
-  });
+  next.events=(next.events??[]).map((ev,idx)=>({
+    ...ev,
+    sequence:idx+1,
+    eventId:`${next.matchId}:${idx+1}`
+  }));
+  next.nextSequence=next.events.length+1;
+  if(next.bases&&typeof next.bases==='object'){
+    const defSide=next.half==='BOTTOM'?'away':'home';
+    for(const base of ['first','second','third']){
+      if(typeof next.bases[base]==='string'&&next.bases[base]){
+        next.bases[base]={
+          playerUid:next.bases[base],
+          automatic:false,
+          responsiblePitcherUid:next.activePitchers?.[defSide]??null
+        };
+      }
+    }
+  }
+  const wasSuspended=Boolean(suspendedState.suspendedRain)||suspendedState.status==='PAUSED';
+  if(suspendedState.status==='PAUSED'){
+    next.status='IN_PROGRESS';
+  }
+  if(wasSuspended){
+    next.events.push({
+      eventId:`${next.matchId}:${next.nextSequence}`,
+      sequence:next.nextSequence++,
+      type:'GAME_RESUMED_RAIN',
+      inning:next.inning,
+      half:next.half,
+      resumedDate
+    });
+  }
   return next;
 }

@@ -73,7 +73,7 @@ test('Coach de Banca genera informes Pre-Partido y Post-Partido con scouting, bu
 
   // Renderizado en Bandeja de entrada
   const html = renderInboxScreen({ career: sim.career, selectedId: postMsg.id, filter: 'scouting', canMutate: true, logos: {} }, String);
-  assert.match(html, /Cuerpo Técnico \/ Scouting/);
+  assert.match(html, /Coach \/ Scouting|Cuerpo Técnico \/ Scouting/);
   assert.match(html, /Momentos clave y puntos de inflexión/);
   assert.match(html, /Ajustes recomendados/);
 

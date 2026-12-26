@@ -10,7 +10,10 @@ import {makeReentryPick,reentryDraftView,simulateReentryTurns,startReentryDraft}
 import {reentryPicks} from '../js/league/reentry-membership.js';
 import {editDatedRoster,rosterPlanningCalendar,rosterPlanningIssues,roundsForTeam} from '../js/league/roster-planning.js';
 import {completeCareerRosters} from '../js/league/automatic-rosters.js';
+import {inheritDailyRosterForDate} from '../js/league/daily-roster-sticky.js';
+import {checkGamePreparation} from '../js/league/game-preparation.js';
 import {confirmWeeklyRosterDelivery,mondayWeeklyRosterRequirement,rosterWeekKey} from '../js/league/weekly-roster-gate.js';
+import {renderRosters} from '../js/ui/roster-screen.js';
 
 const read = p => JSON.parse(readFileSync(new URL('../data/' + p, import.meta.url), 'utf8'));
 const catalog = read('catalogo_v6_base.json');
@@ -52,7 +55,7 @@ function buildRoundRobinWithReentry(){
   return state;
 }
 
-test('Entrega y validación del roster semanal en Round Robin acepta refuerzos del Draft de Reingreso', () => {
+test('Reglamento LIDOM: A partir del Round Robin solo se entrega Roster Diario (sin Roster Semanal)', () => {
   let career = buildRoundRobinWithReentry();
   const ownUid = career.manager.currentTeamUid;
   const ownPicks = reentryPicks(career).filter(p => p.teamUid === ownUid);
@@ -67,29 +70,55 @@ test('Entrega y validación del roster semanal en Round Robin acepta refuerzos d
   const weekKey = rosterWeekKey(firstRrRound);
   assert.ok(weekKey.startsWith('round-robin:'));
 
-  // Añadir manualmente el jugador drafteado al roster semanal de Round Robin y completar el resto
+  // En lunes de Round Robin no se exige ni bloquea por Roster Semanal
+  const gateBefore = mondayWeeklyRosterRequirement(career, firstRrRound.week);
+  assert.equal(gateBefore.required, false);
+  assert.equal(gateBefore.blocked, false);
+  assert.equal(gateBefore.dailyOnlyPhase, true);
+
+  // Intentar editar o entregar Roster Semanal en Round Robin debe rechazarse
   const calendar = rosterPlanningCalendar(career);
-  career = editDatedRoster(career, calendar, firstRrRound.date, {
+  assert.throws(() => editDatedRoster(career, calendar, firstRrRound.date, {
     list: 'weekly',
     playerUid: refuerzoUid,
     included: true
+  }), /solo se utiliza Roster Diario/);
+  assert.throws(() => confirmWeeklyRosterDelivery(career, weekKey), /no se entrega Roster Semanal/);
+
+  // Activar refuerzo del Draft de Reingreso directamente en el Roster Diario sin crear rosterPlan.weekly
+  career = editDatedRoster(career, calendar, firstRrRound.date, {
+    list: 'daily',
+    playerUid: refuerzoUid,
+    included: true
   });
-  career = completeCareerRosters(career, { date: firstRrRound.date, reviewByUid: review }).career;
+  assert.equal(career.teams[ownUid].rosterPlan?.weekly?.[weekKey], undefined);
+  assert.ok(career.teams[ownUid].rosterPlan.daily[firstRrRound.date].includes(refuerzoUid));
 
-  assert.ok(
-    career.teams[ownUid].rosterPlan.weekly[weekKey].includes(refuerzoUid),
-    'El refuerzo del Draft de Reingreso debe quedar incluido en el roster semanal del Round Robin'
-  );
+  const auto = completeCareerRosters(career, { date: firstRrRound.date, reviewByUid: review });
+  career = auto.career;
+  assert.equal(auto.dailyOnly, true);
+  assert.equal(auto.weeklyCount, 0);
+  assert.equal(career.teams[ownUid].rosterPlan?.weekly?.[weekKey], undefined);
+  assert.ok(career.teams[ownUid].rosterPlan.daily[firstRrRound.date].includes(refuerzoUid));
 
-  // Confirmar entrega semanal sin lanzar "<Nombre> no pertenece al catálogo de esta franquicia"
-  const delivered = confirmWeeklyRosterDelivery(career, weekKey);
-  assert.deepEqual(rosterPlanningIssues(delivered, catalog), []);
-  const validation = validateState(delivered, { catalog, decisions });
+  // Validación y preparación de partido pasan sin propuesta semanal en Round Robin
+  assert.deepEqual(rosterPlanningIssues(career, catalog), []);
+  const validation = validateState(career, { catalog, decisions });
   assert.deepEqual(validation.errors.filter(e => e.code !== 'BLOCK1_EVENTS'), []);
 
-  const gate = mondayWeeklyRosterRequirement(delivered, firstRrRound.week);
-  assert.equal(gate.required, true);
-  assert.equal(gate.delivered, true);
-  assert.equal(gate.blocked, false);
-  assert.equal(gate.weekKey, weekKey);
+  const prep = checkGamePreparation(career.teams[ownUid], career.players, firstRrRound, review, career);
+  assert.ok(!prep.pending.some(p => p.code === 'WEEKLY_EMPTY' || p.code === 'DAILY_ELIGIBILITY'));
+
+  // Herencia diaria en jornada 2 tampoco crea rosterPlan.weekly
+  if(rrRounds[1]){
+    const inherited = inheritDailyRosterForDate(career, rrRounds[1].date, { teamUid: ownUid, reviewByUid: review });
+    assert.equal(inherited.career.teams[ownUid].rosterPlan?.weekly?.[rosterWeekKey(rrRounds[1])], undefined);
+    assert.ok(inherited.activeCount > 0);
+  }
+
+  // UI de Rosters oculta controles semanales y muestra regla LIDOM de solo Roster Diario
+  const html = renderRosters({ career, rosterDirty: false, careerSaving: false, store: null, rosterDate: firstRrRound.date, rosterReviewByUid: review }, String);
+  assert.match(html, /no se entrega Roster Semanal/);
+  assert.doesNotMatch(html, /data-roster-list="weekly"/);
+  assert.match(html, /data-roster-list="daily"/);
 });

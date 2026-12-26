@@ -13,7 +13,7 @@ import {rosterPlanningCalendar,roundsForTeam} from './roster-planning.js';
 import {rosterCounts} from './rosters.js';
 import {lineupIsValid,lineupOutOfPositionWarnings} from './batting-lineups.js';
 import {rotationAndFutureStarterUids} from './pitching-manager.js';
-import {teamForRosterDate} from './reentry-membership.js';
+import {teamForRosterDate,usesReentryRoster} from './reentry-membership.js';
 
 const DEF_SLOTS=FIELD_ROLES;
 
@@ -103,7 +103,11 @@ function syncLineupToTeam(career,teamUid,slots,date='',replacedPlayerUid=null){
     ??null;
   if(targetRound){
     const weekKey=rosterWeekKey(targetRound);
-    const weeklyList=team.rosterPlan?.weekly?.[weekKey];
+    const dailyOnly=usesReentryRoster(targetRound);
+    const parallelSet=new Set(Array.isArray(team.parallelRosterUids)?team.parallelRosterUids:[]);
+    const weeklyList=dailyOnly
+      ?(teamForRosterDate(career,team,targetRound).candidatePlayerUids??[]).filter(uid=>!parallelSet.has(uid))
+      :team.rosterPlan?.weekly?.[weekKey];
     if(Array.isArray(weeklyList)){
       const weeklySet=new Set(weeklyList);
       const slotUids=cleanSlots.map(s=>s.playerUid).filter(uid=>uid&&weeklySet.has(uid));
@@ -150,6 +154,7 @@ function syncLineupToTeam(career,teamUid,slots,date='',replacedPlayerUid=null){
       if(lineupIsValid(cleanSlots,mergedDaily,teamForRosterDate(career,nextTeam,targetRound),career.players)){
         nextTeam.rosterPlan={
           ...(team.rosterPlan??{}),
+          weekly:team.rosterPlan?.weekly??{},
           daily:{...(team.rosterPlan?.daily??{}),[targetRound.date]:mergedDaily},
           battingLineups:{...(team.rosterPlan?.battingLineups??{}),[targetRound.date]:cleanSlots}
         };

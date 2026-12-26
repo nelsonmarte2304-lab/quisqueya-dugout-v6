@@ -1,6 +1,6 @@
 {
   "name": "quisqueya-dugout-v6",
-  "version": "6.0.0-block17.19.3",
+  "version": "6.0.0-block17.20.0",
   "private": true,
   "type": "module",
   "main": "electron/main.cjs",
@@ -54,7 +54,9 @@
   },
   "devDependencies": {
     "electron": "^45.6.0",
-    "electron-builder": "^26.18.0"
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "three": "^0.188.0"
   },
   "dependencies": {
     "electron-updater": "^6.8.11"

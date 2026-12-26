@@ -18,7 +18,9 @@ const MIME_TYPES = Object.freeze({
   '.jpeg': 'image/jpeg',
   '.svg': 'image/svg+xml',
   '.webp': 'image/webp',
-  '.ico': 'image/x-icon'
+  '.ico': 'image/x-icon',
+  '.glb': 'model/gltf-binary',
+  '.gltf': 'model/gltf+json'
 });
 
 export function createQuisqueyaServer({ rootDir = __dirname } = {}){
@@ -66,6 +68,6 @@ if(isMain){
   const host = process.env.HOST ?? '0.0.0.0';
   const server = createQuisqueyaServer({ rootDir: __dirname });
   server.listen(port, host, () => {
-    console.log(`Quisqueya Dugout V6 — Bloque 17.4 · Servidor local activo en http://localhost:${port}`);
+    console.log(`Quisqueya Dugout V6 — Bloque 19 · Servidor local activo en http://localhost:${port}`);
   });
 }

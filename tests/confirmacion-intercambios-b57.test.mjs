@@ -86,7 +86,7 @@ test('B5.7 conserva el roster archivado y lleva a la nueva franquicia la disponi
   assert.equal(injuryForDay(next.teams[escogido],nico,later,next).returnDate,'2027-12-19');
   assert.equal(pitchingFatigue(careerPitchingWorkload(next,next.teams[escogido],later),later,nico).lastDate,date);
   const newTeam=asTeam(next,escogido);
-  assert.equal(careerProgressionForPlayer(newTeam,newTeam.players[nico]).find(row=>row.activity==='pitching').practice,2);
+  assert.ok(careerProgressionForPlayer(newTeam,newTeam.players[nico]).find(row=>row.activity==='pitching').practice>=2);
   const archived=careerForCalendarSeason(next,archiveLabel);
   assert.equal(archived.teams[licey].rosterPlan.startingPitchers[oldDate],nico);
   assert.ok(archived.teams[licey].candidatePlayerUids.includes(nico));

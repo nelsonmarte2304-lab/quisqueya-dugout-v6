@@ -44,7 +44,7 @@ export function rosterReferenceCounts(uids,players,reviewByUid){
   return counts;
 }
 
-export function rosterIssues(team,players,{extraDailySlots=0}={}){
+export function rosterIssues(team,players,{extraDailySlots=0,requireWeekly=true}={}){
   const issues=[];
   const candidates=new Set(Array.isArray(team.candidatePlayerUids)?team.candidatePlayerUids:[]);
   const extra=Number.isInteger(extraDailySlots)&&extraDailySlots>0?extraDailySlots:0;
@@ -71,7 +71,7 @@ export function rosterIssues(team,players,{extraDailySlots=0}={}){
     if(rosterCounts(list.filter(uid=>typeof uid==='string'),players).imports>importLimit)
       issues.push({code:`${code}_IMPORTS`,message:`El roster ${label} admite hasta ${importLimit} importados identificados.`});
   }
-  if(Array.isArray(team.dailyRosterUids)&&Array.isArray(team.weeklyRosterUids)){
+  if(requireWeekly&&Array.isArray(team.dailyRosterUids)&&Array.isArray(team.weeklyRosterUids)){
     const weekly=new Set(team.weeklyRosterUids);
     if(team.dailyRosterUids.some(uid=>!weekly.has(uid)))
       issues.push({code:'DAILY_ELIGIBILITY',message:'Para incluir un jugador en el roster diario, selecciónalo primero en el semanal.'});
@@ -79,7 +79,7 @@ export function rosterIssues(team,players,{extraDailySlots=0}={}){
   return issues;
 }
 
-export function editRosterLists(team,players,{list,playerUid,included},{extraDailySlots=0}={}){
+export function editRosterLists(team,players,{list,playerUid,included},{extraDailySlots=0,requireWeekly=true}={}){
   if(!team?.candidatePlayerUids.includes(playerUid)||!Object.hasOwn(players,playerUid))
     throw Error('Selecciona un jugador del catálogo de tu franquicia.');
   if(!['weekly','daily'].includes(list)||typeof included!=='boolean')
@@ -91,7 +91,7 @@ export function editRosterLists(team,players,{list,playerUid,included},{extraDai
   if(list==='weekly'&&!included)
     next.dailyRosterUids=team.dailyRosterUids.filter(uid=>uid!==playerUid);
   if(!included)return next;
-  const [issue]=rosterIssues(next,players,{extraDailySlots});
+  const [issue]=rosterIssues(next,players,{extraDailySlots,requireWeekly});
   if(issue)throw Error(issue.message);
   return next;
 }
